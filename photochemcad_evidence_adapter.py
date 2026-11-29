@@ -36,8 +36,11 @@ def epsilon_to_sigma_cm2(epsilon_m_inv_cm_inv: float) -> float:
     From Beer-Lambert law:
         sigma = 1000 * ln(10) * epsilon / N_A
     """
-    epsilon = _positive_number(epsilon_m_inv_cm_inv, "epsilon_M_cm")
-    return 1000.0 * log(10.0) * epsilon / AVOGADRO_CONSTANT
+    epsilon = _nonnegative_number(epsilon_m_inv_cm_inv, "epsilon_M_cm")
+    sigma = (1000.0 * log(10.0) / AVOGADRO_CONSTANT) * epsilon
+    if epsilon > 0.0 and sigma == 0.0:
+        raise ValueError("absorption cross section underflow")
+    return sigma
 
 
 def normalize_photochemcad_record(raw: Mapping[str, Any]) -> dict[str, Any]:
@@ -57,7 +60,8 @@ def normalize_photochemcad_record(raw: Mapping[str, Any]) -> dict[str, Any]:
 
     lambda_abs = _optional_positive_number(raw.get("lambda_abs_nm"), "lambda_abs_nm")
     lambda_em = _optional_positive_number(raw.get("lambda_em_nm"), "lambda_em_nm")
-    epsilon = _optional_positive_number(raw.get("epsilon_M_cm"), "epsilon_M_cm")
+    epsilon = (None if raw.get("epsilon_M_cm") is None else
+               _nonnegative_number(raw["epsilon_M_cm"], "epsilon_M_cm"))
     phi_f = _optional_fraction(raw.get("phi_f"), "phi_f")
     temperature = _optional_positive_number(raw.get("temperature_K"), "temperature_K")
 
@@ -148,3 +152,12 @@ def _optional_fraction(value: Any, field: str) -> float | None:
 
 def math_is_finite(value: float) -> bool:
     return value == value and value not in (float("inf"), float("-inf"))
+
+
+def _nonnegative_number(value: Any, field: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise TypeError(f"{field} must be numeric")
+    value = float(value)
+    if not math_is_finite(value) or value < 0.0:
+        raise ValueError(f"{field} must be finite and >= 0")
+    return value
