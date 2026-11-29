@@ -71,6 +71,11 @@ jobs:
       - run: python -m unittest discover -s tests -p test_release_staging.py -v
       - run: python -m unittest discover -s tests -p test_release_selection.py -v
 
+      - run: python -m unittest discover -s tests -p test_release_checkpoint.py -v
+      - run: python -m unittest discover -s tests -p test_release_launch.py -v
+      - run: python -m unittest discover -s tests -p test_resource_integrity.py -v
+      - run: python -m unittest discover -s tests -p test_resource_preflight.py -v
+
       - name: Windows launcher check
         if: runner.os == 'Windows'
         shell: cmd
