@@ -7,10 +7,13 @@ from release_staging import stage_release
 from release_checkpoint import inspect_checkpoint
 from release_selection import selection_lock, _select_release
 
+def is_windows():
+    return os.name == "nt"
+
 def prepare_update(repository, releases_root, commit, *, approved=False):
     if approved is not True:
         raise PermissionError("Explicit release approval required")
-    if os.name != "nt":
+    if not is_windows():
         raise OSError("Windows acceptance requires Windows")
     if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise ValueError("Full approved commit SHA required")
