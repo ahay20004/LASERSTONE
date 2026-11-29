@@ -3,6 +3,10 @@ from pathlib import Path
 from hashlib import sha256
 
 DOCUMENTS = [
+    "city/docs/CAMPUS_ARCHITECTURE.md",
+    "city/docs/UNIVERSITY_MASTER_PLAN.md",
+    "city/README_CITY.md",
+    "governance/README.md",
     "city/docs/BUILDING_STANDARDS.md",
     "BLOCKER_RESOLUTION_REGISTER.md",
     "RESOURCE_ACCEPTANCE_REPORT.md",
