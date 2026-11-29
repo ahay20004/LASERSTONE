@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="LASERSTONE icon"><rect width="128" height="128" rx="28" fill="#102b47"/><circle cx="64" cy="64" r="32" fill="none" stroke="#7de3d6" stroke-width="5"/><ellipse cx="64" cy="64" rx="46" ry="17" transform="rotate(-42 64 64)" fill="none" stroke="#a9d7f1" stroke-width="4"/><circle cx="64" cy="64" r="9" fill="#7de3d6"/><circle cx="98" cy="33" r="7" fill="#e5d78b"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="LASERSTONE resonator and photonic crystal">
+<rect x="2" y="2" width="124" height="124" rx="26" fill="#102b47" stroke="#53dce9" stroke-width="3"/>
+<path d="M23 39 Q10 64 23 89 M100 39 Q113 64 100 89" fill="none" stroke="#b8e7f4" stroke-width="7" stroke-linecap="round"/>
+<path d="M26 64H97" stroke="#65e9f0" stroke-width="4"/>
+<path d="M103 64H121" stroke="#ff5252" stroke-width="4"/>
+<path d="M64 13V36 M58 30L64 37 70 30" fill="none" stroke="#f5ca64" stroke-width="4" stroke-linecap="round"/>
+<rect x="43" y="43" width="42" height="42" rx="7" fill="#123d56" stroke="#71e8e0" stroke-width="2"/>
+<g fill="none" stroke="#71e8e0" stroke-width="2"><path d="M64 48l9 5v10l-9 5-9-5V53z M55 63l9 5v10l-9 5-9-5V68z M73 63l9 5v10l-9 5-9-5V68z"/></g>
+<path d="M35 104H93" stroke="#f5ca64" stroke-width="3" stroke-linecap="round"/>
+</svg>
