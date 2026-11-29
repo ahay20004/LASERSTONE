@@ -40,3 +40,15 @@ def prepare_update(repository, releases_root, commit, *, approved=False):
         selection = _select_release(root, commit, approved=True)
         return {"selection": selection, "engineering_checks": "PASS",
                 "physical_gui_acceptance": False, "publication_authorized": False}
+
+if __name__ == "__main__":
+    import argparse
+    import json
+    parser = argparse.ArgumentParser()
+    parser.add_argument("repository")
+    parser.add_argument("releases_root")
+    parser.add_argument("commit")
+    parser.add_argument("--approve", action="store_true")
+    args = parser.parse_args()
+    print(json.dumps(prepare_update(args.repository, args.releases_root,
+                                    args.commit, approved=args.approve)))
