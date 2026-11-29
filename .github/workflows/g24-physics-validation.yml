@@ -98,6 +98,8 @@ jobs:
       - run: python -m unittest discover -s tests -p test_metrology.py -v
       - run: python -m unittest discover -s tests -p test_agent_consultation.py -v
 
+      - run: python -m unittest discover -s tests -p test_resource_recovery.py -v
+
       - name: Windows launcher check
         if: runner.os == 'Windows'
         shell: cmd
