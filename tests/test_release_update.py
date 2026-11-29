@@ -22,3 +22,38 @@ class UpdateTests(unittest.TestCase):
                 with self.assertRaises(subprocess.CalledProcessError):
                     prepare_update(repo,root,"a"*40,approved=True)
                 select.assert_not_called()
+
+    @unittest.skipUnless(__import__("os").name == "nt", "Windows transaction")
+    def test_real_local_update_and_rollback(self):
+        from release_selection import rollback
+        from release_launch import resolve_release
+        with TemporaryDirectory(prefix="LASERSTONE update ") as tmp:
+            repo=Path(tmp)/"source"
+            repo.mkdir()
+            root=Path(tmp)/"releases"
+            def git(*args):
+                return subprocess.check_output(["git","-C",str(repo),*args],text=True).strip()
+            git("init")
+            git("config","user.email","test@example.invalid")
+            git("config","user.name","Test")
+            launcher=repo/"run_laserstone_unified_windows.bat"
+            commits=[]
+            for code in (0,0,1):
+                launcher.write_text("@echo off\nexit /b "+str(code)+"\n")
+                git("add",".")
+                git("commit","--allow-empty","-m","candidate "+str(len(commits)))
+                commits.append(git("rev-parse","HEAD"))
+            try:
+                for sha in commits[:2]:
+                    receipt=prepare_update(repo,root,sha,approved=True)
+                    self.assertEqual(receipt["selection"]["active"],sha)
+                    self.assertFalse(receipt["physical_gui_acceptance"])
+                with self.assertRaises(subprocess.CalledProcessError):
+                    prepare_update(repo,root,commits[2],approved=True)
+                self.assertEqual(resolve_release(root).parent.name,commits[1])
+                rollback(root,approved=True)
+                self.assertEqual(resolve_release(root).parent.name,commits[0])
+            finally:
+                for sha in commits:
+                    if (root/sha).exists():
+                        git("worktree","remove",str(root/sha))
