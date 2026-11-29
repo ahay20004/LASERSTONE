@@ -3,6 +3,9 @@ from pathlib import Path
 from hashlib import sha256
 
 DOCUMENTS = [
+    "BLOCKER_RESOLUTION_REGISTER.md",
+    "RESOURCE_ACCEPTANCE_REPORT.md",
+    "SESSION_CLOSURE_AUDIT.md",
     "AGENT_COUNCIL.md",
     "G24_CONSOLIDATION_REGISTER.md",
     "G24_SESSION5_CLOSURE_2026-11-27.md",
