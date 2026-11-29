@@ -71,6 +71,24 @@ def open_council():
     ttk.Button(governance,text="Audit receipt | تدقيق المصدر",command=lambda:perform(lambda:workspace.audit_review_receipt({"task_id":workspace.snapshot()["task_id"],"reviewer":reviewer.get(),"position":position.get(),"reason":reason.get(),"evidence":[s.strip() for s in evidence.get().split(";") if s.strip()],"run_id":receipt.get()}))).pack(anchor="e")
     repair_json=field(governance,"Repair evidence JSON | سجل أدلة الإصلاح")
     ttk.Button(governance,text="Audit repair | تدقيق الإصلاح",command=lambda:perform(lambda:workspace.audit_repair(json.loads(repair_json.get())))).pack(anchor="e")
+    from governance_catalog import DOCUMENTS, read_document
+    from pathlib import Path
+    repository=ttk.Frame(tabs,padding=12)
+    tabs.add(repository,text="Documents | الحاكمية")
+    ttk.Label(repository,text="Institutional governance repository | مستودع الحاكمية").pack(anchor="w")
+    selected_document=tk.StringVar(value=DOCUMENTS[0])
+    ttk.Combobox(repository,textvariable=selected_document,values=DOCUMENTS,state="readonly").pack(fill="x",pady=6)
+    def show_document():
+        try:
+            record=read_document(Path(__file__).resolve().parent,selected_document.get())
+            output.config(state="normal")
+            output.delete("1.0","end")
+            output.insert("1.0",record["text"])
+            output.config(state="disabled")
+            status.set("Approval not verified | SHA-256: "+record["sha256"])
+        except (ValueError,OSError) as exc:
+            messagebox.showerror("Governance | الحاكمية",str(exc),parent=root)
+    ttk.Button(repository,text="Read original | قراءة الأصل",command=show_document).pack(anchor="e")
     files=ttk.Frame(root)
     files.pack(fill="x",padx=16)
     def save_session():
