@@ -62,6 +62,10 @@ class Catalog:
             raise ValueError("Resource changed during retrieval")
         return data
 
+# Observed official acquisition digest, not production activation approval.
+# Evidence: Actions run 46301658007, artifact 15326535195.
+CODATA2022_CANDIDATE_SHA256 = "77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67"
+
 DEFAULT_CATALOG = Catalog([
     Resource("codata2022_original","CODATA-2022",
              "reference_data/codata2022_original.txt",
