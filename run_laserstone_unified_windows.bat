@@ -22,6 +22,16 @@ if /i "%~1"=="--check" (
  %PY% -m unittest discover -s tests -p "test_local_unified_view.py" -v
  exit /b
 )
+if /i "%~1"=="--release-check" (
+ %PY% -m unittest discover -s tests -p "test_release_*.py" -v
+ if errorlevel 1 exit /b 1
+ %PY% -m unittest discover -s tests -p "test_resource_integrity.py" -v
+ if errorlevel 1 exit /b 1
+ %PY% -m unittest discover -s tests -p "test_resource_preflight.py" -v
+ if errorlevel 1 exit /b 1
+ call "%~f0" --check
+ exit /b
+)
 if /i "%~1"=="--council" (
  %PY% -m unittest discover -s tests -p "test_council_workspace.py" -v
  if errorlevel 1 exit /b 1
