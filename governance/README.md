@@ -38,3 +38,8 @@ Inventory baseline: 21278b8b23b1ffc07af5cb1c8c07478087516b1c. This initial index
 - [city/docs/CAMPUS_ARCHITECTURE.md](../city/docs/CAMPUS_ARCHITECTURE.md)
 - [city/docs/UNIVERSITY_MASTER_PLAN.md](../city/docs/UNIVERSITY_MASTER_PLAN.md)
 - [city/README_CITY.md](../city/README_CITY.md)
+
+## Prior achievement and non-duplication rule — owner directive 2026-11-29
+Before reopening a requirement, inspect historical closure reports, source branches, exact commits, test receipts and available local evidence. Record the scope of prior acceptance, current parity, remaining gap and justification for any repeat work. Preserve successful components; reconcile rather than duplicate. Reopen closed gates only for documented regression, changed requirements or invalidated evidence. Unknown evidence is not proof of failure or approval.
+
+CODATA decision: historical resource acceptance and session closure reports establish synthetic lifecycle success, not original-byte acceptance. The extracted text is historical evidence only. B-01 remains open until permitted official original bytes, edition, parser result, SHA-256 and provenance review are recorded. Use the existing offline import route if automated NIST access is denied; do not repeatedly retry a known access denial. No production activation by inference.
