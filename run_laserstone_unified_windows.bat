@@ -42,13 +42,22 @@ if /i "%~1"=="--prepare-release" (
  if "%~2"=="" exit /b 4
  if "%~3"=="" exit /b 4
  if not "%~4"=="--approve" exit /b 4
- %PY% release_update.py "%~dp0." "%~2" "%~3" --approve
+ %PY% release_update.py "%~dp0." "%~2" "%~3" --approve --fetch
  exit /b
 )
 if /i "%~1"=="--selected-release" (
  if "%~2"=="" exit /b 4
  %PY% release_launch.py "%~2"
  exit /b
+)
+if /i "%~1"=="--install-shortcut" (
+ powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; $w=New-Object -ComObject WScript.Shell; $p=Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'LASERSTONE.lnk'; $s=$w.CreateShortcut($p); $s.TargetPath=(Join-Path (Get-Location).Path 'run_laserstone_unified_windows.bat'); $s.WorkingDirectory=(Get-Location).Path; $s.Description='LASERSTONE local launcher'; $s.Save()"
+ if errorlevel 1 (
+  echo Shortcut installation failed.
+  pause
+  exit /b 3
+ )
+ echo Desktop shortcut created.
 )
 echo Checking local scientific resource readiness...
 %PY% resource_preflight.py
@@ -66,15 +75,6 @@ if errorlevel 1 (
  echo Unified view failed to open.
  pause
  exit /b 1
-)
-if /i "%~1"=="--install-shortcut" (
- powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; $w=New-Object -ComObject WScript.Shell; $p=Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'LASERSTONE.lnk'; $s=$w.CreateShortcut($p); $s.TargetPath=(Join-Path (Get-Location).Path 'run_laserstone_unified_windows.bat'); $s.WorkingDirectory=(Get-Location).Path; $s.Description='LASERSTONE local launcher'; $s.Save()"
- if errorlevel 1 (
-  echo Shortcut installation failed.
-  pause
-  exit /b 3
- )
- echo Desktop shortcut created.
 )
 echo Local workspace closed. No network update was performed.
 echo Browser inspection is still required before Windows acceptance.
