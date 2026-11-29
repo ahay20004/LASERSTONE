@@ -1,0 +1,27 @@
+# LASERSTONE Institutional Governance Repository
+
+Owner directive, 2026-11-29: preserve all governing documents, declarations, regulations and decisions in the governance repository and expose them in the leadership console.
+
+## Rules
+- One authoritative version-controlled source per document; console references the source rather than maintaining divergent copies.
+- Record document identifier, revision, approval status, scope, access classification and supersession history. Unknown approval status remains unverified.
+- Public GitHub stores only public-safe material. Confidential declarations, manuscripts, credentials and private decisions stay in access-controlled local storage, not this public repository.
+- Historical reports do not constitute current approval. No automatic release or execution authorization.
+- Preserve originals and require explicit approval for substantive amendments.
+
+## Initial index (existing repository documents; approval status must be verified individually)
+- [AGENT_COUNCIL.md](../AGENT_COUNCIL.md)
+- [G24_CONSOLIDATION_REGISTER.md](../G24_CONSOLIDATION_REGISTER.md)
+- [G24_SESSION5_CLOSURE_2026-11-27.md](../G24_SESSION5_CLOSURE_2026-11-27.md)
+- [G24_SESSION6_ACCEPTANCE_CHECKPOINT.md](../G24_SESSION6_ACCEPTANCE_CHECKPOINT.md)
+- [INTEGRATION_STABILITY_GATE.md](../INTEGRATION_STABILITY_GATE.md)
+- [LASERSTONE_PR_CLOSURE_FINAL_2026-11-22.md](../LASERSTONE_PR_CLOSURE_FINAL_2026-11-22.md)
+- [LS_PRIME_01_CHARTER.md](../LS_PRIME_01_CHARTER.md)
+- [RESOURCE_AVAILABILITY_STANDARD.md](../RESOURCE_AVAILABILITY_STANDARD.md)
+- [SCIENTIFIC_EDUCATIONAL_CHARTER.md](../SCIENTIFIC_EDUCATIONAL_CHARTER.md)
+- [SCIENTIFIC_VISUALIZATION_STANDARD.md](../SCIENTIFIC_VISUALIZATION_STANDARD.md)
+- [city/docs/BUILDING_STANDARDS.md](../city/docs/BUILDING_STANDARDS.md)
+- [projects/paper2/CLOSURE_CHECKPOINT_2026-11-22.md](../projects/paper2/CLOSURE_CHECKPOINT_2026-11-22.md)
+- [projects/paper2/GOVERNANCE.md](../projects/paper2/GOVERNANCE.md)
+
+Inventory baseline: 21278b8b23b1ffc07af5cb1c8c07478087516b1c. This initial index is not an exhaustive audit of all historical branches or local records. Leadership console integration and acceptance remain required.
