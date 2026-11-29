@@ -110,5 +110,20 @@ class UnifiedViewTests(unittest.TestCase):
             for language in ("ar","en"):
                 self.assertIn(escape(knowledge_card(identifier,language)["title"]),html)
 
+    def test_legacy_scientific_view_boundary_preserved(self):
+        from unittest.mock import patch
+        from local_scientific_bridge import evaluate_synthetic_case
+        report = evaluate_synthetic_case()
+        html = build().read_text(encoding="utf-8")
+        self.assertIn("LOCAL ONLY · SYNTHETIC DEMONSTRATION · NOT EXPERIMENTAL VALIDATION", html)
+        self.assertIn("physics_consistency_engine", html)
+        self.assertEqual(report["output"]["consistency_score"], 100)
+        self.assertIn("Consistency score: <strong>100", html)
+        self.assertIn("connect-src 'none'", html)
+        report["input_kind"] = "MEASURED"
+        with patch("local_unified_view.evaluate_synthetic_case", return_value=report):
+            with self.assertRaises(ValueError):
+                build()
+
 if __name__ == "__main__":
     unittest.main()
