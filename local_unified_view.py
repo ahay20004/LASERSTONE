@@ -4,6 +4,7 @@ from html import escape
 from decimal import Decimal
 from pathlib import Path
 import shutil
+import subprocess
 import webbrowser
 from local_scientific_bridge import evaluate_synthetic_case, evaluate_registered_records
 from scientific_workspace import build_workspace
@@ -13,7 +14,22 @@ SOURCE = ROOT / "local_unified_site"
 TARGET = ROOT / "laserstone_unified_local"
 ASSETS = ("index.html", "style.css", "i18n.js", "icon.svg", "manifest.webmanifest")
 
+def checkout_identity(root=ROOT):
+    """Identify the source checkout, not release approval."""
+    try:
+        def git(*args):
+            return subprocess.check_output(["git", "-C", str(root), *args],
+                                           text=True, stderr=subprocess.DEVNULL,
+                                           timeout=10).strip()
+        sha = git("rev-parse", "HEAD")
+        dirty = bool(git("status", "--porcelain", "--untracked-files=all"))
+        return sha, "MODIFIED" if dirty else "CLEAN"
+    except (OSError, subprocess.SubprocessError):
+        return "UNKNOWN", "UNVERIFIED"
+
 def build() -> Path:
+    revision, checkout_state = checkout_identity()
+
     report = evaluate_synthetic_case()
     if report["input_kind"] != "SYNTHETIC_DEMONSTRATION":
         raise ValueError("Only synthetic input is authorized")
@@ -165,6 +181,10 @@ Classification: <strong>{escape(report["output"]["classification"])}</strong></p
 </div>
 </section>
 """
+    identity = ('<p id="local-build-identity" class="scene-caption" dir="ltr">'
+                'Source revision: <code>' + escape(revision) + '</code> · '
+                + escape(checkout_state) + ' · Local build / نسخة محلية</p>')
+    welcome = welcome.replace('<div class="welcome-inner">', '<div class="welcome-inner">' + identity, 1)
     marker = '<div class="mission-content">'
     if html.count(marker) != 1:
         raise ValueError("Original shared page shell not found")
