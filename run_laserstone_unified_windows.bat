@@ -38,6 +38,13 @@ if /i "%~1"=="--council" (
  %PY% council_dialog.py
  exit /b
 )
+if /i "%~1"=="--prepare-release" (
+ if "%~2"=="" exit /b 4
+ if "%~3"=="" exit /b 4
+ if not "%~4"=="--approve" exit /b 4
+ %PY% release_update.py "%~dp0." "%~2" "%~3" --approve
+ exit /b
+)
 if /i "%~1"=="--selected-release" (
  if "%~2"=="" exit /b 4
  %PY% release_launch.py "%~2"
