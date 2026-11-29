@@ -19,3 +19,12 @@ class GovernanceTests(unittest.TestCase):
             for name in ("../private.txt","private.txt",DOCUMENTS[0]):
                 with self.assertRaises(ValueError):
                     read_document(tmp,name)
+
+    def test_empty_document_rejected(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            path=root/DOCUMENTS[0]
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_text("  ",encoding="utf-8")
+            with self.assertRaises(ValueError):
+                read_document(root,DOCUMENTS[0])
