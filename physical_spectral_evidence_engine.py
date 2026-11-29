@@ -8,9 +8,10 @@ feasibility, or a material-performance score.
 from __future__ import annotations
 
 from copy import deepcopy
+from math import isfinite, isclose
 from typing import Any, Mapping
 
-from photochemcad_evidence_adapter import DERIVED, MISSING, REPORTED
+from photochemcad_evidence_adapter import DERIVED, MISSING, REPORTED, epsilon_to_sigma_cm2
 
 CORE_REPORTED_FIELDS = (
     "lambda_abs_nm",
@@ -41,6 +42,30 @@ def analyze_physical_spectral_evidence(
     field_evidence = source.get("field_evidence")
     if not isinstance(field_evidence, Mapping):
         raise ValueError("field_evidence mapping is required")
+
+    for field in CORE_REPORTED_FIELDS:
+        value = source.get(field)
+        expected = MISSING if value is None else REPORTED
+        if field_evidence.get(field, MISSING) != expected:
+            raise ValueError(f"Inconsistent evidence state: {field}")
+        if value is None:
+            continue
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value):
+            raise ValueError(f"Invalid numeric evidence: {field}")
+        if field.startswith("lambda_") and (value <= 0 or not isfinite(1e16 / value)):
+            raise ValueError(f"Invalid wavelength: {field}")
+        if field == "epsilon_M_cm" and value < 0:
+            raise ValueError("Negative extinction coefficient")
+        if field == "phi_f" and not 0 <= value <= 1:
+            raise ValueError("Invalid quantum yield")
+    epsilon = source.get("epsilon_M_cm")
+    sigma_value = source.get("sigma_a_cm2")
+    if epsilon is None:
+        if sigma_value is not None or field_evidence.get("sigma_a_cm2", MISSING) != MISSING:
+            raise ValueError("Cross section requires extinction evidence")
+    elif (isinstance(sigma_value, bool) or not isinstance(sigma_value, (int, float))
+          or not isfinite(sigma_value) or not isclose(sigma_value, epsilon_to_sigma_cm2(epsilon), rel_tol=1e-12, abs_tol=0)):
+        raise ValueError("Inconsistent derived cross section")
 
     reported_fields = [
         field
