@@ -2,6 +2,9 @@
 
 Owner directive, 2026-11-29: preserve all governing documents, declarations, regulations and decisions in the governance repository and expose them in the leadership console.
 
+## Completion rule
+Empty or incomplete documents remain visible in the remediation register. Recover original content where possible; otherwise prepare a source-linked draft with explicit pending approval. Never invent historical approval. Verify completeness and return the document to the readable catalogue. Do not silently discard placeholders.
+
 ## Rules
 - One authoritative version-controlled source per document; console references the source rather than maintaining divergent copies.
 - Record document identifier, revision, approval status, scope, access classification and supersession history. Unknown approval status remains unverified.
@@ -25,7 +28,7 @@ Owner directive, 2026-11-29: preserve all governing documents, declarations, reg
 - [RESOURCE_AVAILABILITY_STANDARD.md](../RESOURCE_AVAILABILITY_STANDARD.md)
 - [SCIENTIFIC_EDUCATIONAL_CHARTER.md](../SCIENTIFIC_EDUCATIONAL_CHARTER.md)
 - [SCIENTIFIC_VISUALIZATION_STANDARD.md](../SCIENTIFIC_VISUALIZATION_STANDARD.md)
-- Pending recovery: `city/docs/BUILDING_STANDARDS.md` is empty; excluded from readable catalogue until original content is recovered.
+- [Building standards — new draft, approval pending](../city/docs/BUILDING_STANDARDS.md)
 - [projects/paper2/CLOSURE_CHECKPOINT_2026-11-22.md](../projects/paper2/CLOSURE_CHECKPOINT_2026-11-22.md)
 - [projects/paper2/GOVERNANCE.md](../projects/paper2/GOVERNANCE.md)
 
