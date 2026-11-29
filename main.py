@@ -235,6 +235,9 @@ def analyze_plant(plant):
 
     plant["material_class"] = classify_material_score(plant["material_score"])
 
+    # Compute the existing heuristic LRI before consumers; never default missing scores.
+    plant["lri_score"] = calculate_lri(plant)
+    plant["lri_class"] = classify_lri(plant["lri_score"])
     plant["scientific_interpretation"] = generate_scientific_interpretation( plant  )
     plant["physics_consistency_score"] = (evaluate_physics_consistency(plant) )
     plant["physics_consistency_class"] = (classify_consistency(
