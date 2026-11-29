@@ -95,6 +95,9 @@ jobs:
       - run: python -m unittest discover -s tests -p test_governance_catalog.py -v
       - run: python -m py_compile governance_catalog.py council_dialog.py
 
+      - run: python -m unittest discover -s tests -p test_metrology.py -v
+      - run: python -m unittest discover -s tests -p test_agent_consultation.py -v
+
       - name: Windows launcher check
         if: runner.os == 'Windows'
         shell: cmd
