@@ -2,6 +2,7 @@
 from pathlib import Path
 from urllib.request import Request, urlopen
 from codata_catalog import SOURCE, parse_catalog
+from resource_catalog import CODATA2022_CANDIDATE_SHA256
 
 def acquire(destination: Path):
     request = Request(SOURCE, headers={'User-Agent': 'LASERSTONE/1.0 scientific reference acquisition', 'Accept': 'text/plain'})
@@ -12,6 +13,8 @@ def acquire(destination: Path):
     if len(raw) > 1024 * 1024:
         raise ValueError("Unexpected reference size")
     records, digest = parse_catalog(raw)
+    if digest != CODATA2022_CANDIDATE_SHA256:
+        raise ValueError('Reference differs from recorded CODATA-2022 candidate; review required')
     destination.parent.mkdir(parents=True, exist_ok=True)
     with destination.open("xb") as stream:
         stream.write(raw)
