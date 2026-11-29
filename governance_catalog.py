@@ -16,7 +16,7 @@ DOCUMENTS = [
     "RESOURCE_AVAILABILITY_STANDARD.md",
     "SCIENTIFIC_EDUCATIONAL_CHARTER.md",
     "SCIENTIFIC_VISUALIZATION_STANDARD.md",
-    "city/docs/BUILDING_STANDARDS.md",
+
     "projects/paper2/CLOSURE_CHECKPOINT_2026-11-22.md",
     "projects/paper2/GOVERNANCE.md"
 ]
@@ -32,5 +32,7 @@ def read_document(root, identifier):
         data=stream.read(1024*1024+1)
     if len(data)>1024*1024:
         raise ValueError("Document exceeds local viewer limit")
+    if not data.strip():
+        raise ValueError("Empty governance document; content required")
     return {"path":identifier,"sha256":sha256(data).hexdigest(),
             "approval_status":"NOT_VERIFIED","text":data.decode("utf-8")}
