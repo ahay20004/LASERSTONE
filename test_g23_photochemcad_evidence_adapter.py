@@ -107,6 +107,29 @@ class PhotochemCADEvidenceAdapterAcceptanceTests(unittest.TestCase):
             delta=1e-28,
         )
 
+    def test_reported_zero_is_not_missing(self):
+        result = normalize_photochemcad_record(dict(ASN_BX, epsilon_M_cm=0, phi_f=0))
+        self.assertEqual(result["sigma_a_cm2"], 0.0)
+        self.assertEqual(result["field_evidence"]["epsilon_M_cm"], REPORTED)
+        self.assertEqual(result["field_evidence"]["sigma_a_cm2"], DERIVED)
+        self.assertEqual(result["field_evidence"]["phi_f"], REPORTED)
+
+    def test_invalid_extinction(self):
+        for value in (-1, float("nan"), float("inf"), -float("inf")):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                epsilon_to_sigma_cm2(value)
+        for value in (True, "56200"):
+            with self.subTest(value=value), self.assertRaises(TypeError):
+                epsilon_to_sigma_cm2(value)
+
+    def test_large_finite_extinction(self):
+        from math import isfinite
+        self.assertTrue(isfinite(epsilon_to_sigma_cm2(1e308)))
+
+    def test_positive_underflow_is_not_reported_as_zero(self):
+        with self.assertRaises(ValueError):
+            epsilon_to_sigma_cm2(5e-324)
+
 
 if __name__ == "__main__":
     unittest.main()
