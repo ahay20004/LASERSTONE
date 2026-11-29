@@ -79,4 +79,4 @@ jobs:
       - name: Windows launcher check
         if: runner.os == 'Windows'
         shell: cmd
-        run: run_laserstone_unified_windows.bat --check
+        run: run_laserstone_unified_windows.bat --release-check
