@@ -25,7 +25,7 @@ Owner directive, 2026-11-29: preserve all governing documents, declarations, reg
 - [RESOURCE_AVAILABILITY_STANDARD.md](../RESOURCE_AVAILABILITY_STANDARD.md)
 - [SCIENTIFIC_EDUCATIONAL_CHARTER.md](../SCIENTIFIC_EDUCATIONAL_CHARTER.md)
 - [SCIENTIFIC_VISUALIZATION_STANDARD.md](../SCIENTIFIC_VISUALIZATION_STANDARD.md)
-- [city/docs/BUILDING_STANDARDS.md](../city/docs/BUILDING_STANDARDS.md)
+- Pending recovery: `city/docs/BUILDING_STANDARDS.md` is empty; excluded from readable catalogue until original content is recovered.
 - [projects/paper2/CLOSURE_CHECKPOINT_2026-11-22.md](../projects/paper2/CLOSURE_CHECKPOINT_2026-11-22.md)
 - [projects/paper2/GOVERNANCE.md](../projects/paper2/GOVERNANCE.md)
 
