@@ -57,6 +57,17 @@ class UnifiedViewTests(unittest.TestCase):
         self.assertIn('connect-src \'none\'', result)
         self.assertEqual(original, (SOURCE / "index.html").read_text(encoding="utf-8"))
 
+    def test_visible_checkout_identity(self):
+        from unittest.mock import patch
+        from local_unified_view import checkout_identity
+        with patch("local_unified_view.checkout_identity", return_value=("a"*40, "CLEAN")):
+            html = build().read_text(encoding="utf-8")
+        self.assertIn('id="local-build-identity"', html)
+        self.assertIn("Source revision: <code>" + "a"*40 + "</code>", html)
+        self.assertIn("CLEAN", html)
+        with patch("local_unified_view.subprocess.check_output", side_effect=OSError):
+            self.assertEqual(checkout_identity(), ("UNKNOWN", "UNVERIFIED"))
+
     def test_registered_pipeline_and_council(self):
         from local_scientific_bridge import evaluate_registered_records
         from agent_council import ROLES
