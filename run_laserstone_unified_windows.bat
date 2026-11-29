@@ -14,6 +14,10 @@ if not errorlevel 1 (
  )
  set "PY=python"
 )
+if /i "%~1"=="--inventory" (
+ %PY% agent_local_inventory.py
+ exit /b
+)
 if /i "%~1"=="--acceptance" (
  %PY% laserstone_windows_acceptance.py
  exit /b
