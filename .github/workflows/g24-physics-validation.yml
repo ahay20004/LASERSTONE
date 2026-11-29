@@ -82,6 +82,14 @@ jobs:
 
       - run: python -m unittest discover -s tests -p test_editorial_*.py -v
 
+      - run: python -m unittest discover -s tests -p test_physical_constants.py -v
+      - run: python -m unittest discover -s tests -p test_scientific_knowledge.py -v
+      - run: python -m unittest discover -s tests -p test_scientific_pathways.py -v
+      - run: python -m unittest discover -s tests -p test_scientific_result_format.py -v
+      - run: python -m unittest discover -s tests -p test_scientific_uncertainty_bridge.py -v
+      - run: python -m unittest discover -s tests -p test_scientific_workspace.py -v
+      - run: python -m unittest discover -s tests -p test_resource_catalog.py -v
+
       - name: Windows launcher check
         if: runner.os == 'Windows'
         shell: cmd
