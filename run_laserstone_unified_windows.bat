@@ -50,6 +50,16 @@ if /i "%~1"=="--selected-release" (
  %PY% release_launch.py "%~2"
  exit /b
 )
+if /i "%~1"=="--install-release-shortcut" (
+ if "%~2"=="" exit /b 4
+ %PY% -c "import sys; from release_launch import resolve_release; resolve_release(sys.argv[1])" "%~2"
+ if errorlevel 1 exit /b 1
+ set "LS_RELEASE_ROOT=%~f2"
+ powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; $w=New-Object -ComObject WScript.Shell; $p=Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'LASERSTONE.lnk'; $s=$w.CreateShortcut($p); $s.TargetPath=(Join-Path (Get-Location).Path 'run_laserstone_unified_windows.bat'); $s.Arguments='--selected-release '+[char]34+$env:LS_RELEASE_ROOT+[char]34; $s.WorkingDirectory=(Get-Location).Path; $s.Description='LASERSTONE selected release'; $s.Save()"
+ if errorlevel 1 exit /b 3
+ echo Desktop shortcut linked to selected release.
+ exit /b 0
+)
 if /i "%~1"=="--install-shortcut" (
  powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; $w=New-Object -ComObject WScript.Shell; $p=Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'LASERSTONE.lnk'; $s=$w.CreateShortcut($p); $s.TargetPath=(Join-Path (Get-Location).Path 'run_laserstone_unified_windows.bat'); $s.WorkingDirectory=(Get-Location).Path; $s.Description='LASERSTONE local launcher'; $s.Save()"
  if errorlevel 1 (
