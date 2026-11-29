@@ -33,3 +33,8 @@ Empty or incomplete documents remain visible in the remediation register. Recove
 - [projects/paper2/GOVERNANCE.md](../projects/paper2/GOVERNANCE.md)
 
 Inventory baseline: 21278b8b23b1ffc07af5cb1c8c07478087516b1c. This initial index is not an exhaustive audit of all historical branches or local records. Leadership console integration and acceptance remain required.
+
+## Completed city drafts — pending approval
+- [city/docs/CAMPUS_ARCHITECTURE.md](../city/docs/CAMPUS_ARCHITECTURE.md)
+- [city/docs/UNIVERSITY_MASTER_PLAN.md](../city/docs/UNIVERSITY_MASTER_PLAN.md)
+- [city/README_CITY.md](../city/README_CITY.md)
