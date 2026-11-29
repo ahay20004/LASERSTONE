@@ -10,7 +10,7 @@ from release_selection import selection_lock, _select_release
 def is_windows():
     return os.name == "nt"
 
-def prepare_update(repository, releases_root, commit, *, approved=False):
+def prepare_update(repository, releases_root, commit, *, approved=False, fetch=False):
     if approved is not True:
         raise PermissionError("Explicit release approval required")
     if not is_windows():
@@ -21,6 +21,10 @@ def prepare_update(repository, releases_root, commit, *, approved=False):
     root = Path(releases_root).resolve()
     if root == repository or repository in root.parents or root in repository.parents:
         raise ValueError("Release root must be separate from source")
+    if fetch is True:
+        subprocess.run(["git", "-C", str(repository), "fetch", "--no-tags",
+                        "https://github.com/ahay20004/LASERSTONE.git", commit],
+                       check=True, timeout=180)
     root.mkdir(parents=True, exist_ok=True)
     with selection_lock(root):
         target = root / commit
@@ -49,6 +53,7 @@ if __name__ == "__main__":
     parser.add_argument("releases_root")
     parser.add_argument("commit")
     parser.add_argument("--approve", action="store_true")
+    parser.add_argument("--fetch", action="store_true")
     args = parser.parse_args()
     print(json.dumps(prepare_update(args.repository, args.releases_root,
-                                    args.commit, approved=args.approve)))
+                                    args.commit, approved=args.approve, fetch=args.fetch)))
