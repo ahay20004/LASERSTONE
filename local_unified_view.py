@@ -127,7 +127,10 @@ Classification: <strong>{escape(report["output"]["classification"])}</strong></p
 </style>
 <section id="laserstone-welcome" class="section" aria-label="LASERSTONE welcome">
 <div class="welcome-inner">
+<img src="./icon.svg" width="88" height="88" alt="LASERSTONE" style="display:block;margin:0 auto 12px">
 <p style="color:#8ee7eb;letter-spacing:.12em;font-size:.85rem">LASERSTONE™ · SCIENTIFIC RESEARCH PLATFORM</p>
+<p data-welcome-lang="en" lang="en">Physics · Photonics · Scientific Intelligence</p>
+<p data-welcome-lang="ar" lang="ar" dir="rtl" hidden>الفيزياء · الفوتونيات · الذكاء العلمي</p>
 <svg class="laser-scene" viewBox="0 0 780 270" role="img" aria-label="Conceptual laser resonator with pump, gain medium, two mirrors and output beam" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="ls-beam" x1="0" x2="1"><stop stop-color="#67e9fa" stop-opacity=".2"/><stop offset=".5" stop-color="#79faff"/><stop offset="1" stop-color="#38f0dc"/></linearGradient>
