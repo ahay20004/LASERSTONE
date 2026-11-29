@@ -9,6 +9,11 @@ Owner directive, 2026-11-29: preserve all governing documents, declarations, reg
 - Historical reports do not constitute current approval. No automatic release or execution authorization.
 - Preserve originals and require explicit approval for substantive amendments.
 
+## Restored historical records
+- [BLOCKER_RESOLUTION_REGISTER.md](../BLOCKER_RESOLUTION_REGISTER.md)
+- [RESOURCE_ACCEPTANCE_REPORT.md](../RESOURCE_ACCEPTANCE_REPORT.md)
+- [SESSION_CLOSURE_AUDIT.md](../SESSION_CLOSURE_AUDIT.md)
+
 ## Initial index (existing repository documents; approval status must be verified individually)
 - [AGENT_COUNCIL.md](../AGENT_COUNCIL.md)
 - [G24_CONSOLIDATION_REGISTER.md](../G24_CONSOLIDATION_REGISTER.md)
