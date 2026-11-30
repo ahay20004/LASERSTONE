@@ -1,9 +1,12 @@
 """Regression checks for the public Hugging Face payload scanner."""
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
 
-from cloud.huggingface.audit_public_payload import ALLOWED, inspect
+from cloud.huggingface.audit_public_payload import ALLOWED, APPROVED_PNG_SHA256, inspect
+
+SITE = Path(__file__).resolve().parent / "site"
 
 
 class PublicPayloadAuditTests(unittest.TestCase):
@@ -27,8 +30,15 @@ class PublicPayloadAuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for name in ALLOWED:
-                (root / name).write_text("Public LASERSTONE preview", encoding="utf-8")
+                if name in APPROVED_PNG_SHA256:
+                    shutil.copyfile(SITE / name, root / name)
+                else:
+                    (root / name).write_text("Public LASERSTONE preview", encoding="utf-8")
             self.assertEqual(inspect(root), [])
+            (root / "laserstone-192.png").write_bytes(b"unexpected icon")
+            self.assertEqual(inspect(root), [
+                "Public icon differs from the approved asset: laserstone-192.png",
+            ])
 
 
 if __name__ == "__main__":

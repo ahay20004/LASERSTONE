@@ -5,7 +5,7 @@ Status: **NOT APPROVED FOR MERGE OR PUBLIC DEPLOYMENT**. Owner authorized remedi
 ## Separation
 - Release PR #4 includes static preview, governance tooling, test fixtures and manual deploy workflow.
 - Scientific integration and modified `main.py` remain in PR #3; no core or university modifications in this isolated PR.
-- `cloud/MISSION_CONTROL_ROADMAP.md` and `cloud/site/_headers` are test/review files; neither is included in the six-file Hugging Face deploy allowlist.
+- `cloud/MISSION_CONTROL_ROADMAP.md` and `cloud/site/_headers` are test/review files; neither is included in the eight-file Hugging Face deploy allowlist.
 
 ## Security and permission gates — unresolved
 - [ ] Verify repository visibility and all public assets for private research data, identifying information, unpublished claims and third-party licenses.
@@ -22,7 +22,7 @@ Status: **NOT APPROVED FOR MERGE OR PUBLIC DEPLOYMENT**. Owner authorized remedi
 - [ ] Owner explicitly reviews and approves the **exact** release SHA after all checks.
 
 ## CI evidence
-The isolated Windows/Linux workflow compiles the cloud code, runs static preview and governance tests, verifies original G23 scientific regressions, and stages a six-file allowlisted payload. CI success is necessary but not sufficient for publication.
+The isolated Windows/Linux workflow compiles the cloud code, runs static preview and governance tests, verifies original G23 scientific regressions, and stages a eight-file allowlisted payload. CI success is necessary but not sufficient for publication.
 
 ## Publication decision
 **HOLD**. No merge and no Hugging Face upload under conditional remediation authorization.

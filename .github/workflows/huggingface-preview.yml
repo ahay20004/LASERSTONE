@@ -62,7 +62,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           folder = Path('/tmp/laserstone-hf-preview')
-          allowed = {'README.md', 'index.html', 'style.css', 'i18n.js', 'icon.svg', 'manifest.webmanifest'}
+          allowed = {'README.md', 'index.html', 'style.css', 'i18n.js', 'icon.svg', 'manifest.webmanifest', 'laserstone-192.png', 'laserstone-512.png'}
           actual = {p.name for p in folder.iterdir()}
           assert actual == allowed, f'Unexpected public assets: {actual ^ allowed}'
           assert all(p.is_file() and not p.is_symlink() for p in folder.iterdir())
