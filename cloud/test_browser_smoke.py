@@ -11,11 +11,27 @@ def main():
             page = browser.new_page(viewport=viewport)
             errors = []
             page.on("pageerror", lambda err: errors.append(str(err)))
+            page.clock.install()
             page.goto(SITE)
             assert page.locator("html").get_attribute("lang") in ("en", "ar")
             assert page.locator("#main").count() == 1
             welcome = page.locator("#public-welcome-title")
             assert welcome.is_visible()
+            resonator = page.locator(".public-resonator svg")
+            assert resonator.is_visible()
+            bounds = resonator.bounding_box()
+            assert bounds and bounds["x"] >= 0
+            assert bounds["x"] + bounds["width"] <= viewport["width"]
+            assert resonator.locator("#ls-hr-mirror").count() == 1
+            assert resonator.locator("#ls-oc-mirror").count() == 1
+            mirror = resonator.locator("#ls-hr-mirror")
+            pump = resonator.locator(".laser-pump").first
+            original_geometry = mirror.get_attribute("d")
+            original_color = pump.get_attribute("stroke")
+            page.clock.run_for(3300)
+            assert mirror.get_attribute("d") != original_geometry
+            assert pump.get_attribute("stroke") != original_color
+            assert pump.get_attribute("stroke") == resonator.locator(".laser-output").first.get_attribute("stroke")
             assert welcome.inner_text() == "Welcome to LASERSTONE™"
             assert page.locator("#language-select").count() == 1
             page.locator("#language-select").select_option("ar")
