@@ -14,15 +14,20 @@ def main():
             page.goto(SITE)
             assert page.locator("html").get_attribute("lang") in ("en", "ar")
             assert page.locator("#main").count() == 1
+            welcome = page.locator("#public-welcome-title")
+            assert welcome.is_visible()
+            assert welcome.inner_text() == "Welcome to LASERSTONE™"
             assert page.locator("#language-select").count() == 1
             page.locator("#language-select").select_option("ar")
             assert page.locator("html").get_attribute("dir") == "rtl"
             assert page.locator("html").get_attribute("lang") == "ar"
+            assert welcome.inner_text() == "مرحبًا بكم في LASERSTONE™"
             page.reload()
             assert page.locator("html").get_attribute("dir") == "rtl"
             page.locator("#language-select").select_option("en")
             assert page.locator("html").get_attribute("dir") == "ltr"
             assert page.locator("html").get_attribute("lang") == "en"
+            assert welcome.inner_text() == "Welcome to LASERSTONE™"
             assert not errors, errors
             page.close()
         browser.close()
