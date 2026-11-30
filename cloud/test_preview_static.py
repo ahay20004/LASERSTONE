@@ -129,6 +129,10 @@ class PreviewTests(unittest.TestCase):
             self.assertTrue((SITE / ref).is_file(), f"Missing: {ref}")
         manifest = json.loads((SITE / "manifest.webmanifest").read_text(encoding="utf-8"))
         self.assertTrue(manifest["name"])
+        self.assertEqual(
+            {icon["sizes"] for icon in manifest["icons"] if icon["type"] == "image/png"},
+            {"192x192", "512x512"},
+        )
         for icon in manifest["icons"]:
             self.assertTrue((SITE / icon["src"]).is_file())
 
@@ -155,7 +159,7 @@ class PreviewTests(unittest.TestCase):
 
     def test_staging_has_only_approved_public_assets(self):
         script = SITE.parent / "huggingface" / "prepare_space.py"
-        allowed = {"README.md", "index.html", "style.css", "i18n.js", "icon.svg", "manifest.webmanifest"}
+        allowed = {"README.md", "index.html", "style.css", "i18n.js", "icon.svg", "manifest.webmanifest", "laserstone-192.png", "laserstone-512.png"}
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / "preview"
             subprocess.run([sys.executable, str(script), "--output", str(target)],
@@ -167,7 +171,7 @@ class PreviewTests(unittest.TestCase):
     def test_security_headers_are_not_claimed_as_deployed(self):
         # These headers are a source template, not enforced by the static HF Space.
         script = (SITE.parent / "huggingface" / "prepare_space.py").read_text(encoding="utf-8")
-        self.assertIn('ASSETS = ("index.html", "style.css", "i18n.js", "icon.svg", "manifest.webmanifest")', script)
+        self.assertIn('ASSETS = ("index.html", "style.css", "i18n.js", "icon.svg", "manifest.webmanifest", "laserstone-192.png", "laserstone-512.png")', script)
         self.assertIn("NOT applied by this static Space", script)
 
     def test_cockpit_controls_are_accessible_and_non_operational(self):

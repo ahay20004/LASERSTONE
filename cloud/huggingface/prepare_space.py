@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / "cloud" / "site"
 README = Path(__file__).resolve().parent / "README.md"
-ASSETS = ("index.html", "style.css", "i18n.js", "icon.svg", "manifest.webmanifest")
+ASSETS = ("index.html", "style.css", "i18n.js", "icon.svg", "manifest.webmanifest", "laserstone-192.png", "laserstone-512.png")
 FORBIDDEN = ("_headers",)
 
 def main():
