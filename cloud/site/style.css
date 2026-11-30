@@ -163,3 +163,30 @@ footer{background:#030c1c;border-top:1px solid #126da7;color:#a7cee2}
   font-size: clamp(24px, 5vw, 42px);
   line-height: 1.25;
 }
+
+.public-resonator {
+  width: min(100%, 780px);
+  margin: clamp(12px, 2vw, 24px) auto 0;
+}
+.public-resonator .laser-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.public-resonator [data-welcome-lang] { display: none; }
+html[lang="en"] .public-resonator [data-welcome-lang="en"],
+html[lang="ar"] .public-resonator [data-welcome-lang="ar"] { display: block; }
+.public-resonator .scene-caption { font-size: .82rem; }
+.public-resonator .resonator-status { color: #b8e8f2; }
+
+/* BEGIN SHARED RESONATOR */
+.public-resonator .beam{animation:laser-pulse 3.6s ease-in-out infinite;transform-origin:center}
+.public-resonator .laser-mirror{transition:stroke .8s ease,fill .8s ease}
+.public-resonator .laser-output{transition:stroke 1s ease}
+.public-resonator .pump{animation:laser-pulse 2.6s ease-in-out infinite}
+.public-resonator .gain{animation:laser-glow 3s ease-in-out infinite}
+@keyframes laser-pulse{50%{opacity:.45}}
+@keyframes laser-glow{50%{opacity:.68}}
+@media(prefers-reduced-motion:reduce){.public-resonator .beam,.public-resonator .pump,.public-resonator .gain{animation:none}}
+/* END SHARED RESONATOR */

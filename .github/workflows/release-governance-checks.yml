@@ -32,6 +32,11 @@ jobs:
           python-version: '3.12'
       - name: Compile
         run: python -m compileall -q cloud
+      - name: Verify the shared Windows resonator source
+        shell: bash
+        run: |
+          git show ecdfd2e2974a4b5a3fb1fc04cba2adea27f66fea:local_unified_view.py > "$RUNNER_TEMP/laserstone-resonator-source.py"
+          python cloud/sync_resonator.py "$RUNNER_TEMP/laserstone-resonator-source.py" --check
       - name: JavaScript syntax verification
         run: node --check cloud/site/i18n.js
       - name: Preview and governance regression
