@@ -46,6 +46,14 @@ def launch_dashboard(ranked_plants):
     )
 
     title.pack(pady=10)
+
+    def open_spectral_evidence():
+        from g23_evidence_desktop import open_evidence_dialog
+        open_evidence_dialog(window)
+
+    tk.Button(window, text="SPECTRAL EVIDENCE / الأدلة الطيفية",
+              command=open_spectral_evidence).pack(pady=4)
+
     
 
     control_frame = tk.LabelFrame(

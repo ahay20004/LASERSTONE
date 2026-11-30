@@ -1,0 +1,30 @@
+{
+  "name": "LASERSTONE\u2122 Spectral Evidence",
+  "short_name": "LASERSTONE",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#10253b",
+  "theme_color": "#10253b",
+  "icons": [
+    {
+      "purpose": "any",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "src": "/mobile/icon.svg"
+    },
+    {
+      "purpose": "any",
+      "type": "image/png",
+      "sizes": "192x192",
+      "src": "/mobile/branding/laserstone-192.png"
+    },
+    {
+      "purpose": "any",
+      "type": "image/png",
+      "sizes": "512x512",
+      "src": "/mobile/branding/laserstone-512.png"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+name: Development 7 G23 adapter regression
+on:
+  push:
+    branches: [development7/g23-evidence-integration, development8/unified-scientific-integration, development8/engine-chain-integration]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  adapter:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_g23_photochemcad_evidence_adapter test_g23_physical_spectral_evidence_engine test_g23_photochemcad_integration_gate test_development7_compatibility test_development7_registry test_development7_decision test_development7_reporting test_development7_hub test_development7_validation test_development7_web test_development7_operational test_development7_mobile test_development7_cloud test_development8_physical_quantities

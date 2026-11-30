@@ -1,0 +1,77 @@
+name: Development 8 scientific integration
+on:
+  push:
+    branches: [development8/unified-scientific-integration, development8/engine-chain-integration]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scientific:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restored scientific regression
+        run: |
+          set -e
+          python -m unittest discover -s tests -p test_unified_scientific_engine.py -v
+          python -m unittest discover -s tests -p test_equation_registry.py -v
+          python -m unittest discover -s tests -p test_equation_domain_gate.py -v
+          python -m unittest discover -s tests -p test_physical_constants.py -v
+          python -m unittest discover -s tests -p test_scientific_result_format.py -v
+        shell: bash
+      - name: G23 physical quantity regression
+        run: python -m unittest -v test_development8_physical_quantities
+      - name: Agent Council governance regression
+        run: python -m unittest discover -s tests -p 'test_agent_*.py' -v
+        if: ${{ !cancelled() }}
+      - name: Regression scientific_knowledge
+        if: ${{ !cancelled() }}
+        run: python -m unittest discover -s tests -p 'test_scientific_knowledge.py' -v
+      - name: Regression scientific_pathways
+        if: ${{ !cancelled() }}
+        run: python -m unittest discover -s tests -p 'test_scientific_pathways.py' -v
+      - name: Regression scientific_uncertainty_bridge
+        if: ${{ !cancelled() }}
+        run: python -m unittest discover -s tests -p 'test_scientific_uncertainty_bridge.py' -v
+      - name: Regression measurement_uncertainty
+        if: ${{ !cancelled() }}
+        run: python -m unittest discover -s tests -p 'test_measurement_uncertainty.py' -v
+      - name: Regression scientific_workspace
+        if: ${{ !cancelled() }}
+        run: python -m unittest discover -s tests -p 'test_scientific_workspace.py' -v
+
+      - name: G24 integrated engine chain regression
+        if: ${{ !cancelled() }}
+        run: python -m unittest discover -s . -p 'test_g24_*.py' -v
+      - name: Regression council_workspace
+        if: ${{ !cancelled() }}
+        run: python -m unittest discover -s tests -p 'test_council_workspace.py' -v
+      - name: Regression local_scientific_bridge
+        if: ${{ !cancelled() }}
+        run: python -m unittest discover -s tests -p 'test_local_scientific_bridge.py' -v
+      - name: Regression local_unified_view
+        if: ${{ !cancelled() }}
+        run: python -m unittest discover -s tests -p 'test_local_unified_view.py' -v
+      - name: Regression governance_catalog
+        if: ${{ !cancelled() }}
+        run: python -m unittest discover -s tests -p 'test_governance_catalog.py' -v
+
+      - name: Unified Windows launcher release check
+        if: ${{ runner.os == 'Windows' && !cancelled() }}
+        shell: cmd
+        run: call run_laserstone_unified_windows.bat --release-check
+      - name: Release and resource regression
+        if: ${{ !cancelled() }}
+        run: |
+          python -m unittest discover -s tests -p 'test_release_*.py' -v
+          python -m unittest discover -s tests -p 'test_resource_*.py' -v
+        shell: bash
