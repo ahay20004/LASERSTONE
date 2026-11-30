@@ -1,5 +1,5 @@
 {
-  "name": "LASERSTONE™ Spectral Evidence",
+  "name": "LASERSTONE\u2122 Spectral Evidence",
   "short_name": "LASERSTONE",
   "id": "/",
   "start_url": "/",
@@ -9,10 +9,22 @@
   "theme_color": "#10253b",
   "icons": [
     {
-      "src": "/mobile/icon.svg",
-      "sizes": "any",
+      "purpose": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "sizes": "any",
+      "src": "/mobile/icon.svg"
+    },
+    {
+      "purpose": "any",
+      "type": "image/png",
+      "sizes": "192x192",
+      "src": "/mobile/branding/laserstone-192.png"
+    },
+    {
+      "purpose": "any",
+      "type": "image/png",
+      "sizes": "512x512",
+      "src": "/mobile/branding/laserstone-512.png"
     }
   ]
 }

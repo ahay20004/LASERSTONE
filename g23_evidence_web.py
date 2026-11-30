@@ -5,10 +5,12 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from html import escape
 from g23_spectral_evidence_hub import analyze_record
 
+BRANDING_ASSETS = {'/mobile/branding/favicon.ico': 'image/x-icon', '/mobile/branding/laserstone-180.png': 'image/png', '/mobile/branding/laserstone-192.png': 'image/png', '/mobile/branding/laserstone-512.png': 'image/png'}
+
 PAGE = """<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LASERSTONE Spectral Evidence</title>
-<link rel="manifest" href="/mobile/manifest.webmanifest"><meta name="theme-color" content="#10253b">
+<link rel="icon" href="/mobile/branding/favicon.ico"><link rel="apple-touch-icon" href="/mobile/branding/laserstone-180.png"><link rel="manifest" href="/mobile/manifest.webmanifest"><meta name="theme-color" content="#10253b">
 <style>body{font:16px system-ui;margin:1rem auto;padding:0 1rem;max-width:760px;background:#f5f7fa;color:#172638}textarea,button{box-sizing:border-box;width:100%;font:inherit;padding:12px}textarea{height:240px}button{background:#17634c;color:white;border:0;border-radius:8px;margin-top:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}h1{font-size:1.5rem}</style>
 <h1>LASERSTONE™</h1><h2>Spectral Evidence / الأدلة الطيفية</h2>
 <p>Local preview. Spectral evidence does not establish laser gain.</p>
@@ -36,7 +38,7 @@ def analyze_payload(payload):
 
 class Handler(BaseHTTPRequestHandler):
     def respond(self, status, body, content_type):
-        data = body.encode("utf-8")
+        data = body.encode("utf-8") if isinstance(body, str) else body
         self.send_response(status)
         self.send_header("Content-Type", content_type + "; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
@@ -48,6 +50,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/":
             self.respond(200, PAGE, "text/html")
+        elif self.path in BRANDING_ASSETS:
+            asset = Path(__file__).resolve().parent / self.path.lstrip("/")
+            self.respond(200, asset.read_bytes(), BRANDING_ASSETS[self.path])
         elif self.path in ("/mobile/manifest.webmanifest", "/mobile/icon.svg"):
             asset = Path(__file__).resolve().parent / self.path.lstrip("/")
             self.respond(200, asset.read_text(encoding="utf-8"), "application/manifest+json" if asset.suffix == ".webmanifest" else "image/svg+xml")

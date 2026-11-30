@@ -4,7 +4,7 @@ import hmac
 import base64
 import binascii
 from pathlib import Path
-from g23_evidence_web import PAGE, analyze_payload
+from g23_evidence_web import PAGE, analyze_payload, BRANDING_ASSETS
 
 def application(environ, start_response):
     def reply(status, body, mime="text/plain", extra=()):
@@ -29,6 +29,9 @@ def application(environ, start_response):
         return reply("401 Unauthorized", "Private pilot", extra=[("WWW-Authenticate",'Basic realm="LASERSTONE", charset="UTF-8"')])
     if method == "GET" and path == "/":
         return reply("200 OK", PAGE.replace("Local preview.", "Private cloud pilot."), "text/html")
+    if method == "GET" and path in BRANDING_ASSETS:
+        asset = Path(__file__).resolve().parent / path.lstrip("/")
+        return reply("200 OK", asset.read_bytes(), BRANDING_ASSETS[path])
     if method == "GET" and path in ("/mobile/manifest.webmanifest","/mobile/icon.svg"):
         asset = Path(__file__).resolve().parent / path.lstrip("/")
         return reply("200 OK", asset.read_bytes(), "application/manifest+json" if asset.suffix == ".webmanifest" else "image/svg+xml")
