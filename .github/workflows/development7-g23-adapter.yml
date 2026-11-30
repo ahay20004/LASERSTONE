@@ -1,7 +1,7 @@
 name: Development 7 G23 adapter regression
 on:
   push:
-    branches: [development7/g23-evidence-integration, development8/unified-scientific-integration]
+    branches: [development7/g23-evidence-integration, development8/unified-scientific-integration, development8/engine-chain-integration]
   pull_request:
     branches: [main]
 permissions:
