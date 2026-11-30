@@ -1,7 +1,7 @@
 name: Development 8 scientific integration
 on:
   push:
-    branches: [development8/unified-scientific-integration]
+    branches: [development8/unified-scientific-integration, development8/engine-chain-integration]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -48,3 +48,7 @@ jobs:
       - name: Regression scientific_workspace
         if: ${{ !cancelled() }}
         run: python -m unittest discover -s tests -p 'test_scientific_workspace.py' -v
+
+      - name: G24 integrated engine chain regression
+        if: ${{ !cancelled() }}
+        run: python -m unittest discover -s . -p 'test_g24_*.py' -v
