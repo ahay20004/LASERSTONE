@@ -30,6 +30,8 @@ jobs:
         shell: bash
       - name: G23 physical quantity regression
         run: python -m unittest -v test_development8_physical_quantities
+      - name: G23 simulation exchange regression
+        run: python -m unittest -v test_g23_simulation_exchange_contract
       - name: Agent Council governance regression
         run: python -m unittest discover -s tests -p 'test_agent_*.py' -v
         if: ${{ !cancelled() }}
