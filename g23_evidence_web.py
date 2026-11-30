@@ -12,9 +12,24 @@ PAGE = """<!doctype html><html lang="en"><meta charset="utf-8">
 <style>body{font:16px system-ui;margin:1rem auto;padding:0 1rem;max-width:760px;background:#f5f7fa;color:#172638}textarea,button{box-sizing:border-box;width:100%;font:inherit;padding:12px}textarea{height:240px}button{background:#17634c;color:white;border:0;border-radius:8px;margin-top:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}h1{font-size:1.5rem}</style>
 <h1>LASERSTONE™</h1><h2>Spectral Evidence / الأدلة الطيفية</h2>
 <p>Local preview. Spectral evidence does not establish laser gain.</p>
-<label for="raw">Evidence JSON</label><textarea id="raw" placeholder="Paste sourced JSON"></textarea>
+<section style="background:white;padding:16px;border-radius:12px;margin-bottom:16px">
+<h2>Welcome / مرحباً بكم</h2>
+<label for="role">Researcher / الباحث</label>
+<select id="role"><option>Researcher / باحث</option><option>Student / طالب</option><option>Faculty / عضو هيئة تدريس</option></select>
+<h3>Scientific inputs / المدخلات العلمية</h3>
+<label>PhotochemCAD ID <input id="pid"></label><br>
+<label>Compound / المادة <input id="compound"></label><br>
+<label>Source URL <input id="source" type="url"></label><br>
+<label>Absorption (nm) <input id="abs" type="number" min="0" step="any"></label><br>
+<label>Emission (nm) <input id="em" type="number" min="0" step="any"></label><br>
+<label>Extinction (M⁻¹ cm⁻¹) <input id="eps" type="number" min="0" step="any"></label><br>
+<label>Quantum yield (0–1) <input id="phi" type="number" min="0" max="1" step="any"></label>
+<button id="prepare" type="button">Prepare evidence / تجهيز البيانات</button>
+<p>Only enter values supported by the cited source. / أدخل القيم المدعومة بالمصدر فقط.</p>
+</section>
+<label for="raw">Evidence JSON — advanced / متقدم</label><textarea id="raw" placeholder="Paste sourced JSON"></textarea>
 <button id="run">Analyze / تحليل</button><pre id="result" aria-live="polite"></pre>
-<script>document.getElementById('run').onclick=async()=>{const out=document.getElementById('result');try{const r=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:document.getElementById('raw').value});out.textContent=JSON.stringify(await r.json(),null,2)}catch(e){out.textContent='Analysis unavailable'}};</script></html>"""
+<script>document.getElementById('prepare').onclick=()=>{const v=id=>document.getElementById(id).value.trim();const raw={photochemcad_id:v('pid'),name:v('compound'),source_url:v('source')};for(const [id,key] of [['abs','lambda_abs_nm'],['em','lambda_em_nm'],['eps','epsilon_M_cm'],['phi','phi_f']]){if(v(id)!=='')raw[key]=Number(v(id));}document.getElementById('raw').value=JSON.stringify(raw,null,2);};document.getElementById('run').onclick=async()=>{const out=document.getElementById('result');try{const r=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:document.getElementById('raw').value});out.textContent=JSON.stringify(await r.json(),null,2)}catch(e){out.textContent='Analysis unavailable'}};</script></html>"""
 
 def analyze_payload(payload):
     return json.dumps(analyze_record(json.loads(payload)), ensure_ascii=False, allow_nan=False)
