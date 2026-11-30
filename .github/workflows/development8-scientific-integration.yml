@@ -1,0 +1,32 @@
+name: Development 8 scientific integration
+on:
+  push:
+    branches: [development8/unified-scientific-integration]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scientific:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restored scientific regression
+        run: |
+          set -e
+          python -m unittest discover -s tests -p test_unified_scientific_engine.py -v
+          python -m unittest discover -s tests -p test_equation_registry.py -v
+          python -m unittest discover -s tests -p test_equation_domain_gate.py -v
+          python -m unittest discover -s tests -p test_physical_constants.py -v
+          python -m unittest discover -s tests -p test_scientific_result_format.py -v
+        shell: bash
+      - name: G23 physical quantity regression
+        run: python -m unittest -v test_development8_physical_quantities
