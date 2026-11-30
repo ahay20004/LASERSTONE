@@ -52,3 +52,15 @@ jobs:
       - name: G24 integrated engine chain regression
         if: ${{ !cancelled() }}
         run: python -m unittest discover -s . -p 'test_g24_*.py' -v
+      - name: Regression council_workspace
+        if: ${{ !cancelled() }}
+        run: python -m unittest discover -s tests -p 'test_council_workspace.py' -v
+      - name: Regression local_scientific_bridge
+        if: ${{ !cancelled() }}
+        run: python -m unittest discover -s tests -p 'test_local_scientific_bridge.py' -v
+      - name: Regression local_unified_view
+        if: ${{ !cancelled() }}
+        run: python -m unittest discover -s tests -p 'test_local_unified_view.py' -v
+      - name: Regression governance_catalog
+        if: ${{ !cancelled() }}
+        run: python -m unittest discover -s tests -p 'test_governance_catalog.py' -v
