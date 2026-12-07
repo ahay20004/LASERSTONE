@@ -1,7 +1,7 @@
 name: Integrated acceptance
 on:
   push:
-    branches: [main, integration/p01-p07-acceptance, integration/post-merge-verification]
+    branches: [main, integration/p01-p07-acceptance, integration/post-merge-verification, development10/gr01-functional-activation]
 permissions:
   contents: read
 jobs:
@@ -15,4 +15,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest -v test_registry_coverage_integrity test_exchange_evidence_snapshot test_owner_risk_gate test_mobile_preview_assets
+      - run: python -m unittest -v test_registry_coverage_integrity test_exchange_evidence_snapshot test_owner_risk_gate test_mobile_preview_assets test_private_access
