@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "scope": "Registered modules remaining 16",
+  "results": [
+    {
+      "name": "physics_consistency_engine",
+      "blob": "4afd8130c32a7d9444805b584b1d9fbf741e40ff",
+      "functions": [
+        {
+          "name": "validate_scores",
+          "parameters": "plant"
+        },
+        {
+          "name": "evaluate_physics_consistency",
+          "parameters": "plant"
+        },
+        {
+          "name": "classify_consistency",
+          "parameters": "score"
+        },
+        {
+          "name": "audit_physical_evidence",
+          "parameters": "plant"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "photobleaching_engine",
+      "blob": "42f309a46ad3a5bc5cb138db179e89ab06811b22",
+      "functions": [
+        {
+          "name": "evaluate_photobleaching_stability",
+          "parameters": "plant,\n    thermal_score,\n    feasibility_score"
+        },
+        {
+          "name": "classify_photobleaching",
+          "parameters": "score"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "patent_potential_engine",
+      "blob": "80e76f6bc4b6b5625848a5e4a5e6ba31d1f1defb",
+      "functions": [
+        {
+          "name": "evaluate_patent_potential",
+          "parameters": "plant"
+        },
+        {
+          "name": "classify_patent_potential",
+          "parameters": "score"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "scientific_recommendation_engine",
+      "blob": "85c28efbcdf64f95f6096d40cfb8f97378f25300",
+      "functions": [
+        {
+          "name": "convert_quality_to_score",
+          "parameters": "value"
+        },
+        {
+          "name": "generate_scientific_recommendations",
+          "parameters": "plant"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "strategic_advisor_engine",
+      "blob": "9ccaa993aadd14ec4b4efd4706a67c17b210ff34",
+      "functions": [
+        {
+          "name": "generate_strategic_advice",
+          "parameters": "ranked_plants"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "operation_mode_engine",
+      "blob": "bc3b6d17959b70e1ef46c6159e4d3ef642136c4e",
+      "functions": [
+        {
+          "name": "evaluate_operation_mode",
+          "parameters": "plant, thermal_score, feasibility_score"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "data_standardization_engine",
+      "blob": "aa574d2df38c4229673466af39468bea18d6cb2b",
+      "functions": [
+        {
+          "name": "standardize_quality_value",
+          "parameters": "value"
+        },
+        {
+          "name": "classify_numeric_score",
+          "parameters": "score"
+        },
+        {
+          "name": "standardize_field",
+          "parameters": "plant, source_key, target_score_key, target_class_key"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "spectral_analysis",
+      "blob": "aff2cbff0fe56fc44974dfe8a1738ad262a2dcd7",
+      "functions": [
+        {
+          "name": "calculate_stokes_shift",
+          "parameters": "lambda_abs, lambda_em"
+        },
+        {
+          "name": "classify_stokes_shift",
+          "parameters": "shift"
+        },
+        {
+          "name": "analyze_spectrum",
+          "parameters": "plant"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "spectral_region",
+      "blob": "a7bec4f717d736fdc90e355ebff569b74b912bac",
+      "functions": [
+        {
+          "name": "predict_spectral_region",
+          "parameters": "lambda_em"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "laser_sources",
+      "blob": "8c5d24b475afe234bf65a098ad74efeb42e2da96",
+      "functions": [],
+      "source_verified": true
+    },
+    {
+      "name": "beam_quality_engine",
+      "blob": "ff28c25b577480046367650296ccde87439f3646",
+      "functions": [
+        {
+          "name": "evaluate_beam_quality",
+          "parameters": "gain_score,\n    q_factor_score,\n    thermal_score,\n    cavity_geometry,\n    operation_mode"
+        },
+        {
+          "name": "classify_beam_quality",
+          "parameters": "score"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "dependency_mapping_engine",
+      "blob": "7c52658c57c84b061ba9ac5ae3fa401edc118618",
+      "functions": [
+        {
+          "name": "show_dependency_map",
+          "parameters": ""
+        },
+        {
+          "name": "show_dependency_statistics",
+          "parameters": ""
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "efficiency_engine",
+      "blob": "f0da0c6add68ebd81764ee0279cba373827addb5",
+      "functions": [
+        {
+          "name": "evaluate_laser_efficiency",
+          "parameters": "plant,\n    gain_score,\n    q_factor_score,\n    beam_quality_score,\n    thermal_score"
+        },
+        {
+          "name": "classify_laser_efficiency",
+          "parameters": "score"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "export_engine",
+      "blob": "4b7a2a7d06cb44160d21e2177f9fbc5a14454aaf",
+      "functions": [
+        {
+          "name": "save_text_report",
+          "parameters": "report, plant_name"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "final_snapshot_engine",
+      "blob": "755e48147849292e20d196114ed4e8b3a4917f8f",
+      "functions": [
+        {
+          "name": "generate_final_snapshot",
+          "parameters": "ranked_plants,\n    runtime_report,\n    health_summary,\n    platform_evolution"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "recommendation_engine",
+      "blob": "f4aeb74d54e31a9353a97398cb80912cf2bbb75a",
+      "functions": [
+        {
+          "name": "generate_recommendations",
+          "parameters": "ranked_plants"
+        }
+      ],
+      "source_verified": true
+    }
+  ],
+  "runtime_verified": false
+}
