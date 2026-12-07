@@ -25,7 +25,7 @@ def discover_engines(root_dir="."):
                     engine_name
                 )
 
-    return sorted(engines)
+    return sorted(set(engines))
 
 
 def show_discovered_engines():
@@ -52,36 +52,29 @@ def show_discovered_engines():
     )
 
 
+def registry_coverage(discovered, registered):
+    """Measure name registration, not runtime or scientific readiness."""
+    discovered = set(discovered)
+    registered = set(registered)
+    matched = discovered & registered
+    return {
+        "discovered": len(discovered),
+        "registered": len(registered),
+        "matched": len(matched),
+        "missing": sorted(discovered - registered),
+        "extra": sorted(registered - discovered),
+        "coverage": round(100 * len(matched) / len(discovered), 2) if discovered else 0,
+    }
+
+
 def compare_with_registry():
-
-    discovered_engines = discover_engines()
-
-    registered_engines = list(
-        PROJECT_REGISTRY.keys()
-    )
-
-    missing_engines = []
-
-    for engine in discovered_engines:
-
-        if engine not in registered_engines:
-
-            missing_engines.append(engine)
-            extra_registered = []
-            for engine in registered_engines:
-                if engine not in discovered_engines:extra_registered.append(engine)
-
-    total_discovered = len(discovered_engines)
-    total_registered = len(registered_engines)
+    report = registry_coverage(discover_engines(), PROJECT_REGISTRY)
+    total_discovered = report["discovered"]
+    total_registered = report["registered"]
+    missing_engines = report["missing"]
+    extra_registered = report["extra"]
     total_missing = len(missing_engines)
-
-    if total_discovered == 0:
-        coverage = 0
-    else:
-        coverage = round(
-            (total_registered / total_discovered) * 100,
-            2
-        )
+    coverage = report["coverage"]
 
     print(
         "\n=== REGISTRY COVERAGE REPORT ===\n"
