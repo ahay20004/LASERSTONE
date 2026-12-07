@@ -1,7 +1,7 @@
 name: Integrated acceptance
 on:
   push:
-    branches: [integration/p01-p07-acceptance]
+    branches: [main, integration/p01-p07-acceptance, integration/post-merge-verification]
 permissions:
   contents: read
 jobs:
