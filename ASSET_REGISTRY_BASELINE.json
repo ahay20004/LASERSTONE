@@ -1,0 +1,534 @@
+{
+  "schema": 1,
+  "date": "2026-12-07",
+  "baseline": "138ce4e95878f76bfe1d58b0615d0e027492d5c1",
+  "registry_blob": "52080876809a47e83a745c83fbf1f507d79129a2",
+  "scope": "Static declared registry only; not full asset inventory or runtime acceptance",
+  "metrics": {
+    "registered": 32,
+    "declared_inputs": 52,
+    "declared_outputs": 40,
+    "declared_links": 31,
+    "linked_components": 24
+  },
+  "entries": [
+    {
+      "name": "spectral_quality_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "lambda_abs",
+        "lambda_em"
+      ],
+      "outputs": [
+        "spectral_quality",
+        "spectral_quality_score",
+        "spectral_quality_class"
+      ]
+    },
+    {
+      "name": "material_score_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "plant_data"
+      ],
+      "outputs": [
+        "material_score",
+        "material_class"
+      ]
+    },
+    {
+      "name": "thermal_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "plant_data"
+      ],
+      "outputs": [
+        "thermal_score",
+        "thermal_class"
+      ]
+    },
+    {
+      "name": "qfactor_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "plant_data"
+      ],
+      "outputs": [
+        "q_factor_score"
+      ]
+    },
+    {
+      "name": "feasibility_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "plant_data"
+      ],
+      "outputs": [
+        "feasibility_score",
+        "feasibility_class"
+      ]
+    },
+    {
+      "name": "gain_ranking_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "gain_score"
+      ],
+      "outputs": [
+        "gain_rank"
+      ]
+    },
+    {
+      "name": "global_ranking_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "material_score",
+        "thermal_score",
+        "q_factor_score"
+      ],
+      "outputs": [
+        "global_rank"
+      ]
+    },
+    {
+      "name": "final_decision_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "global_rank",
+        "feasibility_score",
+        "strategic_advice"
+      ],
+      "outputs": [
+        "final_decision"
+      ]
+    },
+    {
+      "name": "intelligence_hub",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "global_rank",
+        "feasibility_score",
+        "thermal_score",
+        "material_score"
+      ],
+      "outputs": [
+        "intelligence_report"
+      ]
+    },
+    {
+      "name": "project_health_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "PROJECT_REGISTRY"
+      ],
+      "outputs": [
+        "project_health_status"
+      ]
+    },
+    {
+      "name": "system_health_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "project_health_status"
+      ],
+      "outputs": [
+        "system_health_status"
+      ]
+    },
+    {
+      "name": "system_integrity_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "PROJECT_REGISTRY",
+        "system_health_status"
+      ],
+      "outputs": [
+        "system_integrity_status"
+      ]
+    },
+    {
+      "name": "runtime_monitor_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "system_integrity_status"
+      ],
+      "outputs": [
+        "runtime_status"
+      ]
+    },
+    {
+      "name": "network_intelligence_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "PROJECT_REGISTRY",
+        "runtime_status"
+      ],
+      "outputs": [
+        "network_intelligence_report"
+      ]
+    },
+    {
+      "name": "scientific_confidence_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "material_score",
+        "thermal_score",
+        "q_factor_score"
+      ],
+      "outputs": [
+        "scientific_confidence"
+      ]
+    },
+    {
+      "name": "research_novelty_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "scientific_confidence"
+      ],
+      "outputs": [
+        "research_novelty_score"
+      ]
+    },
+    {
+      "name": "physics_consistency_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "lambda_abs",
+        "lambda_em"
+      ],
+      "outputs": [
+        "physics_consistency_score"
+      ]
+    },
+    {
+      "name": "photobleaching_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "plant_data"
+      ],
+      "outputs": [
+        "photobleaching_score"
+      ]
+    },
+    {
+      "name": "patent_potential_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "research_novelty_score",
+        "scientific_confidence"
+      ],
+      "outputs": [
+        "patent_potential_score"
+      ]
+    },
+    {
+      "name": "scientific_recommendation_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "scientific_confidence",
+        "patent_potential_score"
+      ],
+      "outputs": [
+        "scientific_recommendation"
+      ]
+    },
+    {
+      "name": "strategic_advisor_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "scientific_recommendation",
+        "global_rank"
+      ],
+      "outputs": [
+        "strategic_advice"
+      ]
+    },
+    {
+      "name": "operation_mode_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "final_decision"
+      ],
+      "outputs": [
+        "operation_mode"
+      ]
+    },
+    {
+      "name": "data_standardization_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "raw_classifications"
+      ],
+      "outputs": [
+        "standardized_scores"
+      ]
+    },
+    {
+      "name": "spectral_analysis",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "lambda_abs",
+        "lambda_em"
+      ],
+      "outputs": [
+        "spectral_analysis_report"
+      ]
+    },
+    {
+      "name": "spectral_region",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "lambda_em"
+      ],
+      "outputs": [
+        "spectral_region"
+      ]
+    },
+    {
+      "name": "laser_sources",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "spectral_region"
+      ],
+      "outputs": [
+        "recommended_laser_source"
+      ]
+    },
+    {
+      "name": "beam_quality_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "lambda_em",
+        "spectral_quality_score"
+      ],
+      "outputs": [
+        "beam_quality_score"
+      ]
+    },
+    {
+      "name": "dependency_mapping_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "PROJECT_REGISTRY"
+      ],
+      "outputs": [
+        "dependency_map"
+      ]
+    },
+    {
+      "name": "efficiency_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "material_score",
+        "thermal_score"
+      ],
+      "outputs": [
+        "efficiency_score"
+      ]
+    },
+    {
+      "name": "export_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "plant_data"
+      ],
+      "outputs": [
+        "export_package"
+      ]
+    },
+    {
+      "name": "final_snapshot_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "global_rank",
+        "final_decision"
+      ],
+      "outputs": [
+        "system_snapshot"
+      ]
+    },
+    {
+      "name": "recommendation_engine",
+      "declared_status": "ACTIVE",
+      "inputs": [
+        "ranked_plants"
+      ],
+      "outputs": [
+        "recommended_material",
+        "best_overall_material",
+        "best_patent_candidate",
+        "system_assessment"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "spectral_quality_engine",
+      "to": "beam_quality_engine",
+      "key": "spectral_quality_score"
+    },
+    {
+      "from": "material_score_engine",
+      "to": "global_ranking_engine",
+      "key": "material_score"
+    },
+    {
+      "from": "material_score_engine",
+      "to": "intelligence_hub",
+      "key": "material_score"
+    },
+    {
+      "from": "material_score_engine",
+      "to": "scientific_confidence_engine",
+      "key": "material_score"
+    },
+    {
+      "from": "material_score_engine",
+      "to": "efficiency_engine",
+      "key": "material_score"
+    },
+    {
+      "from": "thermal_engine",
+      "to": "global_ranking_engine",
+      "key": "thermal_score"
+    },
+    {
+      "from": "thermal_engine",
+      "to": "intelligence_hub",
+      "key": "thermal_score"
+    },
+    {
+      "from": "thermal_engine",
+      "to": "scientific_confidence_engine",
+      "key": "thermal_score"
+    },
+    {
+      "from": "thermal_engine",
+      "to": "efficiency_engine",
+      "key": "thermal_score"
+    },
+    {
+      "from": "qfactor_engine",
+      "to": "global_ranking_engine",
+      "key": "q_factor_score"
+    },
+    {
+      "from": "qfactor_engine",
+      "to": "scientific_confidence_engine",
+      "key": "q_factor_score"
+    },
+    {
+      "from": "feasibility_engine",
+      "to": "final_decision_engine",
+      "key": "feasibility_score"
+    },
+    {
+      "from": "feasibility_engine",
+      "to": "intelligence_hub",
+      "key": "feasibility_score"
+    },
+    {
+      "from": "global_ranking_engine",
+      "to": "final_decision_engine",
+      "key": "global_rank"
+    },
+    {
+      "from": "global_ranking_engine",
+      "to": "intelligence_hub",
+      "key": "global_rank"
+    },
+    {
+      "from": "global_ranking_engine",
+      "to": "strategic_advisor_engine",
+      "key": "global_rank"
+    },
+    {
+      "from": "global_ranking_engine",
+      "to": "final_snapshot_engine",
+      "key": "global_rank"
+    },
+    {
+      "from": "final_decision_engine",
+      "to": "operation_mode_engine",
+      "key": "final_decision"
+    },
+    {
+      "from": "final_decision_engine",
+      "to": "final_snapshot_engine",
+      "key": "final_decision"
+    },
+    {
+      "from": "project_health_engine",
+      "to": "system_health_engine",
+      "key": "project_health_status"
+    },
+    {
+      "from": "system_health_engine",
+      "to": "system_integrity_engine",
+      "key": "system_health_status"
+    },
+    {
+      "from": "system_integrity_engine",
+      "to": "runtime_monitor_engine",
+      "key": "system_integrity_status"
+    },
+    {
+      "from": "runtime_monitor_engine",
+      "to": "network_intelligence_engine",
+      "key": "runtime_status"
+    },
+    {
+      "from": "scientific_confidence_engine",
+      "to": "research_novelty_engine",
+      "key": "scientific_confidence"
+    },
+    {
+      "from": "scientific_confidence_engine",
+      "to": "patent_potential_engine",
+      "key": "scientific_confidence"
+    },
+    {
+      "from": "scientific_confidence_engine",
+      "to": "scientific_recommendation_engine",
+      "key": "scientific_confidence"
+    },
+    {
+      "from": "research_novelty_engine",
+      "to": "patent_potential_engine",
+      "key": "research_novelty_score"
+    },
+    {
+      "from": "patent_potential_engine",
+      "to": "scientific_recommendation_engine",
+      "key": "patent_potential_score"
+    },
+    {
+      "from": "scientific_recommendation_engine",
+      "to": "strategic_advisor_engine",
+      "key": "scientific_recommendation"
+    },
+    {
+      "from": "strategic_advisor_engine",
+      "to": "final_decision_engine",
+      "key": "strategic_advice"
+    },
+    {
+      "from": "spectral_region",
+      "to": "laser_sources",
+      "key": "spectral_region"
+    }
+  ],
+  "without_direct_links": [
+    "gain_ranking_engine",
+    "physics_consistency_engine",
+    "photobleaching_engine",
+    "data_standardization_engine",
+    "spectral_analysis",
+    "dependency_mapping_engine",
+    "export_engine",
+    "recommendation_engine"
+  ],
+  "runtime_verified": false,
+  "scientific_validation": false,
+  "full_inventory_complete": false
+}
