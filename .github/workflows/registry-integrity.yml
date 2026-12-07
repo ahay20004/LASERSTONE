@@ -1,0 +1,24 @@
+name: Registry integrity
+on:
+  push:
+    branches: [integration/p02-registry-integrity]
+  pull_request:
+    paths:
+      - registry_auto_builder.py
+      - project_registry.py
+      - test_registry_coverage_integrity.py
+      - .github/workflows/registry-integrity.yml
+permissions:
+  contents: read
+jobs:
+  registry:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_registry_coverage_integrity
