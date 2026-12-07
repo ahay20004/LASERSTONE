@@ -134,18 +134,18 @@ def suggest_missing_registry_entries():
     for engine in missing_engines:
 
         print(f'"{engine}": {{')
-        print('    "status": "ACTIVE",')
+        print('    "status": "PENDING_VALIDATION",')
         suggested_category = suggest_category(engine)
         print(
             f'    "category": "{suggested_category}",'
         )
-        print('    "standardized": True,')
-        print('    "dashboard_visible": True,')
+        print('    "standardized": False,')
+        print('    "dashboard_visible": False,')
         print('    "inputs": [')
-        print('        "plant_data"')
+        print('        # Populate from verified engine interface')
         print('    ],')
         print('    "outputs": [')
-        print(f'        "{engine.replace("_engine", "")}_output"')
+        print('        # Populate from verified engine interface')
         print('    ]')
         print('},\n')
 
