@@ -1,0 +1,18 @@
+name: Integrated acceptance
+on:
+  push:
+    branches: [integration/p01-p07-acceptance]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_registry_coverage_integrity test_exchange_evidence_snapshot test_owner_risk_gate test_mobile_preview_assets
