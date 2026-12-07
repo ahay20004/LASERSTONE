@@ -201,7 +201,8 @@ def export_matlab_request(output_root=None, run_id=None, wavelength_nm=620):
             'expected_result': str((folder / 'g23_result.json').resolve())}
 
 
-def _read_json(path):
+def _read_json_snapshot(path):
+    import hashlib
     def pairs(items):
         result = {}
         for key, value in items:
@@ -215,7 +216,11 @@ def _read_json(path):
         data = stream.read(1048577)
     if len(data) > 1048576:
         raise ValueError('JSON exceeds 1 MiB')
-    return json.loads(data.decode('utf-8-sig'), object_pairs_hook=pairs, parse_constant=invalid)
+    return json.loads(data.decode('utf-8-sig'), object_pairs_hook=pairs, parse_constant=invalid), hashlib.sha256(data).hexdigest()
+
+
+def _read_json(path):
+    return _read_json_snapshot(path)[0]
 
 
 def verify_matlab_result(request, result):
@@ -240,12 +245,12 @@ def verify_matlab_result(request, result):
 
 
 def import_matlab_result(request_path, result_path):
-    import hashlib
-    request, result = _read_json(request_path), _read_json(result_path)
+    request, request_hash = _read_json_snapshot(request_path)
+    result, result_hash = _read_json_snapshot(result_path)
     report = verify_matlab_result(request, result)
     report['sources'] = {name: {'path': str(Path(path).resolve()),
-                              'sha256': hashlib.sha256(Path(path).read_bytes()).hexdigest()}
-                         for name, path in [('request', request_path), ('result', result_path)]}
+                              'sha256': digest}
+                         for name, path, digest in [('request', request_path, request_hash), ('result', result_path, result_hash)]}
     output = Path(request_path).resolve().parent / ('verification_' + uuid.uuid4().hex + '.json')
     _write_json(output, report)
     report['report_path'] = str(output)
