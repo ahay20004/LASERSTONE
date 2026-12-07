@@ -1,0 +1,1295 @@
+{
+  "schema": 1,
+  "scope": "Union of static registry, main imports and historical G24 root Python paths; not exhaustive, names not verified as unique capabilities",
+  "metrics": {
+    "candidate_modules": 114,
+    "engine_named": 51,
+    "other_modules": 63,
+    "historical_paths": 92
+  },
+  "assets": [
+    {
+      "name": "agent_confidentiality",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "agent_consultation",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "agent_council",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "agent_local_inventory",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "DIFFERENT — review/verify reconciliation",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "agent_repair_gate",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "agent_review_provenance",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "applications",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "audit_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "autonomous_discovery_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "beam_quality_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "cavity_optimizer",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "chart_recommendation_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "classifier",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "codata_catalog",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "codata_local_import",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "code_quality_guard",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "code_repair_advisor",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "color_predictor",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "constants",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "dashboard",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": "DIFFERENT — review/verify reconciliation",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "dashboard_layout_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "data_standardization_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "data_validator",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "database.plant_identity",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "dependency_mapping_engine",
+      "registered": true,
+      "main_import": false,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "display",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "efficiency_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "equation_domain_gate",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "equation_registry",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "equation_sensitivity",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "experimental_prediction_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "export_engine",
+      "registered": true,
+      "main_import": false,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "feasibility_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "fetch_codata_reference",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "final_decision_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "final_snapshot_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "gain_analysis",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "gain_ranking_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "global_ranking_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "gui_readiness_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "hybrid_material_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "intelligence_hub",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "interpretation_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "laser_architecture_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "laser_evolution_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "laser_output_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "laser_sources",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "laserstone_governor",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "laserstone_master_roadmap",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "laserstone_windows_acceptance",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "DIFFERENT — review/verify reconciliation",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "local_scientific_bridge",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "DIFFERENT — review/verify reconciliation",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "local_scientific_view",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "SUPERSEDED — local_unified_view.py; regression parity pending",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "local_unified_view",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "DIFFERENT — review/verify reconciliation",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "lri_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "lsi_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "material_score_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "measurement_uncertainty",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "mission_control_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "network_intelligence_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "operation_mode_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "patent_potential_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "photobleaching_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "physical_constants",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "physical_quantities",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "physics_consistency_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": "DIFFERENT — review/verify reconciliation",
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "physics_evidence_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "physics_model",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "plant_knowledge",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "plant_references",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "plants_data",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "platform_evolution_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "project_diagnostic_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "project_health_engine",
+      "registered": true,
+      "main_import": false,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "project_registry",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "pump_predictor",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "qfactor_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "quantity_relationships",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "recommendation_engine",
+      "registered": true,
+      "main_import": false,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "release_checkpoint",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "release_launch",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "release_selection",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "release_staging",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "report_generator",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "research_novelty_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "resonator_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "resource_catalog",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "resource_integrity",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "resource_preflight",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "resource_recovery",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "runtime_monitor_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "scientific_charter_gate",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "scientific_confidence_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "scientific_knowledge",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "scientific_pathways",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "scientific_recommendation_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "scientific_result_format",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "scientific_uncertainty_bridge",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "scientific_visualization_preparer",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "scientific_workspace",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "self_optimization_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "solvent_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "spectral_analysis",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "spectral_quality_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "spectral_region",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "startup_diagnostic_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "strategic_advisor_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "system_constants_validator",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "system_health_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "system_integrity_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "system_map",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "other_module",
+      "runtime_verified": false
+    },
+    {
+      "name": "system_memory_engine",
+      "registered": false,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "thermal_engine",
+      "registered": true,
+      "main_import": true,
+      "historical_g24": null,
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "unified_scientific_engine",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "engine_named",
+      "runtime_verified": false
+    },
+    {
+      "name": "unit_conversion",
+      "registered": false,
+      "main_import": false,
+      "historical_g24": "IDENTICAL",
+      "kind": "other_module",
+      "runtime_verified": false
+    }
+  ],
+  "historical_paths": [
+    {
+      "path": ".github/workflows/agent-council.yml",
+      "historical_disposition": "SUPERSEDED — central G24 workflow; verify complete test coverage"
+    },
+    {
+      "path": ".github/workflows/codata-reference.yml",
+      "historical_disposition": "DIFFERENT — review/verify reconciliation"
+    },
+    {
+      "path": ".gitignore",
+      "historical_disposition": "DIFFERENT — review/verify reconciliation"
+    },
+    {
+      "path": "AGENT_COUNCIL.md",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "BLOCKER_RESOLUTION_REGISTER.md",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "INTEGRATION_STABILITY_GATE.md",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "RESOURCE_ACCEPTANCE_REPORT.md",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "RESOURCE_AVAILABILITY_STANDARD.md",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "SCIENTIFIC_EDUCATIONAL_CHARTER.md",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "SCIENTIFIC_VISUALIZATION_STANDARD.md",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "SESSION_CLOSURE_AUDIT.md",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "agent_confidentiality.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "agent_consultation.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "agent_council.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "agent_local_inventory.py",
+      "historical_disposition": "DIFFERENT — review/verify reconciliation"
+    },
+    {
+      "path": "agent_repair_gate.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "agent_review_provenance.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "codata_catalog.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "codata_local_import.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "dashboard.py",
+      "historical_disposition": "DIFFERENT — review/verify reconciliation"
+    },
+    {
+      "path": "equation_domain_gate.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "equation_registry.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "equation_sensitivity.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "fetch_codata_reference.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "laserstone_windows_acceptance.py",
+      "historical_disposition": "DIFFERENT — review/verify reconciliation"
+    },
+    {
+      "path": "local_scientific_bridge.py",
+      "historical_disposition": "DIFFERENT — review/verify reconciliation"
+    },
+    {
+      "path": "local_scientific_view.py",
+      "historical_disposition": "SUPERSEDED — local_unified_view.py; regression parity pending"
+    },
+    {
+      "path": "local_unified_site/i18n.js",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "local_unified_site/icon.svg",
+      "historical_disposition": "DIFFERENT — review/verify reconciliation"
+    },
+    {
+      "path": "local_unified_site/index.html",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "local_unified_site/manifest.webmanifest",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "local_unified_site/style.css",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "local_unified_view.py",
+      "historical_disposition": "DIFFERENT — review/verify reconciliation"
+    },
+    {
+      "path": "measurement_uncertainty.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "physical_constants.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "physical_quantities.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "physics_consistency_engine.py",
+      "historical_disposition": "DIFFERENT — review/verify reconciliation"
+    },
+    {
+      "path": "quantity_relationships.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "reference_data/codata2022_extracted.txt",
+      "historical_disposition": "SUPERSEDED — original NIST bytes required; acquisition pending"
+    },
+    {
+      "path": "release_checkpoint.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "release_launch.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "release_selection.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "release_staging.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "resource_catalog.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "resource_integrity.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "resource_preflight.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "resource_recovery.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "run_agent_inventory_windows.bat",
+      "historical_disposition": "SUPERSEDED — unified --inventory"
+    },
+    {
+      "path": "run_laserstone_acceptance_windows.bat",
+      "historical_disposition": "SUPERSEDED — unified --acceptance"
+    },
+    {
+      "path": "run_laserstone_local_view_windows.bat",
+      "historical_disposition": "SUPERSEDED — unified scientific portal; visual acceptance pending"
+    },
+    {
+      "path": "run_laserstone_unified_windows.bat",
+      "historical_disposition": "DIFFERENT — review/verify reconciliation"
+    },
+    {
+      "path": "scientific_charter_gate.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "scientific_knowledge.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "scientific_pathways.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "scientific_result_format.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "scientific_uncertainty_bridge.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "scientific_workspace.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_agent_confidentiality.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_agent_consultation.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_agent_council.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_agent_local_inventory.py",
+      "historical_disposition": "DIFFERENT — review/verify reconciliation"
+    },
+    {
+      "path": "tests/test_agent_repair_gate.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_agent_review_provenance.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_codata_catalog.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_codata_local_import.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_equation_domain_gate.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_equation_registry.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_local_scientific_bridge.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_local_scientific_view.py",
+      "historical_disposition": "OPEN — migrate assertions to unified view"
+    },
+    {
+      "path": "tests/test_local_unified_view.py",
+      "historical_disposition": "DIFFERENT — review/verify reconciliation"
+    },
+    {
+      "path": "tests/test_measurement_uncertainty.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_metrology.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_physical_constants.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_release_checkpoint.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_release_launch.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_release_selection.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_release_staging.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_resource_catalog.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_resource_integrity.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_resource_lifecycle.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_resource_preflight.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_resource_recovery.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_scientific_charter_gate.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_scientific_knowledge.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_scientific_pathways.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_scientific_result_format.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_scientific_uncertainty_bridge.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_scientific_workspace.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_unified_scientific_engine.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "tests/test_windows_acceptance.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "unified_scientific_engine.py",
+      "historical_disposition": "IDENTICAL"
+    },
+    {
+      "path": "unit_conversion.py",
+      "historical_disposition": "IDENTICAL"
+    }
+  ],
+  "full_inventory_complete": false
+}
