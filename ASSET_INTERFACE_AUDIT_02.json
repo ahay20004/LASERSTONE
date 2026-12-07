@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "scope": "Remaining unregistered engine-named candidates from master register",
+  "results": [
+    {
+      "name": "lsi_engine",
+      "blob": "6e805f98fcbf0d20cfdb6fef7bf145985c977488",
+      "functions": [
+        {
+          "name": "calculate_lsi",
+          "parameters": "phi, tau, sigma_a, eta, knr, refractive_index"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "mission_control_engine",
+      "blob": "fba9711be54631dad06bdeb9d6bbfe355d855fa4",
+      "functions": [
+        {
+          "name": "generate_mission_control_summary",
+          "parameters": "plant"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "physics_evidence_engine",
+      "blob": "86c2791559693e11258d0302484ca2a6dd1f4c5e",
+      "functions": [
+        {
+          "name": "generate_physics_evidence",
+          "parameters": "plant"
+        },
+        {
+          "name": "audit_fluorescence_decay",
+          "parameters": "quantum_yield, lifetime_s"
+        },
+        {
+          "name": "audit_fluorescence_uncertainty",
+          "parameters": "phi, tau, u_phi, u_tau, correlation=None"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "platform_evolution_engine",
+      "blob": "644fb2dd83816d980eb85cdaca52b4906b489f9d",
+      "functions": [
+        {
+          "name": "evaluate_platform_evolution",
+          "parameters": "ranked_plants"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "project_diagnostic_engine",
+      "blob": "4256bcf3cf720387c6cbd7e3a33d7e35467a13f6",
+      "functions": [
+        {
+          "name": "run_project_diagnostic",
+          "parameters": ""
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "resonator_engine",
+      "blob": "b233e4c227cca25ec647f042e127968ebc786318",
+      "functions": [
+        {
+          "name": "recommend_resonator",
+          "parameters": "gain_score,\n    thermal_score,\n    operation_mode,\n    photobleaching_score"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "self_optimization_engine",
+      "blob": "baedb1da24bae7274dad1f517136f674bbba1644",
+      "functions": [
+        {
+          "name": "analyze_weight_distribution",
+          "parameters": ""
+        },
+        {
+          "name": "generate_self_optimization_report",
+          "parameters": ""
+        },
+        {
+          "name": "classify_optimization_state",
+          "parameters": "count"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "solvent_engine",
+      "blob": "21229e8388686668a701f03d0beec318fb4d2128",
+      "functions": [
+        {
+          "name": "recommend_solvent_environment",
+          "parameters": "plant"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "startup_diagnostic_engine",
+      "blob": "3f833567edbb2ac2f60bbe64f0469e9deffbfd75",
+      "functions": [
+        {
+          "name": "run_startup_diagnostic",
+          "parameters": ""
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "system_memory_engine",
+      "blob": "41e0f7db242672cceac475a46fb69727e8691615",
+      "functions": [
+        {
+          "name": "generate_system_memory",
+          "parameters": "ranked_plants"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "unified_scientific_engine",
+      "blob": "48f2a5718f663a1d0d9636c769a03a1b753f38a9",
+      "functions": [
+        {
+          "name": "evaluate",
+          "parameters": "identifier, inputs, output_unit=None"
+        }
+      ],
+      "source_verified": true
+    }
+  ],
+  "runtime_verified": false
+}
