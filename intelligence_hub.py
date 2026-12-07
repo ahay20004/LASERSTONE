@@ -124,11 +124,6 @@ print("INTELLIGENCE HUB LOADED")
 
 def generate_system_health_report():
 
-    print("\n=== SYSTEM HEALTH REPORT ===\n")
-    print("System Health Engine Connected Successfully")
-
-def generate_system_health_report():
-
     total_engines = len(PROJECT_REGISTRY)
 
     connected_engines = 0
@@ -146,11 +141,11 @@ def generate_system_health_report():
 
         if connections > 0:
             connected_engines += 1
+        else:
+            isolated_engines += 1
         if connections > most_connections:
             most_connections = connections
             most_connected_engine = engine_name
-    else:
-            isolated_engines += 1
     print(f"Most Connected Engine: {most_connected_engine}")
     print(f"Connections: {most_connections}")
 
@@ -176,7 +171,6 @@ def generate_system_health_report():
     else:
         system_status = "CRITICAL"
     
-    total_engines = len(PROJECT_REGISTRY)
     if total_engines < 10:
         platform_class = "BASIC ANALYZER"
     elif total_engines < 20:

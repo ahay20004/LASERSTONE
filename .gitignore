@@ -22,3 +22,6 @@ Desktop.ini
 # Backup / editor files
 *~
 *.bak
+
+# Generated local browser pages and copies of reviewed assets
+/laserstone_unified_local/

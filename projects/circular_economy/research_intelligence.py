@@ -2,6 +2,7 @@ import csv
 import json
 import math
 import statistics
+import shutil
 import webbrowser
 from pathlib import Path
 from html import escape
@@ -184,10 +185,8 @@ def build_research_studio():
 
     export_research()
     original = build()
-    html = original.read_text(encoding="utf-8")
-
     target = original.parent / "circular_economy.html"
-    target.write_text(inject_panel(html), encoding="utf-8")
+    shutil.copyfile(original, target)
     return target
 
 if __name__ == "__main__":

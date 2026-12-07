@@ -4,6 +4,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 from council_workspace import CouncilWorkspace
 from agent_council import ROLES
+from city.research_labs import review_saved_scaps
 
 def open_council():
     from local_unified_view import build
@@ -23,7 +24,19 @@ def open_council():
                 raise OSError("Browser could not be opened")
         except (OSError, ValueError) as exc:
             messagebox.showerror("LASERSTONE", str(exc), parent=root)
-    ttk.Button(root, text="Scientific platform | المنصة العلمية", command=open_scientific_view).pack(anchor="e", padx=16, pady=6)
+    def open_economy_studio():
+        from projects.circular_economy.interactive_studio import Studio
+
+        Studio(tk.Toplevel(root))
+
+    navigation = ttk.Frame(root)
+    navigation.pack(fill="x", padx=16, pady=6)
+    for text, action in (
+        ("Scientific platform | المنصة العلمية", open_scientific_view),
+        ("Economy studio | استوديو الاقتصاد", open_economy_studio),
+        ("Review SCAPS I–V | مراجعة SCAPS", lambda: review_saved_scaps(root)),
+    ):
+        ttk.Button(navigation, text=text, command=action).pack(side="left", padx=(0, 6))
     tabs = ttk.Notebook(root)
     tabs.pack(fill="x", padx=16, pady=12)
     task, rev, dec = [ttk.Frame(tabs,padding=12) for _ in range(3)]

@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import webbrowser
 from local_scientific_bridge import evaluate_synthetic_case, evaluate_registered_records
+from projects.circular_economy.research_intelligence import inject_panel as inject_economy_panel
 from scientific_workspace import build_workspace
 
 ROOT = Path(__file__).resolve().parent
@@ -27,7 +28,11 @@ def checkout_identity(root=ROOT):
     except (OSError, subprocess.SubprocessError):
         return "UNKNOWN", "UNVERIFIED"
 
-def build() -> Path:
+def build(*, research_studio_port: int | None = None) -> Path:
+    if research_studio_port is not None and (
+        type(research_studio_port) is not int or not 1 <= research_studio_port <= 65535
+    ):
+        raise ValueError("Invalid local Research Studio port")
     revision, checkout_state = checkout_identity()
 
     report = evaluate_synthetic_case()
@@ -100,7 +105,12 @@ Classification: <strong>{escape(report["output"]["classification"])}</strong></p
 <p>Active agents: NOT VERIFIED / لم يُتحقق من وكلاء نشطين</p>
 <p>Execution authorization: NONE / لا إذن بالتنفيذ</p>
 </section>"""
-    html = html.replace("</main>", panel + "</main>")
+    if research_studio_port is not None:
+        panel += f"""<section class="section" id="research-studio-v8">
+<h2>Research Studio V8 / الاستوديو البحثي</h2>
+<a href="http://127.0.0.1:{research_studio_port}/">Open the local workspace / فتح مساحة العمل المحلية</a>
+</section>"""
+    html = inject_economy_panel(html.replace("</main>", panel + "</main>", 1))
     # Keep the original header, branding, sidebar and navigation as the shared shell.
     # The welcome is page content, not a competing header or separate interface.
     welcome = """
@@ -267,7 +277,7 @@ Classification: <strong>{escape(report["output"]["classification"])}</strong></p
     html = html.replace("</head>", '<script src="./welcome-language.js" defer></script>\n</head>', 1)
     # The original preview remains unchanged. This local output forbids outbound connections.
     html = html.replace("<head>", '<head>\n<meta http-equiv="Content-Security-Policy" content="connect-src \'none\'; form-action \'none\'; object-src \'none\'; base-uri \'self\'">', 1)
-    result = TARGET / "index.html"
+    result = TARGET / ("research_studio.html" if research_studio_port is not None else "index.html")
     result.write_text(html, encoding="utf-8")
     return result
 

@@ -3,6 +3,37 @@ from pathlib import Path
 from local_unified_view import build, SOURCE
 
 class UnifiedViewTests(unittest.TestCase):
+    def test_research_link_is_local_and_uses_its_own_generated_page(self):
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        with TemporaryDirectory() as temp, patch("local_unified_view.TARGET", Path(temp)):
+            original = build()
+            research = build(research_studio_port=34001)
+            self.assertNotIn('id="research-studio-v8"', original.read_text(encoding="utf-8"))
+            self.assertEqual(research.name, "research_studio.html")
+            self.assertIn('href="http://127.0.0.1:34001/"', research.read_text(encoding="utf-8"))
+            with self.assertRaises(ValueError):
+                build(research_studio_port="example.invalid")
+
+    def test_economy_studio_uses_the_shared_view(self):
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from projects.circular_economy.research_intelligence import build_research_studio
+
+        with TemporaryDirectory() as temp:
+            with patch("local_unified_view.TARGET", Path(temp)), patch(
+                "projects.circular_economy.research_intelligence.REPORTS", Path(temp) / "reports"
+            ):
+                studio = build_research_studio()
+                self.assertEqual(studio.name, "circular_economy.html")
+                self.assertEqual(studio.read_bytes(), (studio.parent / "index.html").read_bytes())
+                self.assertTrue((studio.parent / "reports" / "research_report.json").is_file())
+                html = studio.read_text(encoding="utf-8")
+                self.assertEqual(html.count('id="ls-cei-research"'), 1)
+                self.assertIn('SYNTHETIC ONLY - NOT FIELD VALIDATION', html)
+                self.assertIn("connect-src 'none'", html)
+
     def test_original_ui_and_local_engine_evidence(self):
         original = (SOURCE / "index.html").read_text(encoding="utf-8")
         result = build().read_text(encoding="utf-8")
