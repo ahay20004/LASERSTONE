@@ -1,0 +1,18 @@
+name: Exchange evidence
+on:
+  push:
+    branches: [integration/p03-p04-evidence]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_exchange_evidence_snapshot
