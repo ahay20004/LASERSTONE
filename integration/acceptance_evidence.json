@@ -1,0 +1,33 @@
+{
+  "schema": "LASERSTONE_ACCEPTANCE_V1",
+  "scope": "public integration regression only",
+  "baseline": "ecdfd2e2974a4b5a3fb1fc04cba2adea27f66fea",
+  "verified": [
+    {
+      "package": "P02-R01",
+      "commit": "231f9cf3187aec63b1e69547634ce108a276fc29",
+      "run": 47729303014,
+      "conclusion": "success"
+    },
+    {
+      "package": "P03/P04-R01",
+      "commit": "95d17c28e83a80ead08dc302f503d431f3667b7a",
+      "run": 47729715782,
+      "conclusion": "success"
+    },
+    {
+      "package": "P05-R01",
+      "commit": "bc905414d0cc538fdc618f4cc07567a8f80e2323",
+      "run": 47730165404,
+      "conclusion": "success"
+    }
+  ],
+  "outstanding": [
+    "prior local evidence recovery",
+    "integrated regression",
+    "physical validation",
+    "actual mobile acceptance",
+    "owner merge approval"
+  ],
+  "release_ready": false
+}
