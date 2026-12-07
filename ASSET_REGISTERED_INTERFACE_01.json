@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "scope": "Registered modules first 16",
+  "results": [
+    {
+      "name": "spectral_quality_engine",
+      "blob": "aefb61367d314e810c191a5d669696480cc9407b",
+      "functions": [
+        {
+          "name": "calculate_spectral_quality",
+          "parameters": "plant"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "material_score_engine",
+      "blob": "962f16c152156885d497b2fc7c80ff9a95699f2d",
+      "functions": [
+        {
+          "name": "convert_spectral_quality_to_score",
+          "parameters": "value"
+        },
+        {
+          "name": "calculate_material_score",
+          "parameters": "plant"
+        },
+        {
+          "name": "classify_material_score",
+          "parameters": "score"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "thermal_engine",
+      "blob": "ecc7b771ddb970138576bf92a0a7b06e6a1b65d9",
+      "functions": [
+        {
+          "name": "evaluate_thermal_stability",
+          "parameters": "plant"
+        },
+        {
+          "name": "classify_thermal_stability",
+          "parameters": "score"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "qfactor_engine",
+      "blob": "4cff7620cf93b9091f3e47998b14700782b0cf1a",
+      "functions": [
+        {
+          "name": "evaluate_q_factor",
+          "parameters": "plant,\n    gain_score,\n    thermal_score,\n    photobleaching_score"
+        },
+        {
+          "name": "classify_q_factor",
+          "parameters": "score"
+        },
+        {
+          "name": "calculate_physical_q",
+          "parameters": "frequency_hz, linewidth_hz=None, energy_lifetime_s=None"
+        },
+        {
+          "name": "audit_q_uncertainty",
+          "parameters": "frequency_hz, linewidth_hz, u_frequency, u_linewidth, correlation=None"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "feasibility_engine",
+      "blob": "c5e13ea67abad0f2575c37eca36638ef7f169f15",
+      "functions": [
+        {
+          "name": "calculate_feasibility_score",
+          "parameters": "plant, lsi_value, pump_source"
+        },
+        {
+          "name": "classify_feasibility",
+          "parameters": "score"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "gain_ranking_engine",
+      "blob": "057a0f5a783a044b0733a76702f4b77004ede3c0",
+      "functions": [
+        {
+          "name": "calculate_gain_score",
+          "parameters": "plant,\n    lsi_value,\n    feasibility_score,\n    thermal_score,\n    photobleaching_score"
+        },
+        {
+          "name": "classify_gain_medium",
+          "parameters": "score"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "global_ranking_engine",
+      "blob": "403337bb04bd4116f9d88c295d3b30a2dbd531aa",
+      "functions": [
+        {
+          "name": "rank_plants",
+          "parameters": "plants"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "final_decision_engine",
+      "blob": "f4b2f085bef5164d718b878c995a7bbbd4f1bf5b",
+      "functions": [
+        {
+          "name": "generate_final_decision",
+          "parameters": "plant"
+        },
+        {
+          "name": "generate_evidence_decision",
+          "parameters": "plant"
+        },
+        {
+          "name": "generate_integrated_evidence_decision",
+          "parameters": "records, claims_above_threshold=None, fluorescence_correlation=None, threshold_independent=None, q_correlation=None, threshold_correlation=None, gain_correlation=None"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "intelligence_hub",
+      "blob": "02cb43b70386e076768eaa86c1cebed3e6002f47",
+      "functions": [
+        {
+          "name": "generate_intelligence_summary",
+          "parameters": "plant"
+        },
+        {
+          "name": "classify_intelligence",
+          "parameters": "score"
+        },
+        {
+          "name": "generate_system_health_report",
+          "parameters": ""
+        },
+        {
+          "name": "generate_system_health_report",
+          "parameters": ""
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "project_health_engine",
+      "blob": "36f82bcbe15a1dba8e113113f7d00d2fc0fe0d67",
+      "functions": [
+        {
+          "name": "calculate_system_health",
+          "parameters": "total_registered,\n        standardized,\n        found_engines"
+        },
+        {
+          "name": "generate_health_report",
+          "parameters": ""
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "system_health_engine",
+      "blob": "32eab0ed4809289c80ac5485e025cdd007c386f4",
+      "functions": [
+        {
+          "name": "generate_system_health_summary",
+          "parameters": "ranked_plants,\n    validation_report,\n    optimization_report,\n    runtime_report"
+        },
+        {
+          "name": "classify_platform_status",
+          "parameters": "validation_report,\n    review_count"
+        },
+        {
+          "name": "generate_system_health_report",
+          "parameters": ""
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "system_integrity_engine",
+      "blob": "55ca8a43ef9153dd91366c757515a1d39cbba85b",
+      "functions": [
+        {
+          "name": "evaluate_system_integrity",
+          "parameters": "plant"
+        },
+        {
+          "name": "classify_integrity",
+          "parameters": "score"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "runtime_monitor_engine",
+      "blob": "b3b3435f82b6369a5b7fce1995fa4db690d9383e",
+      "functions": [
+        {
+          "name": "start_runtime_monitor",
+          "parameters": ""
+        },
+        {
+          "name": "stop_runtime_monitor",
+          "parameters": "start_time"
+        },
+        {
+          "name": "generate_runtime_report",
+          "parameters": "runtime,\n    total_plants,\n    total_engines"
+        },
+        {
+          "name": "classify_runtime",
+          "parameters": "runtime"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "network_intelligence_engine",
+      "blob": "1a98c38f5473e194c83b90450105f0a3bf8288ba",
+      "functions": [
+        {
+          "name": "convert_quality_to_score",
+          "parameters": "value"
+        },
+        {
+          "name": "calculate_similarity",
+          "parameters": "plant_a,\n    plant_b"
+        },
+        {
+          "name": "build_material_network",
+          "parameters": "ranked_plants"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "scientific_confidence_engine",
+      "blob": "6e81a364e4b29e631d6cc107d8e4a7ce3785ec15",
+      "functions": [
+        {
+          "name": "calculate_scientific_confidence",
+          "parameters": "plant"
+        },
+        {
+          "name": "classify_confidence",
+          "parameters": "score"
+        },
+        {
+          "name": "assess_evidence_confidence",
+          "parameters": "plant"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "research_novelty_engine",
+      "blob": "c61cbc0daa8e303ae5cd5820c22b7a7102b62f7c",
+      "functions": [
+        {
+          "name": "convert_quality_to_score",
+          "parameters": "value"
+        },
+        {
+          "name": "evaluate_research_novelty",
+          "parameters": "plant"
+        },
+        {
+          "name": "classify_research_novelty",
+          "parameters": "score"
+        }
+      ],
+      "source_verified": true
+    }
+  ],
+  "runtime_verified": false
+}
