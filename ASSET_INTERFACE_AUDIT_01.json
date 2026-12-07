@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "scope": "First 12 unregistered engine-named candidates, static function signatures at root paths",
+  "results": [
+    {
+      "name": "audit_engine",
+      "blob": "d039d72488382383ec8dd52ec8d5756b128ba8df",
+      "functions": [
+        {
+          "name": "audit_plant",
+          "parameters": "plant"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "autonomous_discovery_engine",
+      "blob": "4183d5041c327e8fd4773ee6affc10e1d8f20571",
+      "functions": [
+        {
+          "name": "discover_high_potential_patterns",
+          "parameters": "plants"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "chart_recommendation_engine",
+      "blob": "05262d8e7175561e913ff01ecdb7214917988a7e",
+      "functions": [
+        {
+          "name": "recommend_scientific_charts",
+          "parameters": "visualization_data"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "dashboard_layout_engine",
+      "blob": "d52fce8af5442ae402c44149ec4b87771f17eb17",
+      "functions": [
+        {
+          "name": "generate_dashboard_layout",
+          "parameters": ""
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "experimental_prediction_engine",
+      "blob": "c35188854876fcbae0cbfad48367314a427f08f8",
+      "functions": [
+        {
+          "name": "predict_experimental_success",
+          "parameters": "plant"
+        },
+        {
+          "name": "classify_experimental_probability",
+          "parameters": "score"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "gui_readiness_engine",
+      "blob": "ed1f5d1c0830a9601e365c51326e816e5d94af64",
+      "functions": [
+        {
+          "name": "evaluate_gui_readiness",
+          "parameters": "visualization_data,\n    chart_recommendations,\n    dashboard_layout,\n    runtime_report,\n    health_summary"
+        },
+        {
+          "name": "classify_gui_readiness",
+          "parameters": "score"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "hybrid_material_engine",
+      "blob": "ffdca7db5aa7ce133db30a1c589838287550dae5",
+      "functions": [
+        {
+          "name": "generate_hybrid_candidates",
+          "parameters": "plants"
+        },
+        {
+          "name": "classify_hybrid",
+          "parameters": "score"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "interpretation_engine",
+      "blob": "db7dd82a697eaa3dfc83633a6f72cbb5b852555c",
+      "functions": [
+        {
+          "name": "generate_scientific_interpretation",
+          "parameters": "plant"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "laser_architecture_engine",
+      "blob": "bbf340c85ea8b90ac6a7fd3b0bb092071f0b6626",
+      "functions": [
+        {
+          "name": "recommend_laser_architecture",
+          "parameters": "plant"
+        },
+        {
+          "name": "generate_architecture_profile",
+          "parameters": "plant"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "laser_evolution_engine",
+      "blob": "d518b0d5406617843ae6c341ed714dd4d4645954",
+      "functions": [
+        {
+          "name": "predict_material_evolution",
+          "parameters": "plant"
+        },
+        {
+          "name": "classify_evolution_potential",
+          "parameters": "score"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "laser_output_engine",
+      "blob": "0bce28e088e307d80e201c5bd62092f23cf5f7b4",
+      "functions": [
+        {
+          "name": "predict_laser_output",
+          "parameters": "plant"
+        }
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "lri_engine",
+      "blob": "74989ab1fa8cabb7b0ef72ddd99af7f03099cfcf",
+      "functions": [
+        {
+          "name": "calculate_lri",
+          "parameters": "plant"
+        },
+        {
+          "name": "classify_lri",
+          "parameters": "score"
+        }
+      ],
+      "source_verified": true
+    }
+  ],
+  "runtime_verified": false
+}
