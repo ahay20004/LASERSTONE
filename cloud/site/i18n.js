@@ -1035,3 +1035,24 @@ if (ivFile) {
   document.addEventListener('visibilitychange', refresh);
   window.addEventListener('focus', refresh);
 })();
+
+;document.addEventListener("DOMContentLoaded", () => {
+
+const privateOpen = document.getElementById("private-open");
+if (!privateOpen) return;
+privateOpen.addEventListener("click", event => {
+ event.preventDefault();
+ const status = document.getElementById("private-access-status");
+ let url;
+ const input = document.getElementById("private-address");
+ if (!input.reportValidity()) return;
+ try { url = new URL(input.value); } catch { status.textContent = "Invalid address / عنوان غير صالح"; return; }
+ if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash) { status.textContent = "HTTPS without credentials required / عنوان آمن دون بيانات اعتماد"; return; }
+ const link = document.createElement("a");
+ link.href = url.href; link.target = "_blank"; link.rel = "noopener noreferrer"; link.referrerPolicy = "no-referrer"; link.click();
+ input.value = "";
+ status.textContent = "Access requested; readiness unverified / طُلب الوصول ولم تتحقق الجاهزية";
+});
+privateOpen.disabled = false;
+
+});
