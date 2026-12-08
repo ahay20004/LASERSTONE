@@ -1,0 +1,90 @@
+{
+  "candidate_commit": "c7d05967eb1c3db763707109d3356786af074d7f",
+  "host": "Windows",
+  "python": "3.12.1",
+  "suites": [
+    {
+      "name": "core",
+      "discovered": 121,
+      "passed": 120,
+      "skipped": 1
+    },
+    {
+      "name": "G23 and G24",
+      "discovered": 138,
+      "passed": 138
+    },
+    {
+      "name": "D7 and D8",
+      "discovered": 35,
+      "passed": 35
+    },
+    {
+      "name": "Paper II",
+      "discovered": 184,
+      "passed": 184
+    },
+    {
+      "name": "D12",
+      "discovered": 28,
+      "passed": 28
+    },
+    {
+      "name": "HASABO",
+      "discovered": 5,
+      "passed": 5
+    },
+    {
+      "name": "V8",
+      "discovered": 63,
+      "passed": 63
+    }
+  ],
+  "totals": {
+    "discovered": 574,
+    "passed": 573,
+    "skipped": 1,
+    "failed": 0
+  },
+  "skip_reason": "Symbolic links were unavailable to the Windows test account",
+  "last_targeted_retest": {
+    "suite": "local research workbench",
+    "passed": 3
+  },
+  "browser": {
+    "product": "Chrome",
+    "version": "158.0.8127.108",
+    "results": [
+      {
+        "width": 1200,
+        "activated_links": 40,
+        "exercised_controls": 31
+      },
+      {
+        "width": 390,
+        "activated_links": 40,
+        "exercised_controls": 31
+      }
+    ],
+    "scope": "Actual desktop Chromium events at two CSS viewport widths; CSV download sinks captured locally without writing files"
+  },
+  "windows_tk": {
+    "windows_tk_council_navigation": 5,
+    "windows_tk_workbench_buttons": 7,
+    "workbench_selectors_used": 1,
+    "local_v8_http": true,
+    "source_preserved": true,
+    "draft_zip_verified": true,
+    "raman_receipt_linked": true,
+    "clipboard_call_only": true
+  },
+  "host_availability": {
+    "MatlabOnPath": false,
+    "KnownMatlabFolders": 0,
+    "MobileTestTools": 0,
+    "PresentPortableDevices": 0
+  },
+  "project_private_material": "Not located or opened",
+  "remote_owner_identity": "Not configured",
+  "provider_agent_execution": "Not verified"
+}

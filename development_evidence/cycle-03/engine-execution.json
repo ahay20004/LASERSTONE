@@ -1,0 +1,439 @@
+{
+  "candidate_commit": "c7d05967eb1c3db763707109d3356786af074d7f",
+  "schema": 1,
+  "scope": "SHARED_SCIENTIFIC_BATCH",
+  "records": {
+    "supplied": 7,
+    "ranked": 7
+  },
+  "complete": true,
+  "registry_entry_count": 57,
+  "registry_entries_without_root_module": [],
+  "registered_with_observed_calls": [
+    "audit_engine",
+    "autonomous_discovery_engine",
+    "beam_quality_engine",
+    "chart_recommendation_engine",
+    "dashboard_layout_engine",
+    "data_standardization_engine",
+    "efficiency_engine",
+    "executive_summary_engine",
+    "experimental_prediction_engine",
+    "feasibility_engine",
+    "final_decision_engine",
+    "final_snapshot_engine",
+    "gain_ranking_engine",
+    "global_ranking_engine",
+    "gui_readiness_engine",
+    "hybrid_material_engine",
+    "intelligence_hub",
+    "interpretation_engine",
+    "laser_architecture_engine",
+    "laser_evolution_engine",
+    "laser_output_engine",
+    "laser_physics_engine",
+    "lri_engine",
+    "lsi_engine",
+    "material_score_engine",
+    "mission_control_engine",
+    "network_intelligence_engine",
+    "operation_mode_engine",
+    "patent_potential_engine",
+    "photobleaching_engine",
+    "physics_consistency_engine",
+    "physics_evidence_engine",
+    "platform_evolution_engine",
+    "qfactor_engine",
+    "recommendation_engine",
+    "research_novelty_engine",
+    "resonator_engine",
+    "runtime_monitor_engine",
+    "scientific_confidence_engine",
+    "scientific_recommendation_engine",
+    "scientific_trace_engine",
+    "scientific_visualization_preparer",
+    "self_optimization_engine",
+    "solvent_engine",
+    "spectral_analysis",
+    "spectral_quality_engine",
+    "spectral_region",
+    "strategic_advisor_engine",
+    "system_constants_validator",
+    "system_health_engine",
+    "system_integrity_engine",
+    "system_memory_engine",
+    "thermal_engine"
+  ],
+  "registered_without_observed_calls": [
+    "dependency_mapping_engine",
+    "export_engine",
+    "laser_sources",
+    "project_health_engine"
+  ],
+  "invoked_outside_registry": [],
+  "present_outside_registry_not_observed": [
+    "g23_evidence_interpretation_engine",
+    "g23_evidence_output_engine",
+    "g23_evidence_trace_engine",
+    "g23_spectral_evidence_hub",
+    "laser_scientific_basis_engine",
+    "physical_spectral_evidence_engine",
+    "project_audit_engine",
+    "project_diagnostic_engine",
+    "project_status_engine",
+    "safe_refactor_engine",
+    "startup_diagnostic_engine",
+    "unified_scientific_engine"
+  ],
+  "python_call_counts": {
+    "audit_engine": 7,
+    "autonomous_discovery_engine": 1,
+    "beam_quality_engine": 14,
+    "chart_recommendation_engine": 1,
+    "dashboard_layout_engine": 1,
+    "data_standardization_engine": 14,
+    "efficiency_engine": 14,
+    "executive_summary_engine": 7,
+    "experimental_prediction_engine": 14,
+    "feasibility_engine": 14,
+    "final_decision_engine": 98,
+    "final_snapshot_engine": 1,
+    "gain_ranking_engine": 7,
+    "global_ranking_engine": 8,
+    "gui_readiness_engine": 2,
+    "hybrid_material_engine": 2,
+    "intelligence_hub": 14,
+    "interpretation_engine": 7,
+    "laser_architecture_engine": 7,
+    "laser_evolution_engine": 14,
+    "laser_output_engine": 7,
+    "laser_physics_engine": 98,
+    "lri_engine": 14,
+    "lsi_engine": 7,
+    "material_score_engine": 21,
+    "mission_control_engine": 7,
+    "network_intelligence_engine": 64,
+    "operation_mode_engine": 7,
+    "patent_potential_engine": 14,
+    "photobleaching_engine": 14,
+    "physics_consistency_engine": 28,
+    "physics_evidence_engine": 21,
+    "platform_evolution_engine": 25,
+    "qfactor_engine": 21,
+    "recommendation_engine": 8,
+    "research_novelty_engine": 21,
+    "resonator_engine": 7,
+    "runtime_monitor_engine": 4,
+    "scientific_confidence_engine": 21,
+    "scientific_recommendation_engine": 14,
+    "scientific_trace_engine": 14,
+    "scientific_visualization_preparer": 1,
+    "self_optimization_engine": 3,
+    "solvent_engine": 7,
+    "spectral_analysis": 21,
+    "spectral_quality_engine": 7,
+    "spectral_region": 7,
+    "strategic_advisor_engine": 1,
+    "system_constants_validator": 5,
+    "system_health_engine": 2,
+    "system_integrity_engine": 14,
+    "system_memory_engine": 1,
+    "thermal_engine": 14
+  },
+  "observed_cross_module_calls": [
+    {
+      "caller": "final_decision_engine",
+      "callee": "laser_physics_engine",
+      "count": 14
+    },
+    {
+      "caller": "final_decision_engine",
+      "callee": "physics_evidence_engine",
+      "count": 14
+    },
+    {
+      "caller": "final_decision_engine",
+      "callee": "qfactor_engine",
+      "count": 7
+    },
+    {
+      "caller": "final_decision_engine",
+      "callee": "scientific_confidence_engine",
+      "count": 7
+    },
+    {
+      "caller": "main",
+      "callee": "beam_quality_engine",
+      "count": 14
+    },
+    {
+      "caller": "main",
+      "callee": "data_standardization_engine",
+      "count": 14
+    },
+    {
+      "caller": "main",
+      "callee": "efficiency_engine",
+      "count": 14
+    },
+    {
+      "caller": "main",
+      "callee": "experimental_prediction_engine",
+      "count": 14
+    },
+    {
+      "caller": "main",
+      "callee": "feasibility_engine",
+      "count": 14
+    },
+    {
+      "caller": "main",
+      "callee": "final_decision_engine",
+      "count": 14
+    },
+    {
+      "caller": "main",
+      "callee": "gain_ranking_engine",
+      "count": 7
+    },
+    {
+      "caller": "main",
+      "callee": "intelligence_hub",
+      "count": 7
+    },
+    {
+      "caller": "main",
+      "callee": "interpretation_engine",
+      "count": 7
+    },
+    {
+      "caller": "main",
+      "callee": "laser_evolution_engine",
+      "count": 14
+    },
+    {
+      "caller": "main",
+      "callee": "lri_engine",
+      "count": 14
+    },
+    {
+      "caller": "main",
+      "callee": "lsi_engine",
+      "count": 7
+    },
+    {
+      "caller": "main",
+      "callee": "material_score_engine",
+      "count": 14
+    },
+    {
+      "caller": "main",
+      "callee": "operation_mode_engine",
+      "count": 7
+    },
+    {
+      "caller": "main",
+      "callee": "patent_potential_engine",
+      "count": 14
+    },
+    {
+      "caller": "main",
+      "callee": "photobleaching_engine",
+      "count": 14
+    },
+    {
+      "caller": "main",
+      "callee": "physics_consistency_engine",
+      "count": 14
+    },
+    {
+      "caller": "main",
+      "callee": "qfactor_engine",
+      "count": 14
+    },
+    {
+      "caller": "main",
+      "callee": "research_novelty_engine",
+      "count": 14
+    },
+    {
+      "caller": "main",
+      "callee": "resonator_engine",
+      "count": 7
+    },
+    {
+      "caller": "main",
+      "callee": "scientific_confidence_engine",
+      "count": 14
+    },
+    {
+      "caller": "main",
+      "callee": "scientific_recommendation_engine",
+      "count": 7
+    },
+    {
+      "caller": "main",
+      "callee": "solvent_engine",
+      "count": 7
+    },
+    {
+      "caller": "main",
+      "callee": "spectral_analysis",
+      "count": 7
+    },
+    {
+      "caller": "main",
+      "callee": "spectral_quality_engine",
+      "count": 7
+    },
+    {
+      "caller": "main",
+      "callee": "spectral_region",
+      "count": 7
+    },
+    {
+      "caller": "main",
+      "callee": "system_integrity_engine",
+      "count": 14
+    },
+    {
+      "caller": "main",
+      "callee": "thermal_engine",
+      "count": 14
+    },
+    {
+      "caller": "physics_consistency_engine",
+      "callee": "laser_physics_engine",
+      "count": 7
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "audit_engine",
+      "count": 7
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "autonomous_discovery_engine",
+      "count": 1
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "chart_recommendation_engine",
+      "count": 1
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "dashboard_layout_engine",
+      "count": 1
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "executive_summary_engine",
+      "count": 7
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "final_snapshot_engine",
+      "count": 1
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "global_ranking_engine",
+      "count": 1
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "gui_readiness_engine",
+      "count": 1
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "hybrid_material_engine",
+      "count": 1
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "laser_architecture_engine",
+      "count": 7
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "laser_output_engine",
+      "count": 7
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "mission_control_engine",
+      "count": 7
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "network_intelligence_engine",
+      "count": 1
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "platform_evolution_engine",
+      "count": 1
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "recommendation_engine",
+      "count": 1
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "runtime_monitor_engine",
+      "count": 3
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "scientific_visualization_preparer",
+      "count": 1
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "self_optimization_engine",
+      "count": 1
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "strategic_advisor_engine",
+      "count": 1
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "system_constants_validator",
+      "count": 1
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "system_health_engine",
+      "count": 1
+    },
+    {
+      "caller": "safe_dashboard_launcher",
+      "callee": "system_memory_engine",
+      "count": 1
+    },
+    {
+      "caller": "scientific_confidence_engine",
+      "callee": "scientific_trace_engine",
+      "count": 7
+    },
+    {
+      "caller": "scientific_trace_engine",
+      "callee": "physics_consistency_engine",
+      "count": 7
+    }
+  ],
+  "batch_counts": {
+    "discoveries": 1,
+    "hybrid_candidates": 1,
+    "material_network": 19,
+    "visualization": 7,
+    "operations": 12
+  },
+  "scientific_validation": "NOT_ESTABLISHED_BY_THIS_RUN",
+  "release_authorized": false
+}

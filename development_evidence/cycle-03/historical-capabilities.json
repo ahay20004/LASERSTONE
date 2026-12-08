@@ -1,0 +1,3512 @@
+{
+  "candidate_commit": "c7d05967eb1c3db763707109d3356786af074d7f",
+  "method": "Module filename families and normalized source hashes. Some modules share a filename; hash and location preserve distinctions.",
+  "source_folders": [
+    "project 1",
+    "LASERSTONE_Acceptance",
+    "LASERSTONE_CE_Development",
+    "LASERSTONE_D8_Acceptance",
+    "LASERSTONE_D9_Validation",
+    "LASERSTONE_Icon_Integration",
+    "LASERSTONE_PREVIEW",
+    "LASERSTONE_Validated",
+    "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+    "project 1 -LASERSTONE_Dashboard_Alpha_1_3",
+    "V8_Integration_20261202_225930",
+    "LASERSTONE_G23_Stage13_Git_Safe_Integration (2)"
+  ],
+  "indexed_zip_archives": 31,
+  "archive_entries_by_family_filter": {
+    "python safe_dashboard_launcher.py.zip": 63,
+    "LASERSTONE_G23_Foundation.zip": 1,
+    "LASERSTONE_G23_Initial_Audit.zip": 0,
+    "LASERSTONE_G23_Integration_Stage1.zip": 0,
+    "LASERSTONE_G23_Stage11_Parallel_Audit.zip": 0,
+    "LASERSTONE_G23_Stage12_Integrated_Candidate.zip": 66,
+    "LASERSTONE_G23_Stage13_Git_Safe_Integration (1).zip": 1,
+    "LASERSTONE_G23_Stage13_Git_Safe_Integration (2).zip": 1,
+    "LASERSTONE_G23_Stage13_Git_Safe_Integration.zip": 1,
+    "LASERSTONE_G23_Stage14_Autonomous_Pilot.zip": 1,
+    "LASERSTONE_G23_Stage2_Integration_Report.zip": 0,
+    "LASERSTONE_G23_Stage3_Targeted_Patch.zip": 0,
+    "LASERSTONE_G23_Stage4_Scientific_Integrity.zip": 0,
+    "LASERSTONE_G23_Stage5_Provenance_Audit (1).zip": 0,
+    "LASERSTONE_G23_Stage5_Provenance_Audit.zip": 0,
+    "LASERSTONE_G23_Stage6_Parameter_Registry.zip": 1,
+    "LASERSTONE_G23_Stage7_Integration_Gate.zip": 0,
+    "LASERSTONE_G23_Stage8_Publication_Gate.zip": 0,
+    "LASERSTONE_G23_Stage9_Report_Safety_Candidate.zip": 0,
+    "LASERSTONE_G23_Unified_Candidate.zip": 66,
+    "LASERSTONE_Icons.zip": 0,
+    "LASERSTONE_Icon_Link_Windows.zip": 0,
+    "LASERSTONE_PaperII_G4_Addon.zip": 0,
+    "LASERSTONE_PaperII_Gates_Corrected.zip": 0,
+    "LASERSTONE_private_integration.zip": 10,
+    "LASERSTONE_Majlis_Integration.zip": 4,
+    "LS_CEI_Foundation.zip": 3,
+    "LASERSTONE_PaperII_Final_Revised_Package.zip": 0,
+    "project 1.zip": 65,
+    "Research_Studio_v8_candidate.zip": 1,
+    "ليس من الل.zip": 0
+  },
+  "supplementary_history": {
+    "scientific_city_7z": "See initial audit for the 67 confirmed matching source files.",
+    "git_only_g23": [
+      "f0c902e",
+      "62b90bd"
+    ],
+    "owner_isolation_contract_blob": "6f831579e02f3dee557badc1ef213d888588e08e"
+  },
+  "counts": {
+    "MATCHES_HISTORICAL_CONTENT": 131,
+    "PRESENT_WITH_DIFFERENT_CONTENT": 11,
+    "NEW_OR_RECOVERED_FROM_OTHER_SOURCE": 2,
+    "HISTORICAL_ONLY": 11
+  },
+  "modules": [
+    {
+      "module": "__init__.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "bdc55ecc500aab7992a60650b58b2b197285c96301385d829708aa721badb5bb",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "ZIP: LS_CEI_Foundation.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "advanced.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "2e4c2276f547848848060e7dfc1b6c33abd166cea81a371d844daee431480dab"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "2e4c2276f547848848060e7dfc1b6c33abd166cea81a371d844daee431480dab",
+          "locations": [
+            "V8_Integration_20261202_225930",
+            "ZIP: LASERSTONE_private_integration.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "agent_confidentiality.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "b462674747606ebfc2a12a659ab13aa412cb7cc3a5fdc5cf0be8d024368a3992"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "b462674747606ebfc2a12a659ab13aa412cb7cc3a5fdc5cf0be8d024368a3992",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "agent_consultation.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "2a73bc40baecc6819cc6532267ce1f6f5758222b498fd22445b8af259d749a02"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "2a73bc40baecc6819cc6532267ce1f6f5758222b498fd22445b8af259d749a02",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "agent_council.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "b0823f6a8219257bb90000d3f2b9d288ec55e27ea094535a79fe14386e454702"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "2f471c05efc07d409a3b3d1cbe85b6132a8b330025008ec7015d8dea65c47ad2",
+          "locations": [
+            "LASERSTONE_Acceptance"
+          ]
+        },
+        {
+          "sha256": "b0823f6a8219257bb90000d3f2b9d288ec55e27ea094535a79fe14386e454702",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_Majlis_Integration.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "agent_local_inventory.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "441fa75526b1acca36c90f16b220dfdb201b49dd7cb7a5f5ac081959e32ffafd"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "441fa75526b1acca36c90f16b220dfdb201b49dd7cb7a5f5ac081959e32ffafd",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        },
+        {
+          "sha256": "c7cf3f085ed85cc86e7abb6ba0d017383dccbf3fac26c7c9a78fc123f24cbab5",
+          "locations": [
+            "LASERSTONE_Acceptance"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "agent_repair_gate.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "cd8f180dd0eb1e0b8acd3b6e3f79dd4aae1bb0ff24ff7bd38c089e1033a7b36a"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "cd8f180dd0eb1e0b8acd3b6e3f79dd4aae1bb0ff24ff7bd38c089e1033a7b36a",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "agent_review_provenance.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "b8a5abeb721a05ad8dd1a92c96bb709b2a0e11717d564ef4e0fd79abfefd0893"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "b8a5abeb721a05ad8dd1a92c96bb709b2a0e11717d564ef4e0fd79abfefd0893",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "app.py",
+      "status": "PRESENT_WITH_DIFFERENT_CONTENT",
+      "current_variants": [
+        "1719e692d7777ff25d65cd05894917b4b556fa306e3d37d7c0a7393b8614b590"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "1df67d2317b909c0a65d718e723e1ba7653326f8d5f50512279e0442f64372fa",
+          "locations": [
+            "ZIP: LASERSTONE_private_integration.zip"
+          ]
+        },
+        {
+          "sha256": "512ba528e65d0b15666cfa01146b53a56a4b63f47263b7e3e179cbce86e26111",
+          "locations": [
+            "V8_Integration_20261202_225930"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "assessment.py",
+      "status": "PRESENT_WITH_DIFFERENT_CONTENT",
+      "current_variants": [
+        "9bacdde883b131de4f9ead39d4ed5149f94eea73c91958ed35ef33dc33316e9d"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "8d32e550049a94a45e945c0d60799b653b576cf6dc156c96f8ff3ca7a85cb178",
+          "locations": [
+            "V8_Integration_20261202_225930",
+            "ZIP: LASERSTONE_private_integration.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "audit_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "5e6e1fb74f6a57611b0f30f7df4281b404f50d14566a0fee4803ff1f484a435b"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "5e6e1fb74f6a57611b0f30f7df4281b404f50d14566a0fee4803ff1f484a435b",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        },
+        {
+          "sha256": "925ae8412acaf3605e09b26afbbf0e86f39ba0de5ad1d5d6c00b5e0436c1b106",
+          "locations": [
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_PREVIEW",
+            "project 1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "autonomous_discovery_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "1e4616a6815920260fa24d2ed114bfd7d6ff432a3887bad83cf0850ea42395a1"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "1e4616a6815920260fa24d2ed114bfd7d6ff432a3887bad83cf0850ea42395a1",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "beam_quality_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "33d93d2f4196d7e3d2dacabdbe794a58e78e97830a4ff6b79cf345e0aa623f34"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "33d93d2f4196d7e3d2dacabdbe794a58e78e97830a4ff6b79cf345e0aa623f34",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "cei_intelligence.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "f21a02be4e5fc010d40fd1731c37043d012eb81dd370c0662387b94c4327cd19"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "f21a02be4e5fc010d40fd1731c37043d012eb81dd370c0662387b94c4327cd19",
+          "locations": [
+            "LASERSTONE_CE_Development"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "chart_recommendation_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "fd07a115b1487de3ec4515051ded7cf102565f9d87e2856ea42ce784ef1ec3c4"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "fd07a115b1487de3ec4515051ded7cf102565f9d87e2856ea42ce784ef1ec3c4",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "council_dialog.py",
+      "status": "PRESENT_WITH_DIFFERENT_CONTENT",
+      "current_variants": [
+        "ac69aadda9248c61cee3e11c73f8d2cd9155f2e54d3766dc3e10cc9e60b58d34"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "5e821366cf6a1628c1f23e6c788b856391ab4a9b72029d331c640bf0fa659a80",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_Majlis_Integration.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "council_workspace.py",
+      "status": "PRESENT_WITH_DIFFERENT_CONTENT",
+      "current_variants": [
+        "d0fff1fcdfbdf702060efa0b3ee34bd06ffdaae35e35cb35e3c4c9552f887052"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "c7045750eed741cac6557c872195a358a0f634d377ad93f10eb4c14fad85974e",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_Majlis_Integration.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "dashboard_layout_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "c8623172ddfcaad59097d09863d02349e22743d98086769f27bc5402d24da18a"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "c8623172ddfcaad59097d09863d02349e22743d98086769f27bc5402d24da18a",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "data_standardization_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "e96cf148be1129d198e9a3f001d79cf26e5abb332a9ecebecf9fd3fd3ae09e88"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "e96cf148be1129d198e9a3f001d79cf26e5abb332a9ecebecf9fd3fd3ae09e88",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "demo.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "4432d4816a3fe7730d9a3ef70a8c340bf867f27a007e0eefc16ff7ec64ad272b"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "4432d4816a3fe7730d9a3ef70a8c340bf867f27a007e0eefc16ff7ec64ad272b",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "ZIP: LS_CEI_Foundation.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "dependency_mapping_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "cf1d32b432a16277aea7758d3fd4f0451498a0f181a6d361b6d8fa0923c265c5"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "cf1d32b432a16277aea7758d3fd4f0451498a0f181a6d361b6d8fa0923c265c5",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "dimensional_validation.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "63c2acebbcc04ed8eb8311c0f5594c6df4480888d23b666833edd678f1c4692b"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "63c2acebbcc04ed8eb8311c0f5594c6df4480888d23b666833edd678f1c4692b",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "docx_input.py",
+      "status": "NEW_OR_RECOVERED_FROM_OTHER_SOURCE",
+      "current_variants": [
+        "b572af3e34a4bc6b1c49575bcf95667f893d8e603cb41ba9251bd3ae00ae68b1"
+      ],
+      "historical_variants": []
+    },
+    {
+      "module": "dynamic_equation_selector.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "1b3e69891f4974bd490961be71a06644a715432b51aed99c4152e066c116e2b6"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "1b3e69891f4974bd490961be71a06644a715432b51aed99c4152e066c116e2b6",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "economics.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "012e2a86007b300983f18e1dd37307b26a167e502e69eb784fa2ec5691532608"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "012e2a86007b300983f18e1dd37307b26a167e502e69eb784fa2ec5691532608",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "ZIP: LS_CEI_Foundation.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "editorial_case.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "4d624cc7deeb5e8aba4bdd767e717d6345085a5fc67ed4bff453c3709d723a37"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "4d624cc7deeb5e8aba4bdd767e717d6345085a5fc67ed4bff453c3709d723a37",
+          "locations": [
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "editorial_ledger.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "b35c660b18808379d9c99885e8fba9bc54b43b4a0a8a56fa5248fc98fa9be243"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "b35c660b18808379d9c99885e8fba9bc54b43b4a0a8a56fa5248fc98fa9be243",
+          "locations": [
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "editorial_report.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "aee6bb16e9d997bc2648f87f5d02cba64566d599d8ed6d71876ccef40fce7803"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "aee6bb16e9d997bc2648f87f5d02cba64566d599d8ed6d71876ccef40fce7803",
+          "locations": [
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "efficiency_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "d46114ebfb35eccf70fd5827cdcf5e36de3e617146ef0314a6335856fd7c7476"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "d46114ebfb35eccf70fd5827cdcf5e36de3e617146ef0314a6335856fd7c7476",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "equation_domain_gate.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "81f93dc36db6583675ea9f484a8dd903a934c4f5c3a51c483c79e04a7b688dc4"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "81f93dc36db6583675ea9f484a8dd903a934c4f5c3a51c483c79e04a7b688dc4",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "equation_registry.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "0c7f3a893d56c58ec73083a87bd880a523d2a4fe99e7f83ab152b90059f4d9bb"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "0c7f3a893d56c58ec73083a87bd880a523d2a4fe99e7f83ab152b90059f4d9bb",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "equation_sensitivity.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "b4c5d84fc97e147d07f6f4ecd3ea2575fb11bc8130068a11ff22706f8a4827c8"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "b4c5d84fc97e147d07f6f4ecd3ea2575fb11bc8130068a11ff22706f8a4827c8",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "evidence_uncertainty_audit.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "4918576403e723c2a9718d8ad457cfce9fe800c53923c52768ab16d48b5e0d0b"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "4918576403e723c2a9718d8ad457cfce9fe800c53923c52768ab16d48b5e0d0b",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "executive_summary_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "1a309f816a9fb1b8184443dd7416e35fb54b83aad569ff4d2d0bb072e12a082e"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "1a309f816a9fb1b8184443dd7416e35fb54b83aad569ff4d2d0bb072e12a082e",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "experimental_prediction_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "ed8afd875b0a2496fbc1acbfae44472fea6a08e4bc835b31e88335495c414fff"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "ed8afd875b0a2496fbc1acbfae44472fea6a08e4bc835b31e88335495c414fff",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "export_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "503280e4ff30f291e588fcbbb879d4de09a8518a27da3137a328a171db330d19"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "503280e4ff30f291e588fcbbb879d4de09a8518a27da3137a328a171db330d19",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "feasibility_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "d6fa07e480cb1771f502ec8b8c0e23ab621369ab0401ec229b8f2456ed2662c9"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "d6fa07e480cb1771f502ec8b8c0e23ab621369ab0401ec229b8f2456ed2662c9",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "final_decision_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "2c5944dca70c29a792bfac84be667f747b1989278d265e4542b68a9d6ac8cd80"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "2c5944dca70c29a792bfac84be667f747b1989278d265e4542b68a9d6ac8cd80",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        },
+        {
+          "sha256": "f2c2e01cdbc9f88483f543bb78d41fb7680650b02dfdb03f2947b7efdbc2e31a",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "final_snapshot_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "4475898a0eb0974dfa752d929de02c80559f7dd19ee323156c27a153bcc52ba5"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "4475898a0eb0974dfa752d929de02c80559f7dd19ee323156c27a153bcc52ba5",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "g23_checked_laser_physics.py",
+      "status": "HISTORICAL_ONLY",
+      "current_variants": [],
+      "historical_variants": [
+        {
+          "sha256": "780666ae4b0f9c1a506ffc2f8ac81404f4de6c4eff9ecf533c255973fcd582e9",
+          "locations": [
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_PREVIEW",
+            "project 1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "g23_checked_physics_consistency.py",
+      "status": "HISTORICAL_ONLY",
+      "current_variants": [],
+      "historical_variants": [
+        {
+          "sha256": "a35c40324785bec9737d3fcd707eca1bdd4a9f53da045d186937b2b6dbbc3225",
+          "locations": [
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_PREVIEW",
+            "project 1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "g23_cloud.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "7c3ea808b723faa9ee56916a5209522a9b1675908228c42f20db62158c007636"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "7c3ea808b723faa9ee56916a5209522a9b1675908228c42f20db62158c007636",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "g23_engine_compatibility_audit.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "479bf131329d0c6901c83ec2ef04f017f7b2eb1df2d75f184e54dac0750b30c5"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "479bf131329d0c6901c83ec2ef04f017f7b2eb1df2d75f184e54dac0750b30c5",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "g23_evidence_decision_gate.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "36f13445a29e736e716f9c6bcbaa42572b9a279aa5a14e170a1289ed81960bf3"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "36f13445a29e736e716f9c6bcbaa42572b9a279aa5a14e170a1289ed81960bf3",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "g23_evidence_desktop.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "9373e167e4741b7b04b79ab971812626b764cee4bdced8ae0fd2439577d04a6d"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "9373e167e4741b7b04b79ab971812626b764cee4bdced8ae0fd2439577d04a6d",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "g23_evidence_interpretation_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "718ccec578cbb83615d16805a654c96a1cb727b2428725479bc0ca355cf5640d"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "718ccec578cbb83615d16805a654c96a1cb727b2428725479bc0ca355cf5640d",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "g23_evidence_output_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "68c54774231e47db93b4b910f947800db018965fcbd33045f32918438f5ae527"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "68c54774231e47db93b4b910f947800db018965fcbd33045f32918438f5ae527",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "g23_evidence_registry.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "2079f811f47c9964ec8eba9d310ced3e3921ce90fea6cea3bbab4b44c51b28e2"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "2079f811f47c9964ec8eba9d310ced3e3921ce90fea6cea3bbab4b44c51b28e2",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "g23_evidence_trace_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "15f337069b859eedbf8096950c9607b10a46f584b38d3b87eacda1da6eaee2c0"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "15f337069b859eedbf8096950c9607b10a46f584b38d3b87eacda1da6eaee2c0",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "g23_evidence_web.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "54098723c07140ac0f3d852c20ace857c65fcea1862f788228ad5a74ead116b1"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "54098723c07140ac0f3d852c20ace857c65fcea1862f788228ad5a74ead116b1",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "g23_guard.py",
+      "status": "HISTORICAL_ONLY",
+      "current_variants": [],
+      "historical_variants": [
+        {
+          "sha256": "5ca9a93cff5ae521d89cc8b946031311e08f97d33aceeac6fea3eb9d0fd4507c",
+          "locations": [
+            "ZIP: LASERSTONE_G23_Foundation.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "g23_guarded_reporting.py",
+      "status": "HISTORICAL_ONLY",
+      "current_variants": [],
+      "historical_variants": [
+        {
+          "sha256": "0066b671df209b926fd072c83dbfdf27b850ee5b75eb1628cf9ce05c679bb8a2",
+          "locations": [
+            "LASERSTONE_G23_Stage13_Git_Safe_Integration (2)",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Stage13_Git_Safe_Integration (1).zip",
+            "ZIP: LASERSTONE_G23_Stage13_Git_Safe_Integration (2).zip",
+            "ZIP: LASERSTONE_G23_Stage13_Git_Safe_Integration.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "g23_integration_callpath_audit.py",
+      "status": "HISTORICAL_ONLY",
+      "current_variants": [],
+      "historical_variants": [
+        {
+          "sha256": "d3e5c9182eeb2e4684f32da34810571fe31acf791fbd1f010ef0d03c0c32573d",
+          "locations": [
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_PREVIEW",
+            "project 1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "g23_physical_quantities.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "336907458d4381988b6432e02ad940e7be4225b5e7c96edec18c46d48e54c5b3"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "336907458d4381988b6432e02ad940e7be4225b5e7c96edec18c46d48e54c5b3",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "g23_registry_contract_view.py",
+      "status": "HISTORICAL_ONLY",
+      "current_variants": [],
+      "historical_variants": [
+        {
+          "sha256": "548df4dd3503ce64ef2e7ca231ee4e6c01a6eb44604388c0087dc8ecdaa2584d",
+          "locations": [
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_PREVIEW",
+            "project 1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "g23_scientific_input_gate.py",
+      "status": "HISTORICAL_ONLY",
+      "current_variants": [],
+      "historical_variants": [
+        {
+          "sha256": "7fa49cc4a832f30e8f2b4949e8ffbacacb1beb8f993f7996da6c02c6645c6f99",
+          "locations": [
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_PREVIEW",
+            "project 1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "g23_simulation_exchange_contract.py",
+      "status": "PRESENT_WITH_DIFFERENT_CONTENT",
+      "current_variants": [
+        "0ba4286e4e727914bde1c977bff12861a4c2c0478286ef674655af184b790349"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "b1d2b986812b0f1013b06e973bcd1f619dbe3432241c601e05dd7f9805cbb473",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D9_Validation"
+          ]
+        },
+        {
+          "sha256": "b3c5e8bf4ef6859c2f97ec5aa55dec52aff71ae3f8cb6e2cdc0fc5df84c1053c",
+          "locations": [
+            "project 1"
+          ]
+        },
+        {
+          "sha256": "bb36545db76790072da61f461f2b0d65fff5bbd56a4e98aab84a2bf1a1cf223b",
+          "locations": [
+            "LASERSTONE_PREVIEW"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "g23_spectral_evidence_hub.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "a1c34a0f11973407bc52dfce5d49c0a62461d06ce44c10ce24be8e2d8a50e61e"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "a1c34a0f11973407bc52dfce5d49c0a62461d06ce44c10ce24be8e2d8a50e61e",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "g23_unit_contracts.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "8a575ba7b9f1f419ec4f4e2e5d9a8921412d58182e905bb1bb97c8a10505f65d"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "8a575ba7b9f1f419ec4f4e2e5d9a8921412d58182e905bb1bb97c8a10505f65d",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "gain_analysis.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "eb2569ef53a8cf4e8abef943b32e1ec75162e5522a014598904efe433f574fe4"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "eb2569ef53a8cf4e8abef943b32e1ec75162e5522a014598904efe433f574fe4",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "gain_ranking_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "d838f6316fc69063507d32b7f78245d26b649d5bdc1363b359c21869c414f9f7"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "d838f6316fc69063507d32b7f78245d26b649d5bdc1363b359c21869c414f9f7",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "gate_g1.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "4e86ec4379d3296659dfe7a0a51b16a61577684b5bde14788cef7fbeeedc414f"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "4e86ec4379d3296659dfe7a0a51b16a61577684b5bde14788cef7fbeeedc414f",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "gate_g2.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "0275c908ac4761935d0cf4fa32132921384e359ee90d35ffe2720becac2e74e9"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "0275c908ac4761935d0cf4fa32132921384e359ee90d35ffe2720becac2e74e9",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "gate_g3.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "a8d01355342cf90a8494cd1bf73b778005f0c7a05e977ff566b4b2571d10e2b3"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "a8d01355342cf90a8494cd1bf73b778005f0c7a05e977ff566b4b2571d10e2b3",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "gate_g4.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "a57be4a861566f3f263d100c3a668a70af807edefd08213483cf492a7cb3cb2b"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "a57be4a861566f3f263d100c3a668a70af807edefd08213483cf492a7cb3cb2b",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "gate_g5.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "9739526eedf22361283169b1a3d17363fd25a6d8ba44d9951dd427c3ed65e361"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "9739526eedf22361283169b1a3d17363fd25a6d8ba44d9951dd427c3ed65e361",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "gate_g6.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "a87ebafbeb68d1a347e617aa28aa29f0be09a83c0cf0925cbdbfaa774f30ce0b"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "a87ebafbeb68d1a347e617aa28aa29f0be09a83c0cf0925cbdbfaa774f30ce0b",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "gate_g7.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "eb64a881a456e10b958b64a1a50859b3258e741b7cce170b03f8462bd260d660"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "eb64a881a456e10b958b64a1a50859b3258e741b7cce170b03f8462bd260d660",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "gates.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "6701e3905949d91a1b38a4b5fd33a1ae1520277a07c187c240e043ce5b1cce03"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "6701e3905949d91a1b38a4b5fd33a1ae1520277a07c187c240e043ce5b1cce03",
+          "locations": [
+            "V8_Integration_20261202_225930",
+            "ZIP: LASERSTONE_private_integration.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "global_ranking_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "00135beaf06b53d3ddca4369b56369d67f6b5ffbd20f9a336823a83d327e33cb"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "00135beaf06b53d3ddca4369b56369d67f6b5ffbd20f9a336823a83d327e33cb",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        },
+        {
+          "sha256": "a060d09feae644154c8d739e7465477b9f80b5c994515a7ad48d01f3c36632fc",
+          "locations": [
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_PREVIEW",
+            "project 1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "gui_readiness_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "0bbb7291659a2dec14a8abf46afee16c88299dba933441173fd0691b1727ec71"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "0bbb7291659a2dec14a8abf46afee16c88299dba933441173fd0691b1727ec71",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "hybrid_material_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "be4c60e29bc69461fdf10e185a52f1ae4a4e01c4b1be8df278b028cdf3178ea1"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "be4c60e29bc69461fdf10e185a52f1ae4a4e01c4b1be8df278b028cdf3178ea1",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "independent_evidence_gate.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "eb1fbf020ba5deae4daa21d83a6e2e898707de03b4b2f6ad389960edcb04161c"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "eb1fbf020ba5deae4daa21d83a6e2e898707de03b4b2f6ad389960edcb04161c",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "integrated_validation_dashboard.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "62fc40cb3443db4dd80fb1188941c3eb9c165397686e322ea0b20ff6838a6013"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "62fc40cb3443db4dd80fb1188941c3eb9c165397686e322ea0b20ff6838a6013",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "integration.py",
+      "status": "PRESENT_WITH_DIFFERENT_CONTENT",
+      "current_variants": [
+        "2a7ed7aceae1384ac285e2c69ab38fc27bf2444f36b2628712e269e36e136a65"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "561a4be352620103aea1dff032787954f2398927d9d0c8fc80c36b76da46ecbb",
+          "locations": [
+            "V8_Integration_20261202_225930",
+            "ZIP: LASERSTONE_private_integration.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "intelligence_hub.py",
+      "status": "PRESENT_WITH_DIFFERENT_CONTENT",
+      "current_variants": [
+        "29c08005ca37d5dff44c3cfa1bb236095b76f94a0caf05498665d39188d614c2"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "4bb50659d9f17066d988f9ee3aa7e9f1809859652e0288bc11eb88018854e260",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "interactive_studio.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "5d6b5e12182484f703a469f2a70d8be31b2cd034c4131674018c7817b906498e"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "5d6b5e12182484f703a469f2a70d8be31b2cd034c4131674018c7817b906498e",
+          "locations": [
+            "LASERSTONE_CE_Development"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "interpretation_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "9e09ca4f0a9a2976c73c6c6b1a18ab1d09a51d54699d65e4be4438f309f5dcfa"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "9e09ca4f0a9a2976c73c6c6b1a18ab1d09a51d54699d65e4be4438f309f5dcfa",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "laser_architecture_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "c341816b0fa1c9ecf0923ed8294b4bac76f9b8faa18ba2269c0afd656f20bb16"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "c341816b0fa1c9ecf0923ed8294b4bac76f9b8faa18ba2269c0afd656f20bb16",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1"
+          ]
+        },
+        {
+          "sha256": "f985703beef272b57f6602ad8b1f475d5b8586a0d61840512ac436b20af09d57",
+          "locations": [
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "laser_evolution_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "e738a4783d7ae207ee0b04d23f5ccde19bc4124253aaa1294971d43921f4da4f"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "e738a4783d7ae207ee0b04d23f5ccde19bc4124253aaa1294971d43921f4da4f",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "laser_output_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "a2d1f790163ea3ae19c59edc20780567b40f388b8ac8498ceb60e180e64967cb"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "a2d1f790163ea3ae19c59edc20780567b40f388b8ac8498ceb60e180e64967cb",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1"
+          ]
+        },
+        {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "locations": [
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "laser_physics_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "3e85c753971261673db293cee754229dd59cfebc2cd5976db4130f68f9a2812b"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "3e85c753971261673db293cee754229dd59cfebc2cd5976db4130f68f9a2812b",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        },
+        {
+          "sha256": "caefaaab168fe47ff085e9b0256d5f81039799f5848633cfd25cec4afadf43d4",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "laser_scientific_basis_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "5200a6f65f4bae5678589c918636f9d6faa4b44c187c99e2d80e510725dac4d0"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "5200a6f65f4bae5678589c918636f9d6faa4b44c187c99e2d80e510725dac4d0",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "limiting_case_validation.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "8ec17f1d82574b31ebc9aafce8f88d9f327f2d7e6abb41fac0df4cd3a55db773"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "8ec17f1d82574b31ebc9aafce8f88d9f327f2d7e6abb41fac0df4cd3a55db773",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "lri_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "9e33c519e8d616c7c9ebc759b15c721874ede19ad3459819fc031b164a5b20b7"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "9e33c519e8d616c7c9ebc759b15c721874ede19ad3459819fc031b164a5b20b7",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "ls_sei.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "2d14100157c1ed07bf08c15bbb2a707bda778619e1fbf1185bb38f6f89a104d3"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "2d14100157c1ed07bf08c15bbb2a707bda778619e1fbf1185bb38f6f89a104d3",
+          "locations": [
+            "V8_Integration_20261202_225930",
+            "ZIP: LASERSTONE_private_integration.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "lsi_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "91304ee6d651ad919d88cd55083c0beb109606bfcbb8aa0bd1424f6ab0fd7c0b"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "91304ee6d651ad919d88cd55083c0beb109606bfcbb8aa0bd1424f6ab0fd7c0b",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "material_score_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "41e69773e4eb08818cdabe63e7b0f96841ad6c54271e77ccad058da6a14bb42f"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "41e69773e4eb08818cdabe63e7b0f96841ad6c54271e77ccad058da6a14bb42f",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "measurement_equation_pipeline.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "2e805a7182fded97ad7b10c0e60f91e6c26711faada1762f3eb0f80c38d0e6a6"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "2e805a7182fded97ad7b10c0e60f91e6c26711faada1762f3eb0f80c38d0e6a6",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "measurement_intake.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "48250ed71887d489a072c4aec9276a9aa92de9827d174b0accfb9528a96842de"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "48250ed71887d489a072c4aec9276a9aa92de9827d174b0accfb9528a96842de",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "measurement_uncertainty.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "fb13abd704738a69c5656f04bd61218000b117b20515657be9d073a4997d0978"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "fb13abd704738a69c5656f04bd61218000b117b20515657be9d073a4997d0978",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "mission_control_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "c847743c0424ef94b1b49f4fbc42d20cb89a685db81458181f031217659f847c"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "c847743c0424ef94b1b49f4fbc42d20cb89a685db81458181f031217659f847c",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "network_intelligence_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "4078c56450b7c0ba64c82e5203e273396f3942cbc5ed973894de670255edcf63"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "4078c56450b7c0ba64c82e5203e273396f3942cbc5ed973894de670255edcf63",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "numerical_audit.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "8ce20065f427be748e10b287aa890fcdd4280ba3676c13e6846b428e6bf4e288"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "8ce20065f427be748e10b287aa890fcdd4280ba3676c13e6846b428e6bf4e288",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "operation_mode_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "3570abdf9a28079fba49b7c6b4162099a5ab54172858f472ba18a59a714e14fa"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "3570abdf9a28079fba49b7c6b4162099a5ab54172858f472ba18a59a714e14fa",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "optical_solver_uncertainty.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "3fbdf1096c6535bf5d9ea3d65f8a5ba825e155050985da6daf021b65da5a0c6a"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "3fbdf1096c6535bf5d9ea3d65f8a5ba825e155050985da6daf021b65da5a0c6a",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "parameter_registry.py",
+      "status": "HISTORICAL_ONLY",
+      "current_variants": [],
+      "historical_variants": [
+        {
+          "sha256": "2ebc1268ca565c700e4e3ded42bc38ff3f32822aee5d2c6927faa457d46fa21a",
+          "locations": [
+            "ZIP: LASERSTONE_G23_Stage6_Parameter_Registry.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "patent_potential_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "d6b19ca4658e8663ad9cd9e0a4e6b6e1121b4937dce8a662cbf4f95a97462ecb"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "d6b19ca4658e8663ad9cd9e0a4e6b6e1121b4937dce8a662cbf4f95a97462ecb",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "photobleaching_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "fbe57ac1aed3920e932959776b08a6bdc260203283b5164e74f976738da0dad3"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "fbe57ac1aed3920e932959776b08a6bdc260203283b5164e74f976738da0dad3",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "photochemcad_evidence_adapter.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "be8d5972ff9ddd2c31df37e482fa6a0a4628877109ec61ef231f8634f0813717"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "be8d5972ff9ddd2c31df37e482fa6a0a4628877109ec61ef231f8634f0813717",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "physical_spectral_evidence_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "582621ea92447554436b9a450626b58d69d3c22da3d0a43f107ead2ed8b9ca53"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "582621ea92447554436b9a450626b58d69d3c22da3d0a43f107ead2ed8b9ca53",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "physics_checks.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "2e56d8137fbb525ab2561c6a31d3a1a2d9c4a62e0e018ec395d67a6763d35364"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "2e56d8137fbb525ab2561c6a31d3a1a2d9c4a62e0e018ec395d67a6763d35364",
+          "locations": [
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "physics_consistency_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "051d5ab8a8b259978028a492ccb5be117fc10d00c01e968dc2106759c8e7405e"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "051d5ab8a8b259978028a492ccb5be117fc10d00c01e968dc2106759c8e7405e",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        },
+        {
+          "sha256": "ac10776486d138299357d81dc4301ab54c668f10c765d8038f47833d2dc6bfb2",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "physics_evidence_bridge.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "9fd2d0dc177d798a02688d8e14fd9be09c71bbcf333af22702a3cdff30d5d60f"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "9fd2d0dc177d798a02688d8e14fd9be09c71bbcf333af22702a3cdff30d5d60f",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "physics_evidence_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "5405739e4282161f161e7ecb574eb637cbb6d4ae002250169f9660bd89836c8c"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "178d041865039d96cf4f5ae73bd213a894f5f18d4bff33a7b642db05620f2f98",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1"
+          ]
+        },
+        {
+          "sha256": "5405739e4282161f161e7ecb574eb637cbb6d4ae002250169f9660bd89836c8c",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "physics_model.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "42d62542efe8df5d061c4a8eb89b5f10036127e3b9471f64c88318bd1a7d5fdd"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "42d62542efe8df5d061c4a8eb89b5f10036127e3b9471f64c88318bd1a7d5fdd",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "physics_wing.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "project 1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "platform_evolution_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "9b56e4eb55f3610c8684ea85648924dfbf3a0399802dba5aa94583383aec0496"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "9b56e4eb55f3610c8684ea85648924dfbf3a0399802dba5aa94583383aec0496",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "project_audit_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "0465bfbc6d54fb287545275d112236308e6d271443dcbf200bc1016e147ef5cb"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "0465bfbc6d54fb287545275d112236308e6d271443dcbf200bc1016e147ef5cb",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        },
+        {
+          "sha256": "16dce0b7f1cd7ec95af188395e8bd4fef91b4f7cd6dd4493050485ed7cdfae83",
+          "locations": [
+            "project 1"
+          ]
+        },
+        {
+          "sha256": "6183b8eb0949aba4730f0aa2faf19ece7dc1887996b13789bb443ed907fd9640",
+          "locations": [
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_PREVIEW",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "project_diagnostic_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "d4b0b7ce006df73efb2e44c280d52b2d4724c82b75dedf5d3b40aea4630d9f30"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "d4b0b7ce006df73efb2e44c280d52b2d4724c82b75dedf5d3b40aea4630d9f30",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "project_health_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "d464ce31f0446fe5f9db9a5e4aa5b4dc2774748f7778bef52db50de6c7686c2e"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "d464ce31f0446fe5f9db9a5e4aa5b4dc2774748f7778bef52db50de6c7686c2e",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "project_registry.py",
+      "status": "PRESENT_WITH_DIFFERENT_CONTENT",
+      "current_variants": [
+        "ed95234e732c9701f330d578fe9e16e0b41e75e577109dbf76a564c804cf2620"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "7b8023492e2e54d2a105dbaeba5d476b5b60caa41d215784389b017349a33154",
+          "locations": [
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        },
+        {
+          "sha256": "f5c82f4a6cae02da2175a0b20a60e64dc0e6761eb326e7a95bc7bac6791b2d10",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "project_status_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "0b7774e80e4146b4aef70501a1d88d832c1e4d44d202f3056ab8a2ba9d0020fe"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "0b7774e80e4146b4aef70501a1d88d832c1e4d44d202f3056ab8a2ba9d0020fe",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "qfactor_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "fcf06555cdc9c9c9951fdf1151d992c364e8884552657363c70fdca3500a93bc"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "397ed6cd36cf5a1e2457a12d1da4da165566b8a2a8879c43de396863985cf489",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        },
+        {
+          "sha256": "fcf06555cdc9c9c9951fdf1151d992c364e8884552657363c70fdca3500a93bc",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "recommendation_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "8f7a6de4a0e36fee8d7eba97efad90e64709253c53766b9275db649026eac21d"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "8f7a6de4a0e36fee8d7eba97efad90e64709253c53766b9275db649026eac21d",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "reference_check.py",
+      "status": "NEW_OR_RECOVERED_FROM_OTHER_SOURCE",
+      "current_variants": [
+        "d841ebe00491bc099751771e50a463f7b4f04bd81da4786ba919030df1f6e927"
+      ],
+      "historical_variants": []
+    },
+    {
+      "module": "registry_auto_builder.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "ebf1058a03da74d56b1b651dceb9544cfb73ce67874700d595bf68b841965ecc"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "3e0dbd26b0c2769e4968197ac5192a0175addb3d858d0e2c73dd52536209bff4",
+          "locations": [
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_PREVIEW",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "project 1"
+          ]
+        },
+        {
+          "sha256": "c29feca6ea53f0f8dd8bdbd4864957c047db7059b07097e49d302fca108feb76",
+          "locations": [
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        },
+        {
+          "sha256": "ebf1058a03da74d56b1b651dceb9544cfb73ce67874700d595bf68b841965ecc",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: python safe_dashboard_launcher.py.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "registry_auto_builder_before_rebuild.py",
+      "status": "HISTORICAL_ONLY",
+      "current_variants": [],
+      "historical_variants": [
+        {
+          "sha256": "529057389c8a7d6b9aff84a5e83763011b9615346190e9bf13a393a10056659b",
+          "locations": [
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "project 1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "research_audit.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "c1e85e6177e6faa0e298132a2885d79cfd4fed3002bf8cb3072bc26ea70798aa"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "c1e85e6177e6faa0e298132a2885d79cfd4fed3002bf8cb3072bc26ea70798aa",
+          "locations": [
+            "V8_Integration_20261202_225930",
+            "ZIP: LASERSTONE_private_integration.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "research_hub_status.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "718f7538a88ae8c42ce5640e87cf7003503e7f8d47ee79627ad3bab0b0554df4"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "718f7538a88ae8c42ce5640e87cf7003503e7f8d47ee79627ad3bab0b0554df4",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "research_intelligence.py",
+      "status": "PRESENT_WITH_DIFFERENT_CONTENT",
+      "current_variants": [
+        "fc578ba0513fc254adf6243542ab9b07dbf6597ad69e4e63c64c94c2e444d847"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "7a790955d00bc0d64e16f6b800ad0a8833cb87a2794c7d966c243498b56c9f30",
+          "locations": [
+            "LASERSTONE_CE_Development"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "research_novelty_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "713a4ed332b0480e5f2326e34c428d0bc20994735fa6bc1fe99005b23e9eabe1"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "713a4ed332b0480e5f2326e34c428d0bc20994735fa6bc1fe99005b23e9eabe1",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "research_project_registry.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "58f598b29f60bc632c369d0c84f163ac812034cd184bbf20cf94c0f10d66f45c"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "58f598b29f60bc632c369d0c84f163ac812034cd184bbf20cf94c0f10d66f45c",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "resonator_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "031e50065bd0216c53a170d4540a1e9cb152018b1add45d9c799fa0ba3921a61"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "031e50065bd0216c53a170d4540a1e9cb152018b1add45d9c799fa0ba3921a61",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "resource_catalog.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "a94a193934895386f46f5b095ecad94eb0e994b8bbca3ef6103a621fabe2cb80"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "a94a193934895386f46f5b095ecad94eb0e994b8bbca3ef6103a621fabe2cb80",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "resource_integrity.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "694fad9fad1472257dbffdd0b942ce8a45ff1b37338effa5c354047451f0aefd"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "694fad9fad1472257dbffdd0b942ce8a45ff1b37338effa5c354047451f0aefd",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "resource_preflight.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "f99930e39c73f373fe6b724c2ab2d0ec771aab143e5104860d4253abf7ac9265"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "f99930e39c73f373fe6b724c2ab2d0ec771aab143e5104860d4253abf7ac9265",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "resource_recovery.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "dfd734307d4adad984532b9ed794e2e5bddc039bfb2ed4315c917f4f4f64c989"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "dfd734307d4adad984532b9ed794e2e5bddc039bfb2ed4315c917f4f4f64c989",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "runtime_monitor_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "f3160c4f1279ab1015acb0787930ec1089128a3770b96bbaecc461dc7371f535"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "7e7b70b9f4e6db4a33dd16bfaebf3afe27747545eeb4d2159b535d06f2c84529",
+          "locations": [
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_PREVIEW",
+            "project 1"
+          ]
+        },
+        {
+          "sha256": "f3160c4f1279ab1015acb0787930ec1089128a3770b96bbaecc461dc7371f535",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "safe_refactor_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "97173379ef5be5c02db43739161dcd99d1aa36e9af3b3b284c41a64f47d03e35"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "97173379ef5be5c02db43739161dcd99d1aa36e9af3b3b284c41a64f47d03e35",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "scientific_claims_gate.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "e1618f6c23326f22a92c2792e6e7ce7965a008ae3e0556a6e6fea05713df64f0"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "e1618f6c23326f22a92c2792e6e7ce7965a008ae3e0556a6e6fea05713df64f0",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "scientific_confidence_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "082fdee8b676b1a543c304a9d46f753c38e4a426e9c55f5676505c047dc7bc4b"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "082fdee8b676b1a543c304a9d46f753c38e4a426e9c55f5676505c047dc7bc4b",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        },
+        {
+          "sha256": "10374b438aca72bb043e2aa5556aecd3286540e195c8225f3fefadf14c739279",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "scientific_dashboard_ui.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "bcd3778760bd210b53d6a33edf13a39730ea02669c3fb674247ef70a843e9876"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "bcd3778760bd210b53d6a33edf13a39730ea02669c3fb674247ef70a843e9876",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "scientific_recommendation_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "360f588314708daffda2662c1df9780cc3d219ee17b23fa7e288f77e1c4c6d6d"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "360f588314708daffda2662c1df9780cc3d219ee17b23fa7e288f77e1c4c6d6d",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "scientific_trace_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "9af32219d9e9efb212f9df1cc5f7c41d6ca496b1f6403ea78465e4b2cc44609b"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "82ce2239fac683237c055682775795d1336fec9b15167cb78bfb0cdec7227270",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1"
+          ]
+        },
+        {
+          "sha256": "9af32219d9e9efb212f9df1cc5f7c41d6ca496b1f6403ea78465e4b2cc44609b",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "scientific_uncertainty_bridge.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "d2bcefd4753db3dad3739b5ef75aa4dc73b52663591ecf07d6cc7ce44919730f"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "d2bcefd4753db3dad3739b5ef75aa4dc73b52663591ecf07d6cc7ce44919730f",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "self_optimization_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "f9deb39b43febd2faaa31abb5201fec279c4004e32a90e7ed24af875e88c795e"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "f9deb39b43febd2faaa31abb5201fec279c4004e32a90e7ed24af875e88c795e",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "simulator_orchestrator.py",
+      "status": "HISTORICAL_ONLY",
+      "current_variants": [],
+      "historical_variants": [
+        {
+          "sha256": "3f92649e16c4ed8a73b624121b4fb7aafd0c23d6d96c158317988789a4a19c69",
+          "locations": [
+            "ZIP: LASERSTONE_G23_Stage14_Autonomous_Pilot.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "solvent_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "decd597a9a96f8c4b899c8334dc1058a136c841f718f60795e2db140aad7d5cb"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "decd597a9a96f8c4b899c8334dc1058a136c841f718f60795e2db140aad7d5cb",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "spectral_analysis.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "1725ea8f699aa1718805a547b7cc6411493e03f143c583c49b300a0b969c27ad"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "1725ea8f699aa1718805a547b7cc6411493e03f143c583c49b300a0b969c27ad",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "spectral_quality_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "6af8b803312a1c7c060262c44bb5ee8c8ab4df85adadeb0e7579cf63942f5264"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "6af8b803312a1c7c060262c44bb5ee8c8ab4df85adadeb0e7579cf63942f5264",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "startup_diagnostic_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "56fe92ea57f8016446a45cd0f01c82632f1d81d2973c040132639251bd8ad5eb"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "56fe92ea57f8016446a45cd0f01c82632f1d81d2973c040132639251bd8ad5eb",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip"
+          ]
+        },
+        {
+          "sha256": "89cc3fcbaa04195a160be81223bda860f5b91148afc7f0dc13f5edecdf6a7a50",
+          "locations": [
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_PREVIEW",
+            "project 1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "strategic_advisor_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "436a9a370d458a66838b6e4652399245c3f44f57dace425dc5e3303440d125bf"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "436a9a370d458a66838b6e4652399245c3f44f57dace425dc5e3303440d125bf",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "studio.py",
+      "status": "PRESENT_WITH_DIFFERENT_CONTENT",
+      "current_variants": [
+        "f0d08bb0c239c5245c462ecc67f5a8bfd8f6bebff0ee2192cce0543a12069621"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "a48cabdd5d546d52a6c7c0742a839e662bc08ad5a831c76572e8935a096873d9",
+          "locations": [
+            "V8_Integration_20261202_225930",
+            "ZIP: LASERSTONE_private_integration.zip",
+            "ZIP: Research_Studio_v8_candidate.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "system_health_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "9dadf6bd376d640f83a2e3bb7d940d1d5560e1d8e522c84921e84ba2e4b58dcb"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "9dadf6bd376d640f83a2e3bb7d940d1d5560e1d8e522c84921e84ba2e4b58dcb",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        },
+        {
+          "sha256": "daf4ee77956cf2b4d88ae9ea1ca7a03c14155cb80581e8c97755579d295ae10d",
+          "locations": [
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_PREVIEW",
+            "project 1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "system_integrity_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "0b6511c203fb42b9d5db44e9c4da31bf27f9b05b4a301d291b123c6b994da92e"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "0b6511c203fb42b9d5db44e9c4da31bf27f9b05b4a301d291b123c6b994da92e",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "system_memory_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "0f54115fa6d7aa2d45e8e3021b81be9379afe7975ce6b1b24d885eee1805c77d"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "0f54115fa6d7aa2d45e8e3021b81be9379afe7975ce6b1b24d885eee1805c77d",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "theory_audit_pipeline.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "79e82fedd4e8f4b6295ae46b734c3b8c6bb7021e874841190dcb671e2f359ec4"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "79e82fedd4e8f4b6295ae46b734c3b8c6bb7021e874841190dcb671e2f359ec4",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "theory_evidence_bridge.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "1033d5ae83cd8dacd64edab67ff9060060dc22760372b5083787b46b8edfc2f1"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "1033d5ae83cd8dacd64edab67ff9060060dc22760372b5083787b46b8edfc2f1",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "theory_incubator.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "05cb56e008ce310c1fb76471cdc102bd69d9adf001e7524638b8fb9af63f465f"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "05cb56e008ce310c1fb76471cdc102bd69d9adf001e7524638b8fb9af63f465f",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "thermal_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "0342615d8a2b2f106f55210e71532f7a13ca027f74f4e434a9dd978833841811"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "0342615d8a2b2f106f55210e71532f7a13ca027f74f4e434a9dd978833841811",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_D9_Validation",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_PREVIEW",
+            "LASERSTONE_STABLE_GRAND_HALL_BACKUP_2026-08-25",
+            "LASERSTONE_Validated",
+            "ZIP: LASERSTONE_G23_Stage12_Integrated_Candidate.zip",
+            "ZIP: LASERSTONE_G23_Unified_Candidate.zip",
+            "ZIP: project 1.zip",
+            "ZIP: python safe_dashboard_launcher.py.zip",
+            "project 1",
+            "project 1 -LASERSTONE_Dashboard_Alpha_1_3"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "unified_research.py",
+      "status": "HISTORICAL_ONLY",
+      "current_variants": [],
+      "historical_variants": [
+        {
+          "sha256": "c08753a0bf4f01f5c81b399ef3891c0aed42bfd7023777e6f7ea55949b3859f4",
+          "locations": [
+            "V8_Integration_20261202_225930",
+            "ZIP: LASERSTONE_Majlis_Integration.zip",
+            "ZIP: LASERSTONE_private_integration.zip"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "unified_scientific_engine.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "8a0e975fa2ed36a478f6561706f5d82f0b6112aaba8ff16b5b14d072d8fee59e"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "8a0e975fa2ed36a478f6561706f5d82f0b6112aaba8ff16b5b14d072d8fee59e",
+          "locations": [
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "unified_theory_report.py",
+      "status": "MATCHES_HISTORICAL_CONTENT",
+      "current_variants": [
+        "0a487a34e8a088c05e3854e382d53cd099eb926d9c6bc017881fe960a8292d96"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "0a487a34e8a088c05e3854e382d53cd099eb926d9c6bc017881fe960a8292d96",
+          "locations": [
+            "LASERSTONE_Acceptance",
+            "LASERSTONE_CE_Development",
+            "LASERSTONE_D8_Acceptance",
+            "LASERSTONE_Icon_Integration",
+            "LASERSTONE_Validated"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "workflow.py",
+      "status": "PRESENT_WITH_DIFFERENT_CONTENT",
+      "current_variants": [
+        "1a076806a48c1a2dc6c983b815e417b3b8d5bf66b0de22059a1f8a903b82ce02"
+      ],
+      "historical_variants": [
+        {
+          "sha256": "9b2782500c16084c45ab70307df6c95b1a12513bfd8ad674f6816ca68632cb85",
+          "locations": [
+            "V8_Integration_20261202_225930",
+            "ZIP: LASERSTONE_private_integration.zip"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -144,3 +144,18 @@ Historical Git-only names observed by the audit include `g23_data_standardizatio
 - Six G24 test files were recovered byte-for-byte from the `a2c6da2` worktree for agent inventory, metrology, resource catalog and recovery, and Windows acceptance. The owner cockpit isolation contract matches historical blob `6f831579e02f3dee557badc1ef213d888588e08e` and is now in the local governance catalogue.
 - The historical SCAPS/G23 corpus remains in its original locations. The two inspected filenames represent only two distinct archived curves after deduplication. The installed bundled CdTe run is recorded separately from those archives. The JSON report lists fingerprints and summary checks without including raw curves.
 - The Git-only G23 standardization and intelligence prototypes remain traceable at `f0c902e` and `62b90bd`. Replacing the active implementations would require comparison of rejection behavior and a review of any scientific effect. They were retained as historical candidates.
+
+## Cycle 03 historical matching and dispositions
+
+The [normalized source inventory](development_evidence/cycle-03/historical-capabilities.json) compares 155 filename families at `c7d0596`, including agents, evidence, simulation, research and memory modules. Filenames with multiple contents retain all observed hashes and locations. Its 11 historical-only names have these dispositions.
+
+| Preserved source | Current path or remaining review |
+| --- | --- |
+| `g23_checked_laser_physics.py`, `g23_checked_physics_consistency.py`, `g23_scientific_input_gate.py` | The active uncertainty and evidence route remains G24. Compare G23 and G24 rejection behavior before porting any different scientific guard. |
+| `g23_guard.py`, `g23_guarded_reporting.py` | Retained in the foundation and reviewed stage packages. Existing evidence and editorial gates cover the current review workflow. Legacy report behavior has not been certified equivalent. |
+| `g23_integration_callpath_audit.py`, `g23_registry_contract_view.py` | The current audit observes actual calls and lists registration gaps. The historical static contract remains available for comparison. |
+| `parameter_registry.py`, `registry_auto_builder_before_rebuild.py` | Preserved parameter-registry and auto-builder versions. Current registry and metrology code remain the active sources. |
+| `simulator_orchestrator.py` | Preserved Stage 14 pilot. Existing explicit G23 adapters retain solver availability and numerical verification as separate evidence. |
+| `unified_research.py` | Preserved V8 overlay. Its local navigation and V8 lifecycle are connected through the current Council and launcher. |
+
+The cycle reused 12 operational modules in the shared batch, registered 7 previously unregistered modules in that path, and removed a shadowed definition from the active registry file. The original registry versions remain in the historical trees and Git. The workbench reuses the original V8 manuscript and simulation processing, with an explicitly saved metadata-only evidence memory and a Council reference check.

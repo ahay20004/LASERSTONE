@@ -1,0 +1,38 @@
+{
+  "candidate_commit": "c7d05967eb1c3db763707109d3356786af074d7f",
+  "case_id": "LS-RAMAN-01",
+  "source_dataset": {
+    "doi": "10.12763/VUVLSZ",
+    "version": "1.0",
+    "record": 541937,
+    "bytes": 170440,
+    "repository_md5": "4f3aa9b51edc471de3a540fc5b1ea340",
+    "repository_md5_verified": true,
+    "scope": "Published experimental silicon, reported room temperature and 532 nm excitation"
+  },
+  "scope": "SAMPLED_PEAK_COMPARISON",
+  "input_kind": "PUBLISHED_EXPERIMENTAL_REFERENCE",
+  "sha256": "7eb5e56d0ada4bef5e546bd23f041e8bfcba4c2b8e3d7825e276928463a5d4d1",
+  "points": 10166,
+  "window_points": 41,
+  "window_cm_inverse": [
+    "510",
+    "530"
+  ],
+  "sampled_maximum_cm_inverse": "520.694",
+  "neighbor_spacing_cm_inverse": [
+    "0.489",
+    "0.489"
+  ],
+  "published_reference": {
+    "doi": "10.1002/jrs.6003",
+    "material": "NMIJ CRM 5606-a undoped silicon",
+    "shift_cm_inverse": "520.45",
+    "expanded_uncertainty_cm_inverse": "0.28",
+    "coverage_factor": 2
+  },
+  "difference_cm_inverse": "0.244",
+  "sampled_maximum_within_reported_reference_interval": true,
+  "scope_limit": "No peak fit, material identity check, calibration, or uncertainty for the input spectrum",
+  "project_independent_physical_validation": "NOT_ESTABLISHED"
+}
