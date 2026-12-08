@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-08T15:09:12.901440+00:00",
+  "host_os": "Windows",
+  "host_is_windows": true,
+  "python_version": "3.12.1",
+  "git": {
+    "name": "git_commit",
+    "status": "PASS",
+    "exit_code": 0,
+    "details": "Logs omitted to reduce accidental secret disclosure"
+  },
+  "source_revision": "5a5cec518c92a3a12b73d7d81fcbb36e9f3a3603",
+  "checkout_state": "CLEAN",
+  "checks": [
+    {
+      "name": "agent_council_tests",
+      "status": "PASS",
+      "exit_code": 0,
+      "details": "Logs omitted to reduce accidental secret disclosure"
+    },
+    {
+      "name": "paper2_synthetic_tests",
+      "status": "PASS",
+      "exit_code": 0,
+      "details": "Logs omitted to reduce accidental secret disclosure"
+    },
+    {
+      "name": "governance_catalog",
+      "status": "PASS",
+      "exit_code": 0,
+      "details": "Logs omitted to reduce accidental secret disclosure"
+    },
+    {
+      "name": "shared_engine_batch",
+      "status": "PASS",
+      "exit_code": 0,
+      "details": "Logs omitted to reduce accidental secret disclosure"
+    },
+    {
+      "name": "simulation_exchange_contract",
+      "status": "PASS",
+      "exit_code": 0,
+      "details": "Logs omitted to reduce accidental secret disclosure"
+    },
+    {
+      "name": "local_research_workbench",
+      "status": "PASS",
+      "exit_code": 0,
+      "details": "Logs omitted to reduce accidental secret disclosure"
+    },
+    {
+      "name": "unified_launcher",
+      "status": "PASS",
+      "exit_code": 0,
+      "details": "Logs omitted to reduce accidental secret disclosure"
+    }
+  ],
+  "synthetic_software_checks_passed": true,
+  "gui_runtime_verified": false,
+  "scientific_validation_verified": false,
+  "agent_runtime_verified": false,
+  "operational_readiness": "NOT_ESTABLISHED",
+  "next_gate": "Human-observed GUI launch, real input integration and scientific evidence audit"
+}

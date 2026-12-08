@@ -1,0 +1,71 @@
+{
+  "candidate_commit": "5a5cec518c92a3a12b73d7d81fcbb36e9f3a3603",
+  "windows_native": {
+    "candidate_commit": "5a5cec518c92a3a12b73d7d81fcbb36e9f3a3603",
+    "scope": "WINDOWS_TK_AND_LOOPBACK_SYNTHETIC_SMOKE",
+    "council_buttons": 4,
+    "loopback_studio_no_store": true,
+    "workbench_buttons": 5,
+    "original_preserved": true,
+    "separate_draft_verified": true,
+    "browser_open_callbacks": 2,
+    "clean_shutdown": true,
+    "manual_acceptance": false,
+    "owner_authenticated": false
+  },
+  "browser": {
+    "version": "158.0.8127.108",
+    "host": "Windows",
+    "scope": "Desktop Chromium with actual DOM events",
+    "results": {
+      "mobile": [
+        {
+          "width": 1200,
+          "activated_links": 38,
+          "exercised_controls": 31
+        },
+        {
+          "width": 390,
+          "activated_links": 38,
+          "exercised_controls": 31
+        }
+      ],
+      "windows": [
+        {
+          "width": 1200,
+          "activated_links": 40,
+          "exercised_controls": 31
+        },
+        {
+          "width": 390,
+          "activated_links": 40,
+          "exercised_controls": 31
+        }
+      ]
+    }
+  },
+  "mobile_archive": {
+    "name": "android-synthetic-5a5cec518c92-9243391b3333447a8f069a3ed473a92e.zip",
+    "sha256": "9c74a4ae366ddf13f85a05e4b95faff24a308a8973bbb216314c7a9ffd778503",
+    "manifest": {
+      "scope": "SYNTHETIC_ANDROID_BROWSER_ACCEPTANCE",
+      "source_revision": "5a5cec518c92a3a12b73d7d81fcbb36e9f3a3603",
+      "physical_android_verified": false,
+      "files": {
+        "index.html": "9fcd63af660bdb5b8a1a243e5d5ef2ff0fd4de0393cf19bfd60d785b10161042",
+        "style.css": "98a729f930784c56bcf70ba4b38298d6d7490d20ff195be0c60ad1bf3e222615",
+        "i18n.js": "ebcdb8d328db5f20242b5aaa1b153df25b949fcfbca1c1d8053f2cf0de9d2c2e",
+        "icon.svg": "50274df88e701b1c4710f3ff4788e7806e302cf6bc6655a79e50d045619848ce",
+        "manifest.webmanifest": "f2f7c04acab1f0a65f544a0dbe9725eb77021f916954ef4479905ec85bf55e05",
+        "welcome-language.js": "e40b824e6145cc97d710943f6854f37e162b7006ad6d602aed62ab52ddd8a4de"
+      }
+    },
+    "transferred_to_device": false
+  },
+  "device_acceptance": "NOT_RUN",
+  "host_hardware_scope": {
+    "adb_on_path": false,
+    "adb_in_standard_local_sdk": false,
+    "windows_present_portable_devices": 0
+  }
+}

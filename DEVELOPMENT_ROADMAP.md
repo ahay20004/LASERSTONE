@@ -31,3 +31,13 @@
 | Raman and simulators | LS-RAMAN-01 is ready for intake. Public measured silicon was compared to a published metrology interval, separately from project data. Saved simulator reviews feed the evidence memory. | Locate authorized project originals, verify sample provenance and laboratory uncertainty, verify licensed MATLAB and resolve SCAPS exit-code provenance. |
 
 Record exact runs and acceptance scopes in [DEVELOPMENT_EVIDENCE.md](DEVELOPMENT_EVIDENCE.md).
+
+## Cycle 04 acceptance status
+
+| Workstream | Verified on `5a5cec5` | Remaining |
+| --- | --- | --- |
+| Runtime and records | 53 of 57 registered entries called in the seven-record batch. Three others have verified standalone routes. The last entry is a static source catalog. The local Council resolved two digest-only receipts. | Select and authorize an external AI provider and privacy scope, then verify execution records through a trusted runner. |
+| Research and private access | Local manuscript intake and export process the document in memory. The audit, original-preservation tests and native Windows smoke passed. | Designate an owner-controlled private runtime and identity under the isolation contract. Verify authenticated routes, authorization and session lifecycle. |
+| Windows and Android | Seven Windows launcher checks, native UI smoke and a revision-bound Android browser package. Chromium interaction was verified in both layouts. | Record human Windows acceptance and interaction on an actual Android device using the same revision and the recorded package hash. |
+| SCAPS and MATLAB | Verified the bundled CdTe curve and isolated handling of exit 6. The native Windows crash stayed rejected despite producing an output. Two prior MATLAB exchanges remain numerical benchmarks. | Confirm stability of the installed SCAPS runtime and verify a local licensed MATLAB installation with the existing adapter. |
+| LS-RAMAN-01 and physical evidence | Reproduced the public silicon comparison and linked digest-only public-reference and simulation evidence through the Council. | Review authorized project originals and measurement provenance, calibration, uncertainty and independent review. |

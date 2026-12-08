@@ -1,0 +1,70 @@
+{
+  "candidate_commit": "5a5cec518c92a3a12b73d7d81fcbb36e9f3a3603",
+  "checkout_state": "CLEAN",
+  "host": "Windows",
+  "python": "3.12.1",
+  "suites": [
+    {
+      "name": "core",
+      "discovered": 123,
+      "skipped": 0,
+      "failed": 0,
+      "passed": 123,
+      "exit_code": 0
+    },
+    {
+      "name": "G23 and G24",
+      "discovered": 139,
+      "skipped": 0,
+      "failed": 0,
+      "passed": 139,
+      "exit_code": 0
+    },
+    {
+      "name": "D7 and D8",
+      "discovered": 35,
+      "skipped": 0,
+      "failed": 0,
+      "passed": 35,
+      "exit_code": 0
+    },
+    {
+      "name": "Paper II",
+      "discovered": 184,
+      "skipped": 0,
+      "failed": 0,
+      "passed": 184,
+      "exit_code": 0
+    },
+    {
+      "name": "D12",
+      "discovered": 28,
+      "skipped": 0,
+      "failed": 0,
+      "passed": 28,
+      "exit_code": 0
+    },
+    {
+      "name": "HASABO",
+      "discovered": 5,
+      "skipped": 0,
+      "failed": 0,
+      "passed": 5,
+      "exit_code": 0
+    },
+    {
+      "name": "V8",
+      "discovered": 63,
+      "skipped": 0,
+      "failed": 0,
+      "passed": 63,
+      "exit_code": 0
+    }
+  ],
+  "totals": {
+    "discovered": 577,
+    "passed": 577,
+    "skipped": 0,
+    "failed": 0
+  }
+}
