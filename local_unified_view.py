@@ -93,6 +93,8 @@ Classification: <strong>{escape(report["output"]["classification"])}</strong></p
 <h2>Registered records / السجلات المسجلة</h2>
 <p>Analyzed / تم تحليلها: {actual["analyzed_count"]} / {actual["registered_count"]}</p>
 <p>Complete / اكتمال التحليل: {actual["complete"]}</p>
+<p>Visualized / عناصر العرض: {actual["batch_counts"]["visualization"]} ·
+Network links / روابط الشبكة: {actual["batch_counts"]["material_network"]}</p>
 <p>HOLD — Screening only / فحص أولي فقط؛ لا اعتماد تجريبي أو إذن بالنشر</p>
 </section>"""
     from agent_council import discover, ROLES
@@ -110,6 +112,13 @@ Classification: <strong>{escape(report["output"]["classification"])}</strong></p
 <h2>Research Studio V8 / الاستوديو البحثي</h2>
 <a href="http://127.0.0.1:{research_studio_port}/">Open the local workspace / فتح مساحة العمل المحلية</a>
 </section>"""
+    workspace_links = [('local-scientific-evidence', 'Scientific analysis / التحليل العلمي'),
+                       ('advisory-council', 'Advisory council / المجلس الاستشاري'),
+                       ('ls-cei-research', 'Circular economy / الاقتصاد الدائري')]
+    if research_studio_port is not None:
+        workspace_links.append(('research-studio-v8', 'Research Studio / الاستوديو البحثي'))
+    links = ''.join(f'<li><a href="#{target}">{escape(label)}</a></li>' for target, label in workspace_links)
+    navigation = f'<nav id="local-workspace-navigation" aria-label="Local workspace / مساحة العمل المحلية"><ul>{links}</ul></nav>'
     html = inject_economy_panel(html.replace("</main>", panel + "</main>", 1))
     # Keep the original header, branding, sidebar and navigation as the shared shell.
     # The welcome is page content, not a competing header or separate interface.
@@ -197,7 +206,7 @@ Classification: <strong>{escape(report["output"]["classification"])}</strong></p
     identity = ('<p id="local-build-identity" class="scene-caption" dir="ltr">'
                 'Source revision: <code>' + escape(revision) + '</code> · '
                 + escape(checkout_state) + ' · Local build / نسخة محلية</p>')
-    welcome = welcome.replace('<div class="welcome-inner">', '<div class="welcome-inner">' + identity, 1)
+    welcome = welcome.replace('<div class="welcome-inner">', '<div class="welcome-inner">' + identity + navigation, 1)
     marker = '<div class="mission-content">'
     if html.count(marker) != 1:
         raise ValueError("Original shared page shell not found")

@@ -433,6 +433,34 @@ PROJECT_REGISTRY = {
 }
 
 
+# These ports follow the shared batch and its evidence calls. UI visibility applies
+# to the engine entry itself, independently of where its results are displayed.
+for _name, _category, _inputs, _outputs in (
+    ('audit_engine', 'Decision Support', ('material_score', 'scientific_confidence_score', 'system_integrity_score', 'experimental_success_score'), ('audit_status', 'audit_issues')),
+    ('autonomous_discovery_engine', 'Scientific Analysis', ('ranked_plants',), ('discoveries',)),
+    ('executive_summary_engine', 'Decision Support', ('plant_data', 'global_rank'), ('executive_summary',)),
+    ('experimental_prediction_engine', 'Scientific Analysis', ('plant_data',), ('experimental_success_score', 'experimental_success_class')),
+    ('hybrid_material_engine', 'Scientific Analysis', ('ranked_plants',), ('hybrid_candidates',)),
+    ('interpretation_engine', 'Scientific Analysis', ('plant_data',), ('scientific_interpretation',)),
+    ('laser_architecture_engine', 'Scientific Analysis', ('lri_score', 'operation_mode', 'gain_score', 'thermal_score'), ('laser_architecture',)),
+    ('laser_evolution_engine', 'Scientific Analysis', ('plant_data',), ('evolution_score', 'evolution_recommendations', 'evolution_class')),
+    ('laser_output_engine', 'Scientific Analysis', ('plant_data',), ('laser_output',)),
+    ('laser_physics_engine', 'Scientific Analysis', ('physical_parameter_records',), ('threshold_uncertainty', 'gain_margin_uncertainty')),
+    ('lri_engine', 'Scientific Analysis', ('plant_data',), ('lri_score', 'lri_class')),
+    ('lsi_engine', 'Scientific Analysis', ('phi', 'tau', 'sigma_a', 'eta', 'knr', 'refractive_index'), ('lsi',)),
+    ('mission_control_engine', 'Decision Support', ('plant_data', 'intelligence_summary'), ('mission_control',)),
+    ('physics_evidence_engine', 'Scientific Analysis', ('physical_parameter_records',), ('fluorescence_evidence',)),
+    ('resonator_engine', 'Scientific Analysis', ('gain_score', 'thermal_score', 'operation_mode', 'photobleaching_score'), ('recommended_resonator',)),
+    ('scientific_trace_engine', 'Scientific Analysis', ('physical_parameter_records',), ('evidence_trace',)),
+    ('scientific_visualization_preparer', 'Visualization', ('ranked_plants',), ('visualization',)),
+    ('solvent_engine', 'Scientific Analysis', ('plant_data',), ('recommended_solvent', 'solvent_reason')),
+):
+    PROJECT_REGISTRY[_name] = {
+        'status': 'ACTIVE', 'category': _category, 'standardized': False,
+        'dashboard_visible': False, 'inputs': list(_inputs), 'outputs': list(_outputs),
+    }
+
+
 def show_registered_engines():
 
     print("\n=== LASERSTONE ENGINE REGISTRY ===\n")

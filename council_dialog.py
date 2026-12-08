@@ -1,5 +1,6 @@
 """Local human-operated council workspace; no network or execution."""
 import json
+from threading import Thread
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 from council_workspace import CouncilWorkspace
@@ -11,6 +12,7 @@ def open_council():
     import webbrowser
     workspace = CouncilWorkspace()
     root = tk.Tk()
+    studio_server = None
     root.title("LASERSTONE | مجلس الوكلاء")
     root.geometry("850x720")
     root.minsize(640, 520)
@@ -29,14 +31,36 @@ def open_council():
 
         Studio(tk.Toplevel(root))
 
+    def open_research_studio():
+        nonlocal studio_server
+        try:
+            from research_studio_v8.app import create_server, open_workspace
+
+            if studio_server is None:
+                studio_server = create_server()
+                Thread(target=studio_server.serve_forever, daemon=True).start()
+            if not open_workspace(studio_server):
+                raise OSError("Browser could not be opened")
+        except (OSError, ValueError, ImportError) as exc:
+            messagebox.showerror("Research Studio | الاستوديو البحثي", str(exc), parent=root)
+
+    def close_workspace():
+        if studio_server is not None:
+            studio_server.shutdown()
+            studio_server.server_close()
+        root.destroy()
+
+    root.protocol("WM_DELETE_WINDOW", close_workspace)
     navigation = ttk.Frame(root)
     navigation.pack(fill="x", padx=16, pady=6)
-    for text, action in (
+    for index, (text, action) in enumerate((
         ("Scientific platform | المنصة العلمية", open_scientific_view),
         ("Economy studio | استوديو الاقتصاد", open_economy_studio),
         ("Review SCAPS I–V | مراجعة SCAPS", lambda: review_saved_scaps(root)),
-    ):
-        ttk.Button(navigation, text=text, command=action).pack(side="left", padx=(0, 6))
+        ("Research Studio V8 | الاستوديو البحثي", open_research_studio),
+    )):
+        ttk.Button(navigation, text=text, command=action).grid(
+            row=index // 2, column=index % 2, sticky="ew", padx=(0, 6), pady=2)
     tabs = ttk.Notebook(root)
     tabs.pack(fill="x", padx=16, pady=12)
     task, rev, dec = [ttk.Frame(tabs,padding=12) for _ in range(3)]

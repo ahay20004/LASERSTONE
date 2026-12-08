@@ -24,15 +24,18 @@ def evaluate_synthetic_case() -> dict:
 
 def evaluate_registered_records() -> dict:
     """Read-only local screening summary; no experimental or release authorization."""
-    from safe_dashboard_launcher import load_plants, prepare_dashboard_plants
+    from safe_dashboard_launcher import load_plants, prepare_scientific_batch
     records = load_plants()
-    ranked = prepare_dashboard_plants(records)
+    batch = prepare_scientific_batch(records)
+    ranked = batch['ranked']
     return {
         "input_kind": "REGISTERED_LOCAL_RECORDS",
         "registered_count": len(records),
         "analyzed_count": len(ranked),
         "status": "HOLD",
         "complete": bool(records) and len(records) == len(ranked),
+        "batch_counts": {key: len(batch[key]) for key in (
+            'discoveries', 'hybrid_candidates', 'material_network', 'visualization')},
         "independent_scientific_validation": False,
         "public_deployment_authorized": False,
     }

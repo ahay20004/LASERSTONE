@@ -15,6 +15,8 @@ MAX_REQUEST_BYTES = 20_000_000
 
 
 class Handler(BaseHTTPRequestHandler):
+    timeout = 10
+
     def log_message(self, format, *args):
         """Keep request details out of the launcher log."""
 
@@ -94,12 +96,19 @@ class Handler(BaseHTTPRequestHandler):
         return fields
 
 
-def main():
+def open_workspace(server):
     from local_unified_view import build
 
-    with HTTPServer((LOOPBACK, 0), Handler) as server:
-        view = build(research_studio_port=server.server_port)
-        webbrowser.open(view.as_uri())
+    return webbrowser.open(build(research_studio_port=server.server_port).as_uri())
+
+
+def create_server():
+    return HTTPServer((LOOPBACK, 0), Handler)
+
+
+def main():
+    with create_server() as server:
+        open_workspace(server)
         print(f"Research Studio: http://{LOOPBACK}:{server.server_port}/")
         try:
             server.serve_forever()

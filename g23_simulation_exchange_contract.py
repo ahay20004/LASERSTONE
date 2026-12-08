@@ -2,10 +2,13 @@
 
 Standard-library-only validation of a transport envelope. Passing this
 contract does not validate the underlying physics or provenance claims.
-No external simulator is invoked unless --launch-scaps is explicitly selected.
+External processes require explicit SCAPS GUI invocation or a MATLAB benchmark request.
 """
 import math
+import hashlib
+import platform
 import subprocess
+from decimal import Decimal, localcontext
 
 SUPPORTED = frozenset({"python", "matlab", "scaps-1d", "comsol", "zemax", "lumerical"})
 REQUIRED = ("simulator", "simulator_version", "model_id", "run_id",
@@ -143,7 +146,7 @@ def validate_matlab_request(request):
 
 
 MATLAB_SCRIPT = """function run_g23_matlab
-% Synthetic benchmark only. Upload this file and request.json together.
+% Synthetic benchmark only. Keep this file next to request.json.
 root = fileparts(mfilename('fullpath'));
 r = jsondecode(fileread(fullfile(root, 'request.json')));
 assert(strcmp(r.schema, 'G23_REQUEST_V1') && strcmp(r.simulator, 'matlab'));
@@ -201,7 +204,7 @@ def export_matlab_request(output_root=None, run_id=None, wavelength_nm=620):
             'expected_result': str((folder / 'g23_result.json').resolve())}
 
 
-def _read_json(path):
+def _read_json(path, *, with_digest=False):
     def pairs(items):
         result = {}
         for key, value in items:
@@ -215,7 +218,8 @@ def _read_json(path):
         data = stream.read(1048577)
     if len(data) > 1048576:
         raise ValueError('JSON exceeds 1 MiB')
-    return json.loads(data.decode('utf-8-sig'), object_pairs_hook=pairs, parse_constant=invalid)
+    value = json.loads(data.decode('utf-8-sig'), object_pairs_hook=pairs, parse_constant=invalid)
+    return (value, hashlib.sha256(data).hexdigest()) if with_digest else value
 
 
 def verify_matlab_result(request, result):
@@ -240,16 +244,44 @@ def verify_matlab_result(request, result):
 
 
 def import_matlab_result(request_path, result_path):
-    import hashlib
-    request, result = _read_json(request_path), _read_json(result_path)
+    request_path, result_path = Path(request_path).resolve(), Path(result_path).resolve()
+    request, request_sha256 = _read_json(request_path, with_digest=True)
+    result, result_sha256 = _read_json(result_path, with_digest=True)
     report = verify_matlab_result(request, result)
-    report['sources'] = {name: {'path': str(Path(path).resolve()),
-                              'sha256': hashlib.sha256(Path(path).read_bytes()).hexdigest()}
-                         for name, path in [('request', request_path), ('result', result_path)]}
-    output = Path(request_path).resolve().parent / ('verification_' + uuid.uuid4().hex + '.json')
+    report['sources'] = {
+        'request': {'path': str(request_path), 'sha256': request_sha256},
+        'result': {'path': str(result_path), 'sha256': result_sha256},
+    }
+    output = request_path.parent / ('verification_' + uuid.uuid4().hex + '.json')
     _write_json(output, report)
     report['report_path'] = str(output)
     return report
+
+
+def run_matlab_benchmark(executable, output_root=None, run_id=None, wavelength_nm=620):
+    """Run only the existing synthetic vacuum benchmark in a fresh run folder."""
+    path = Path(executable).expanduser()
+    if not path.is_absolute() or path.name.casefold() not in {'matlab.exe', 'matlab'}:
+        raise ValueError('Expected an explicit absolute MATLAB executable path')
+    path = path.resolve(strict=True)
+    if not path.is_file():
+        raise ValueError('MATLAB executable is not a file')
+
+    exchange = export_matlab_request(output_root, run_id, wavelength_nm)
+    folder = Path(exchange['request']).parent
+    escaped_folder = str(folder).replace("'", "''")
+    statement = f"cd('{escaped_folder}'); run_g23_matlab"
+    flags = ['-wait'] if platform.system() == 'Windows' else []
+    process = subprocess.run([str(path), *flags, '-sd', str(folder), '-batch', statement],
+                             cwd=folder, capture_output=True, check=False, timeout=180)
+    observation = {'scope': 'LOCAL_MATLAB_PROCESS', 'exit_code': process.returncode,
+                   'physical_validation': 'NOT_ESTABLISHED', 'exchange': exchange}
+    expected = Path(exchange['expected_result'])
+    if process.returncode or not expected.is_file():
+        return dict(observation, status='PROCESS_OR_OUTPUT_FAILED', valid=False)
+    verification = import_matlab_result(exchange['request'], expected)
+    return dict(observation, status='PROCESS_RESULT_VERIFIED' if verification['valid'] else 'BLOCKED',
+                valid=verification['valid'], verification=verification)
 
 
 
@@ -282,7 +314,8 @@ def parse_scaps_iv(text):
     preambles = []
     for start in starts:
         prefix = re.search(
-            rf'(?m)^{script_header}\nfilename [^\n]+\nscript command [^\n]+\n\Z',
+            rf'(?m)^{script_header}\nfilename[ \t]+[^\n]+\n'
+            r'(?:script file date[ \t]+[^\n]+\n)?script command[ \t]+[^\n]+\n\Z',
             text[:start.start()],
         )
         boundaries.append(prefix.start() if prefix else start.start())
@@ -493,6 +526,126 @@ def format_scaps_iv_summary(report):
     return '\n'.join(lines)
 
 
+def _reported_interval(record, *, magnitude=False):
+    value = Decimal(record['reported_value_text'].replace('D', 'E').replace('d', 'e'))
+    half_unit = Decimal(5).scaleb(value.as_tuple().exponent - 1)
+    low, high = value - half_unit, value + half_unit
+    if not magnitude:
+        return low, high
+    return (Decimal(0) if low <= 0 <= high else min(abs(low), abs(high)), max(abs(low), abs(high)))
+
+
+def check_scaps_summary(run):
+    """Check FF and efficiency arithmetic to the resolution of the saved summary."""
+    outputs = run['outputs']
+    with localcontext() as ctx:
+        ctx.prec = 50
+        p_voltage = _reported_interval(outputs['v_mpp'], magnitude=True)
+        p_current = _reported_interval(outputs['j_mpp'], magnitude=True)
+        power = p_voltage[0] * p_current[0], p_voltage[1] * p_current[1]
+        voc = _reported_interval(outputs['voc'], magnitude=True)
+        jsc = _reported_interval(outputs['jsc'], magnitude=True)
+        denominators = {
+            'ff': (voc[0] * jsc[0], voc[1] * jsc[1]),
+            'efficiency': _reported_interval(run['conditions']['incident_power']),
+        }
+        checks = {}
+        for key, (minimum, maximum) in denominators.items():
+            if minimum <= 0:
+                checks[key] = 'UNDEFINED_AT_REPORTED_PRECISION'
+                continue
+            lower, upper = _reported_interval(outputs[key])
+            overlaps = lower <= 100 * power[1] / minimum and upper >= 100 * power[0] / maximum
+            checks[key] = 'ROUNDING_INTERVALS_OVERLAP' if overlaps else 'ARITHMETIC_MISMATCH'
+    return checks
+
+
+def audit_scaps_references(source_paths):
+    """Compare explicit saved sources without emitting curves or source paths."""
+    paths = [Path(path).resolve(strict=True) for path in source_paths]
+    if not paths or len(set(paths)) != len(paths):
+        raise ValueError('Select distinct saved SCAPS I-V files')
+    traces = []
+    curves = {}
+    for index, path in enumerate(paths, start=1):
+        report = inspect_scaps_iv(path)
+        runs = []
+        for run in report['runs']:
+            curve_data = json.dumps(run['curve'], sort_keys=True, separators=(',', ':'), allow_nan=False)
+            fingerprint = hashlib.sha256(curve_data.encode('utf-8')).hexdigest()
+            curves.setdefault(fingerprint, []).append({'source': index, 'run': run['run_index']})
+            runs.append({'index': run['run_index'], 'simulator_version_reported': run['simulator_version_reported'],
+                         'point_count': run['curve']['point_count'], 'curve_sha256': fingerprint,
+                         'warnings': run['warnings'],
+                         'summary_arithmetic': check_scaps_summary(run)})
+        traces.append({'source': index, 'sha256': report['source']['sha256'], 'runs': runs})
+    return {'scope': 'SAVED_SIMULATED_RESULTS_ONLY', 'sources': traces,
+            'duplicate_curve_groups': [occurrences for occurrences in curves.values() if len(occurrences) > 1],
+            'unique_curves': len(curves), 'new_simulation_executed': False,
+            'physical_validation': 'NOT_ESTABLISHED'}
+
+
+def run_scaps_bundled_reference(executable, output_root=None):
+    """Execute the installed SCAPS CdTe example and keep results in the active project."""
+    if platform.system() != 'Windows':
+        raise ValueError('The installed SCAPS reference case requires Windows')
+    root = Path(__file__).resolve().parent
+    if Path.cwd().resolve() != root:
+        raise ValueError('Run the SCAPS reference from the active project root')
+    path = Path(executable).expanduser()
+    if not path.is_absolute() or not re.fullmatch(r'scaps\d+\.exe', path.name, re.IGNORECASE):
+        raise ValueError('Expected the absolute path of the installed versioned SCAPS executable')
+    path = path.resolve(strict=True)
+    if not path.is_file():
+        raise ValueError('SCAPS executable is not a file')
+    sources = {
+        'executable': path,
+        'definition': path.parent / 'def' / 'example CdTe.def',
+        'action_list': path.parent / 'def' / 'actionlist CdTe.act',
+        'spectrum': path.parent / 'spectrum' / 'AM1_5G 1 sun.spe',
+        'absorption': path.parent / 'absorption' / 'CdTe.abs',
+    }
+    hashes = {name: hashlib.sha256(asset.read_bytes()).hexdigest() for name, asset in sources.items()}
+    output = (Path(output_root) if output_root is not None else root / 'simulation_exchange').resolve()
+    if not output.is_relative_to(root) or '.git' in {part.casefold() for part in output.relative_to(root).parts}:
+        raise ValueError('Choose an SCAPS output directory inside the active project')
+    folder = output / f'G23-SCAPS-CDTE-{uuid.uuid4().hex}'
+    folder.mkdir(parents=True)
+    script = folder / 'reference.script'
+    result = folder / 'reference.iv'
+    with script.open('x', encoding='mbcs') as stream:
+        stream.write('set quitscript.quitSCAPS\nset script_display_mode.fully_suppressed\n'
+                     'set errorhandling.toscreen\nload definitionfile example CdTe.def\n'
+                     'load actionlistfile actionlist CdTe.act\ncalculate singleshot\n'
+                     f'save results.iv {result}\n')
+    observation = {'scope': 'BUNDLED_SIMULATED_CDTE_CASE', 'input_sha256': hashes,
+                   'script_sha256': hashlib.sha256(script.read_bytes()).hexdigest(),
+                   'run_directory': str(folder.relative_to(root)), 'physical_validation': 'NOT_ESTABLISHED'}
+    try:
+        process = subprocess.run([str(path), str(script)], cwd=folder,
+                                 capture_output=True, check=False, timeout=120)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return dict(observation, status='PROCESS_UNAVAILABLE', valid=False,
+                    process_error=type(exc).__name__, windows_error=getattr(exc, 'winerror', None))
+    observation['exit_code'] = process.returncode
+    if not result.is_file():
+        return dict(observation, status='OUTPUT_MISSING', valid=False)
+    try:
+        observation['reference_audit'] = audit_scaps_references([result])
+    except (ValueError, OSError) as exc:
+        return dict(observation, status='OUTPUT_REJECTED', valid=False, output_error=str(exc))
+    observation['input_files_unchanged'] = all(
+        hashlib.sha256(asset.read_bytes()).hexdigest() == hashes[name] for name, asset in sources.items()
+    )
+    if process.returncode:
+        return dict(observation, status='RESULT_PARSED_PROCESS_EXIT_NONZERO', valid=False)
+    runs = observation['reference_audit']['sources'][0]['runs']
+    verified = len(runs) == 1 and not runs[0]['warnings'] and all(
+        value == 'ROUNDING_INTERVALS_OVERLAP' for value in runs[0]['summary_arithmetic'].values()
+    ) and observation['input_files_unchanged']
+    return dict(observation, status='RESULT_PARSED' if verified else 'RESULT_REVIEW_REQUIRED', valid=verified)
+
+
 def launch_scaps_gui(executable):
     """Explicit GUI invocation only; no calculation or scientific import.
 
@@ -560,13 +713,16 @@ def launch_scaps_gui(executable):
 
 def _main():
     import argparse
-    parser = argparse.ArgumentParser(description='Inventory, synthetic MATLAB exchange and explicit SCAPS GUI invocation')
+    parser = argparse.ArgumentParser(description='Simulator inventory, synthetic MATLAB benchmark and SCAPS exchange')
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument('--inventory', action='store_true')
     modes.add_argument('--launch-scaps', action='store_true')
     modes.add_argument('--inspect-scaps-iv', action='store_true')
+    modes.add_argument('--check-scaps-reference', nargs='+', metavar='IV')
+    modes.add_argument('--run-scaps-reference', action='store_true')
     modes.add_argument('--export-matlab', action='store_true')
     modes.add_argument('--verify-matlab', action='store_true')
+    modes.add_argument('--run-matlab', action='store_true')
     parser.add_argument('--executable', action='append', default=[])
     parser.add_argument('--output-root')
     parser.add_argument('--run-id')
@@ -583,6 +739,19 @@ def _main():
             # Keep console output short; the API retains the complete curve.
             for run in result['runs']:
                 run['curve'].pop('rows')
+        elif args.check_scaps_reference:
+            if args.executable or any(x is not None for x in
+                    (args.output_root, args.run_id, args.wavelength_nm, args.request, args.result)):
+                raise ValueError('SCAPS reference check accepts only one or more saved I-V paths')
+            result = audit_scaps_references(args.check_scaps_reference)
+        elif args.run_scaps_reference:
+            if len(args.executable) != 1 or any(x is not None for x in
+                    (args.run_id, args.wavelength_nm, args.request, args.result)):
+                raise ValueError('SCAPS reference run requires --executable scaps-1d=ABSOLUTE_PATH')
+            name, sep, path = args.executable[0].partition('=')
+            if name != 'scaps-1d' or not sep or not path:
+                raise ValueError('Use --executable scaps-1d=ABSOLUTE_PATH')
+            result = run_scaps_bundled_reference(path, args.output_root)
         elif args.launch_scaps:
             if (len(args.executable) != 1 or any(x is not None for x in
                     (args.output_root, args.run_id, args.wavelength_nm, args.request, args.result))):
@@ -605,6 +774,14 @@ def _main():
             if args.executable or args.request or args.result:
                 raise ValueError('Unexpected arguments for export')
             result = export_matlab_request(args.output_root, args.run_id, 620 if args.wavelength_nm is None else args.wavelength_nm)
+        elif args.run_matlab:
+            if len(args.executable) != 1 or args.request or args.result:
+                raise ValueError('MATLAB benchmark requires --executable matlab=ABSOLUTE_PATH')
+            name, sep, path = args.executable[0].partition('=')
+            if name != 'matlab' or not sep or not path:
+                raise ValueError('Use --executable matlab=ABSOLUTE_PATH')
+            result = run_matlab_benchmark(path, args.output_root, args.run_id,
+                                          620 if args.wavelength_nm is None else args.wavelength_nm)
         else:
             if args.executable or args.output_root or args.run_id or args.wavelength_nm is not None or not args.request or not args.result:
                 raise ValueError('Verification requires --request and --result only')

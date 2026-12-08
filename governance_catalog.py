@@ -7,6 +7,7 @@ DOCUMENTS = [
     "city/docs/UNIVERSITY_MASTER_PLAN.md",
     "city/README_CITY.md",
     "governance/README.md",
+    "governance/OWNER_COCKPIT_ISOLATION.md",
     "city/docs/BUILDING_STANDARDS.md",
     "BLOCKER_RESOLUTION_REGISTER.md",
     "RESOURCE_ACCEPTANCE_REPORT.md",

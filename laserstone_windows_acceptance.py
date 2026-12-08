@@ -2,14 +2,14 @@
 from __future__ import annotations
 import datetime as dt
 import json
-import os
+import argparse
 from pathlib import Path
 import platform
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-REPORT = Path.home() / "laserstone_windows_acceptance.json"
+REPORT_DIR = ROOT / 'workstation_acceptance'
 
 def run_check(name: str, args: list[str]) -> dict:
     try:
@@ -34,15 +34,21 @@ def collect() -> dict:
                        "projects/paper2/tests", "-p", "test_*.py", "-v"]),
             run_check("governance_catalog",
                       [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_governance_catalog.py", "-v"]),
+            run_check("shared_engine_batch", [sys.executable, "-B", "engine_execution_audit.py"]),
+            run_check("simulation_exchange_contract",
+                      [sys.executable, "-B", "-m", "unittest", "test_g23_simulation_exchange_contract"]),
             run_check("unified_launcher", ["cmd.exe", "/d", "/c", "run_laserstone_unified_windows.bat", "--release-check"]),
         ]
     git = run_check("git_commit", ["git", "rev-parse", "HEAD"]) if host_is_windows else {
         "name": "git_commit", "status": "NOT_RUN"}
     all_passed = host_is_windows and git["status"] == "PASS" and all(x["status"] == "PASS" for x in checks)
+    from local_unified_view import checkout_identity
+    revision, checkout_state = checkout_identity(ROOT)
     return {
         "schema": 1, "created_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "host_os": platform.system(), "host_is_windows": host_is_windows,
         "python_version": platform.python_version(), "git": git,
+        "source_revision": revision, "checkout_state": checkout_state,
         "checks": checks,
         "synthetic_software_checks_passed": all_passed,
         "gui_runtime_verified": False,
@@ -52,10 +58,16 @@ def collect() -> dict:
         "next_gate": "Human-observed GUI launch, real input integration and scientific evidence audit",
     }
 
-def main() -> int:
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description='Record workstation software acceptance evidence locally')
+    parser.add_argument('--output-dir', type=Path, default=REPORT_DIR)
+    output = parser.parse_args(argv).output_dir.resolve()
+    if not output.is_relative_to(ROOT) or '.git' in {part.casefold() for part in output.relative_to(ROOT).parts}:
+        parser.error('Acceptance evidence directory must be inside the active project')
+    output.mkdir(parents=True, exist_ok=True)
     report = collect()
     from tempfile import NamedTemporaryFile
-    with NamedTemporaryFile(mode="w", encoding="utf-8", prefix="laserstone_acceptance_", suffix=".json", dir=REPORT.parent, delete=False) as stream:
+    with NamedTemporaryFile(mode="w", encoding="utf-8", prefix="laserstone_acceptance_", suffix=".json", dir=output, delete=False) as stream:
         json.dump(report, stream, ensure_ascii=False, indent=2)
         report_path = stream.name
     print("LASERSTONE workstation report:", report_path)
