@@ -2,9 +2,30 @@ import json
 import tempfile
 from pathlib import Path
 import unittest
-from council_workspace import CouncilWorkspace
+from unittest.mock import patch
+from council_workspace import CouncilWorkspace, QUESTIONS
 
 class WorkspaceTests(unittest.TestCase):
+    def test_local_dialogue_keeps_reviews_and_project_gates_separate(self):
+        workspace = CouncilWorkspace()
+        engines, memory, reviews, raman = QUESTIONS
+        self.assertEqual(workspace.answer(reviews)["result"]["review_status"], "NO_SESSION")
+        before = workspace.convene({"id": "T1", "summary": "Local science review", "specialties": ["physics"]})
+        batch = dict(registered_count=7, analyzed_count=7, complete=True, status="HOLD", private="unlisted")
+        with patch("local_scientific_bridge.evaluate_registered_records", return_value=batch):
+            answer = workspace.answer(engines)
+        self.assertEqual(answer["result"]["analyzed_count"], 7)
+        self.assertNotIn("private", answer["result"])
+        self.assertFalse(answer["external_agent_run"])
+        self.assertFalse(answer["execution_authorized"])
+        receipts = [{"project_id": None}, {"project_id": "LS-RAMAN-01"}]
+        with patch("local_research_workbench.list_memory", return_value=receipts):
+            self.assertEqual(workspace.answer(memory)["result"]["receipts"], receipts[1:])
+        self.assertEqual(workspace.answer(raman)["result"]["gates"]["publication"], "HOLD")
+        with self.assertRaises(ValueError):
+            workspace.answer("unlisted request")
+        self.assertEqual(workspace.snapshot(), before)
+
     def test_lifecycle(self):
         w = CouncilWorkspace()
         s = w.convene({"id":"T1","summary":"Physics review","specialties":["physics"]})

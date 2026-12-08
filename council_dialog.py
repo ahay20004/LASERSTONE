@@ -3,7 +3,7 @@ import json
 from threading import Thread
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
-from council_workspace import CouncilWorkspace
+from council_workspace import CouncilWorkspace, QUESTIONS
 from agent_council import ROLES
 from city.research_labs import review_saved_scaps
 from local_research_dialog import open_workbench
@@ -101,6 +101,20 @@ def open_council():
     ttk.Button(task,text="Convene | تسجيل المهمة",command=lambda:perform(lambda:workspace.convene({"id":ident.get(),"summary":summary.get(),"specialties":[r for r,v in roles.items() if v.get()]}))).pack(anchor="e")
     ttk.Button(rev,text="Submit review | تسجيل المراجعة",command=lambda:perform(lambda:workspace.submit_review({"reviewer":reviewer.get(),"position":position.get(),"reason":reason.get(),"evidence":[s.strip() for s in evidence.get().split(";") if s.strip()]}))).pack(anchor="e")
     ttk.Button(dec,text="Record decision | تسجيل القرار",command=lambda:perform(lambda:workspace.human_decision(decision.get(),rationale.get()))).pack(anchor="e")
+    discussion = ttk.Frame(tabs, padding=12)
+    tabs.insert(0, discussion, text="Local dialogue | الحوار المحلي")
+    tabs.select(discussion)
+    ttk.Label(discussion, text="Local answers from platform records | إجابات محلية من سجلات المنصة").pack(anchor="w")
+    question = tk.StringVar(value=next(iter(QUESTIONS)))
+    ttk.Combobox(discussion, textvariable=question, values=tuple(QUESTIONS), state="readonly").pack(fill="x", pady=6)
+
+    def ask():
+        perform(lambda: {"status": "LOCAL_ANSWER", "question": question.get(),
+                         **workspace.answer(question.get())})
+
+    ttk.Button(discussion, text="Ask Council | اسأل المجلس", command=ask).pack(side="left")
+    ttk.Button(discussion, text="Open LS-RAMAN-01 | افتح مشروع رامان",
+               command=lambda: open_workbench(root, project_id="LS-RAMAN-01")).pack(side="left", padx=8)
     governance=ttk.Frame(tabs,padding=12)
     tabs.add(governance,text="Governance | الحوكمة")
     ttk.Label(governance,text="Offline safeguards | ضوابط العمل المحلي").pack(anchor="w")

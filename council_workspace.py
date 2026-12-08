@@ -8,12 +8,49 @@ from agent_confidentiality import export_context
 from agent_review_provenance import assess_submission
 from agent_repair_gate import assess_repair
 
+QUESTIONS = {
+    "حالة المحركات | Engine status": "engines",
+    "ذاكرة مشروع رامان | Raman project memory": "memory",
+    "حالة مراجعة المجلس | Council review status": "reviews",
+    "بوابات LS-RAMAN-01 | LS-RAMAN-01 gates": "raman",
+}
+
+
 class CouncilWorkspace:
     def __init__(self):
         self._record = None
 
     def snapshot(self):
         return deepcopy(self._record)
+
+    def answer(self, question):
+        """Answer a supported local question without recording a review or changing a case."""
+        topic = QUESTIONS.get(question)
+        if topic == "engines":
+            from local_scientific_bridge import evaluate_registered_records
+
+            batch = evaluate_registered_records()
+            result = {key: batch[key] for key in ("registered_count", "analyzed_count", "complete", "status")}
+        elif topic == "memory":
+            from local_research_workbench import list_memory
+
+            result = {"project_id": "LS-RAMAN-01", "receipts": [
+                record for record in list_memory() if record["project_id"] == "LS-RAMAN-01"
+            ]}
+        elif topic == "reviews":
+            record = self._record
+            result = ({"review_status": "NO_SESSION"} if record is None else
+                      {"review_status": record["review_status"], "received": len(record["reviews"]),
+                       "human_decision": record["human_decision"]})
+        elif topic == "raman":
+            source = Path(__file__).resolve().parent / "projects" / "raman" / "case.json"
+            project = json.loads(source.read_text(encoding="utf-8"))["projects"][0]
+            result = {"project_id": project["project_id"], "stage": project["stage"],
+                      "gates": project["gate_reports"]}
+        else:
+            raise ValueError("Choose one of the listed local questions")
+        return {"source": "LOCAL_DETERMINISTIC", "external_agent_run": False,
+                "execution_authorized": False, "result": result}
 
     def convene(self, task):
         if self._record is not None:

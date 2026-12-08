@@ -9,7 +9,9 @@ from tkinter import filedialog, messagebox, ttk
 from local_research_workbench import PROJECT_IDS, list_memory, open_case, process_case, review_matlab, review_raman, review_scaps
 
 
-def open_workbench(parent):
+def open_workbench(parent, *, project_id=None):
+    if project_id is not None and project_id not in PROJECT_IDS:
+        raise ValueError('Unknown local project')
     window = tk.Toplevel(parent)
     window.title('Local research workbench | مساحة العمل البحثية المحلية')
     window.geometry('760x520')
@@ -18,7 +20,7 @@ def open_workbench(parent):
     receipt = None
     results = tk.Text(window, height=16, wrap='word', state='disabled')
     current = tk.StringVar(value='Select a DOCX or saved simulation | اختر مخطوطة أو ملف محاكاة محفوظًا')
-    project = tk.StringVar(value='General')
+    project = tk.StringVar(value=project_id or 'General')
     origin = tk.StringVar(value='SYNTHETIC')
 
     def show(payload):
@@ -106,6 +108,11 @@ def open_workbench(parent):
         except (OSError, ValueError):
             show({'status': 'EVIDENCE_SAVE_FAILED'})
 
+    def memory():
+        selected = project.get()
+        receipts = [row for row in list_memory() if selected == 'General' or row['project_id'] == selected]
+        show({'receipts': receipts})
+
     ttk.Label(window, textvariable=current).pack(fill='x', padx=12, pady=8)
     selectors = ttk.Frame(window)
     selectors.pack(fill='x', padx=12)
@@ -121,7 +128,7 @@ def open_workbench(parent):
         ('Review SCAPS | مراجعة SCAPS', scaps), ('Review MATLAB | مراجعة MATLAB', matlab),
         ('Compare Raman reference | مقارنة مرجع رامان', raman),
         ('Save and copy evidence | حفظ الدليل ونسخ مرجعه', archive),
-        ('Scientific memory | الذاكرة العلمية', lambda: show({'receipts': list_memory()})),
+        ('Scientific memory | الذاكرة العلمية', memory),
     )):
         ttk.Button(navigation, text=label, command=action).grid(
             row=index // 2, column=index % 2, sticky='ew', padx=5, pady=4)
