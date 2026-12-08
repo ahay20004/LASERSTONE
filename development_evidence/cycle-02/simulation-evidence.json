@@ -1,0 +1,185 @@
+{
+  "candidate_commit": "77a68cbfc87b8b8d6bc4d45ad74a607258ba2ebb",
+  "scaps": {
+    "scope": "SAVED_SIMULATED_RESULTS_ONLY",
+    "sources": [
+      {
+        "source": 1,
+        "sha256": "99950c13b7d90aea0d2d9212fe815ea6fcfbaa0bec4dc439447c275d94f0829a",
+        "runs": [
+          {
+            "index": 1,
+            "simulator_version_reported": "3.3.12",
+            "point_count": 41,
+            "curve_sha256": "80a252aa92e7c85bf6c1835f9226c1d1dd817e92304347588aac094217b28c38",
+            "warnings": [],
+            "summary_arithmetic": {
+              "ff": "ROUNDING_INTERVALS_OVERLAP",
+              "efficiency": "ROUNDING_INTERVALS_OVERLAP"
+            }
+          },
+          {
+            "index": 2,
+            "simulator_version_reported": "3.3.12",
+            "point_count": 41,
+            "curve_sha256": "402d660bc6c0074fbe6a02f454da241159561bb386d88f80f9e1b2e348e28675",
+            "warnings": [],
+            "summary_arithmetic": {
+              "ff": "ROUNDING_INTERVALS_OVERLAP",
+              "efficiency": "ROUNDING_INTERVALS_OVERLAP"
+            }
+          }
+        ]
+      },
+      {
+        "source": 2,
+        "sha256": "3dc0d3b37fed40c63dfe968fa6796e711437dbec01c3478f0612c519654b2ef5",
+        "runs": [
+          {
+            "index": 1,
+            "simulator_version_reported": "3.3.12",
+            "point_count": 41,
+            "curve_sha256": "80a252aa92e7c85bf6c1835f9226c1d1dd817e92304347588aac094217b28c38",
+            "warnings": [],
+            "summary_arithmetic": {
+              "ff": "ROUNDING_INTERVALS_OVERLAP",
+              "efficiency": "ROUNDING_INTERVALS_OVERLAP"
+            }
+          }
+        ]
+      }
+    ],
+    "duplicate_curve_groups": [
+      [
+        {
+          "source": 1,
+          "run": 1
+        },
+        {
+          "source": 2,
+          "run": 1
+        }
+      ]
+    ],
+    "unique_curves": 2,
+    "new_simulation_executed": false,
+    "physical_validation": "NOT_ESTABLISHED"
+  },
+  "matlab_saved_pairs": [
+    {
+      "source_worktree": "LASERSTONE_D9_Validation",
+      "request_sha256": "3222084cdca726e99106cd676ca05a64320064a7b12de16ce1d48f274f6e27b2",
+      "result_sha256": "602e29e875d60f15a16d310f969cecd9f3f94711c87f09afe5e1e0a973dad950",
+      "status": "BENCHMARK_MATCH_ONLY",
+      "valid": true,
+      "execution_authenticity": "NOT_VERIFIED"
+    },
+    {
+      "source_worktree": "project 1",
+      "request_sha256": "102040b59036f150e533c3b034eba13a80b9b9e9c941bf6850a0a753d6e75a9c",
+      "result_sha256": "1342f996f9ce26b085f4109f0d411283f08c9018499bd80bcbab2500f45814da",
+      "status": "BENCHMARK_MATCH_ONLY",
+      "valid": true,
+      "execution_authenticity": "NOT_VERIFIED"
+    }
+  ],
+  "matlab_runtime_on_current_host": "NOT_FOUND_IN_INSPECTED_LOCATIONS",
+  "candidate_process": {
+    "scope": "BUNDLED_SIMULATED_CDTE_CASE",
+    "input_sha256": {
+      "executable": "7b61376cc4456ee6b567c3a727d91e504f883cee837b28c4b2b8a16a249387b7",
+      "definition": "01d067f5be911b886e9bcda6bf54ce609d0d69a08c1317d72808af17e0f61cd6",
+      "action_list": "8f177409ecfac630c54ce42bd7dbafecfb8a5bff6c18737d20f1ac2741728ad6",
+      "spectrum": "e357f1237fe82182e51b94426fe90bda2f248f7f1246084d42c46aad78cf03f2",
+      "absorption": "df1cd18063f65b5432d6bac7e282000411547d1e33da640593fc59660044063b"
+    },
+    "script_sha256": "53ab737ceabfacb2e7dee778c70ae0e9af26fa865b28bea97867e6f6e81630bf",
+    "run_directory": "simulation_exchange\\G23-SCAPS-CDTE-bab13887977a4eccbbae31b4c0d925ea",
+    "physical_validation": "NOT_ESTABLISHED",
+    "exit_code": 6,
+    "reference_audit": {
+      "scope": "SAVED_SIMULATED_RESULTS_ONLY",
+      "sources": [
+        {
+          "source": 1,
+          "sha256": "a03995295a7f41b31efee6b4ec4a1335dddb61bc97f2cfbdd2d29b7c0ee11c61",
+          "runs": [
+            {
+              "index": 1,
+              "simulator_version_reported": "3.3.12",
+              "point_count": 39,
+              "curve_sha256": "2d576acc71bf044710a0ae59177a63f46d56b94b84028c76cc975073af485802",
+              "warnings": [],
+              "summary_arithmetic": {
+                "ff": "ROUNDING_INTERVALS_OVERLAP",
+                "efficiency": "ROUNDING_INTERVALS_OVERLAP"
+              }
+            }
+          ]
+        }
+      ],
+      "duplicate_curve_groups": [],
+      "unique_curves": 1,
+      "new_simulation_executed": false,
+      "physical_validation": "NOT_ESTABLISHED"
+    },
+    "input_files_unchanged": true,
+    "status": "RESULT_PARSED_PROCESS_EXIT_NONZERO",
+    "valid": false
+  },
+  "repeat_comparison": {
+    "scope": "SAVED_SIMULATED_RESULTS_ONLY",
+    "sources": [
+      {
+        "source": 1,
+        "sha256": "6f4640abec70bfb4e29528201ba44504c6d7724f57cd15d601d5a955466a8f30",
+        "runs": [
+          {
+            "index": 1,
+            "simulator_version_reported": "3.3.12",
+            "point_count": 39,
+            "curve_sha256": "2d576acc71bf044710a0ae59177a63f46d56b94b84028c76cc975073af485802",
+            "warnings": [],
+            "summary_arithmetic": {
+              "ff": "ROUNDING_INTERVALS_OVERLAP",
+              "efficiency": "ROUNDING_INTERVALS_OVERLAP"
+            }
+          }
+        ]
+      },
+      {
+        "source": 2,
+        "sha256": "a03995295a7f41b31efee6b4ec4a1335dddb61bc97f2cfbdd2d29b7c0ee11c61",
+        "runs": [
+          {
+            "index": 1,
+            "simulator_version_reported": "3.3.12",
+            "point_count": 39,
+            "curve_sha256": "2d576acc71bf044710a0ae59177a63f46d56b94b84028c76cc975073af485802",
+            "warnings": [],
+            "summary_arithmetic": {
+              "ff": "ROUNDING_INTERVALS_OVERLAP",
+              "efficiency": "ROUNDING_INTERVALS_OVERLAP"
+            }
+          }
+        ]
+      }
+    ],
+    "duplicate_curve_groups": [
+      [
+        {
+          "source": 1,
+          "run": 1
+        },
+        {
+          "source": 2,
+          "run": 1
+        }
+      ]
+    ],
+    "unique_curves": 1,
+    "new_simulation_executed": false,
+    "physical_validation": "NOT_ESTABLISHED"
+  },
+  "copied_scaps_runtime_windows_error": 4551
+}

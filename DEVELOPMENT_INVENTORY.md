@@ -137,3 +137,10 @@ Counts below are for expanded folders and ZIP packages before recovery. Within t
 | `workflow.py` | 1 | 2 | 1 |
 
 Historical Git-only names observed by the audit include `g23_data_standardization_engine.py` and `g23_intelligence_hub.py`. See [DEVELOPMENT_EVIDENCE.md](DEVELOPMENT_EVIDENCE.md) for acceptance scope.
+
+## Cycle 02 reconciliations
+
+- The running scientific batch at `77a68cb` covers 41 of 50 registry entries. Eighteen registration records were added for existing modules and their actual ports. Module execution, lack of observed calls, and registry presence are listed independently in the [runtime inventory](development_evidence/cycle-02/engine-execution.json).
+- Six G24 test files were recovered byte-for-byte from the `a2c6da2` worktree for agent inventory, metrology, resource catalog and recovery, and Windows acceptance. The owner cockpit isolation contract matches historical blob `6f831579e02f3dee557badc1ef213d888588e08e` and is now in the local governance catalogue.
+- The historical SCAPS/G23 corpus remains in its original locations. The two inspected filenames represent only two distinct archived curves after deduplication. The installed bundled CdTe run is recorded separately from those archives. The JSON report lists fingerprints and summary checks without including raw curves.
+- The Git-only G23 standardization and intelligence prototypes remain traceable at `f0c902e` and `62b90bd`. Replacing the active implementations would require comparison of rejection behavior and a review of any scientific effect. They were retained as historical candidates.

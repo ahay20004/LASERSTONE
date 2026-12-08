@@ -1,0 +1,75 @@
+{
+  "candidate_commit": "77a68cbfc87b8b8d6bc4d45ad74a607258ba2ebb",
+  "environment": {
+    "os": "Windows",
+    "python": "3.12.1"
+  },
+  "suites": [
+    {
+      "name": "core",
+      "discovered": 115,
+      "passed": 114,
+      "skipped": 1
+    },
+    {
+      "name": "G23 and G24",
+      "discovered": 138,
+      "passed": 138,
+      "skipped": 0
+    },
+    {
+      "name": "D7 and D8",
+      "discovered": 35,
+      "passed": 35,
+      "skipped": 0
+    },
+    {
+      "name": "Paper II",
+      "discovered": 184,
+      "passed": 184,
+      "skipped": 0
+    },
+    {
+      "name": "D12",
+      "discovered": 28,
+      "passed": 28,
+      "skipped": 0
+    },
+    {
+      "name": "HASABO",
+      "discovered": 5,
+      "passed": 5,
+      "skipped": 0
+    },
+    {
+      "name": "Research Studio V8",
+      "discovered": 63,
+      "passed": 63,
+      "skipped": 0
+    }
+  ],
+  "totals": {
+    "discovered": 568,
+    "passed": 567,
+    "skipped": 1,
+    "failed": 0
+  },
+  "skip_reason": "Windows test account did not have symbolic-link support for the historical inventory test",
+  "checks": {
+    "desktop_council_v8": {
+      "status": "PASS",
+      "scope": "Actual Windows Tk button, real loopback GET, reuse and controlled shutdown; browser-open callback observed without launching the user browser"
+    },
+    "chromium_responsive": {
+      "version": "158.0.8127.108",
+      "status": "PASS",
+      "css_viewports": [
+        390,
+        1200
+      ],
+      "scope": "RTL, Council and economy sections, and no page-level horizontal overflow in desktop Chromium"
+    },
+    "device_acceptance": "NOT_ESTABLISHED",
+    "independent_physical_validation": "NOT_ESTABLISHED"
+  }
+}
