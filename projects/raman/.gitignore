@@ -1,0 +1,9 @@
+/private/
+/input/
+/raw/
+/output/
+/manuscripts/
+*.docx
+*.pdf
+*.csv
+*.txt

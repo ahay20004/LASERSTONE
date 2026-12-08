@@ -97,6 +97,11 @@ Classification: <strong>{escape(report["output"]["classification"])}</strong></p
 Network links / روابط الشبكة: {actual["batch_counts"]["material_network"]}</p>
 <p>HOLD — Screening only / فحص أولي فقط؛ لا اعتماد تجريبي أو إذن بالنشر</p>
 </section>"""
+    panel += f"""<section class="section" id="local-scientific-memory">
+<h2>Scientific memory / الذاكرة العلمية</h2>
+<p>Shared batch summary sections / أقسام ملخص الدفعة: {len(actual['summary_sections'])}</p>
+<a href="#registered-pipeline-summary">Open batch summary / فتح ملخص الدفعة</a>
+</section>"""
     from agent_council import discover, ROLES
     council_status = discover(ROOT)
     roles = "".join(f"<li>{escape(role)} — {escape(ROLES[role][0])}</li>" for role in council_status["declared_advisory_roles"])
@@ -114,12 +119,14 @@ Network links / روابط الشبكة: {actual["batch_counts"]["material_netwo
 </section>"""
     workspace_links = [('local-scientific-evidence', 'Scientific analysis / التحليل العلمي'),
                        ('advisory-council', 'Advisory council / المجلس الاستشاري'),
-                       ('ls-cei-research', 'Circular economy / الاقتصاد الدائري')]
+                       ('ls-cei-research', 'Circular economy / الاقتصاد الدائري'),
+                       ('local-scientific-memory', 'Scientific memory / الذاكرة العلمية')]
     if research_studio_port is not None:
         workspace_links.append(('research-studio-v8', 'Research Studio / الاستوديو البحثي'))
     links = ''.join(f'<li><a href="#{target}">{escape(label)}</a></li>' for target, label in workspace_links)
     navigation = f'<nav id="local-workspace-navigation" aria-label="Local workspace / مساحة العمل المحلية"><ul>{links}</ul></nav>'
     html = inject_economy_panel(html.replace("</main>", panel + "</main>", 1))
+    html = html.replace('class="brand" href="./"', 'class="brand" href="#main"', 1)
     # Keep the original header, branding, sidebar and navigation as the shared shell.
     # The welcome is page content, not a competing header or separate interface.
     welcome = """

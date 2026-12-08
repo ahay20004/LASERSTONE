@@ -37,6 +37,8 @@ def collect() -> dict:
             run_check("shared_engine_batch", [sys.executable, "-B", "engine_execution_audit.py"]),
             run_check("simulation_exchange_contract",
                       [sys.executable, "-B", "-m", "unittest", "test_g23_simulation_exchange_contract"]),
+            run_check("local_research_workbench", [sys.executable, "-B", "-m", "unittest", "discover",
+                      "-s", "tests", "-p", "test_local_research_workbench.py"]),
             run_check("unified_launcher", ["cmd.exe", "/d", "/c", "run_laserstone_unified_windows.bat", "--release-check"]),
         ]
     git = run_check("git_commit", ["git", "rev-parse", "HEAD"]) if host_is_windows else {

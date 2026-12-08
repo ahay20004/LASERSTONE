@@ -24,6 +24,14 @@ class CouncilWorkspace:
     def submit_review(self, entry):
         if self._record is None:
             raise ValueError("Convene a council first")
+        if isinstance(entry, dict) and isinstance(entry.get('evidence'), list):
+            local_refs = {item for item in entry['evidence'] if isinstance(item, str) and item.startswith('local-evidence:')}
+            if local_refs:
+                from local_research_workbench import list_memory
+
+                known = {item['reference'] for item in list_memory()}
+                if not local_refs.issubset(known):
+                    raise ValueError('Local evidence receipt is missing or its digest does not match')
         self._record = review(self.snapshot(), deepcopy(entry))
         return self.snapshot()
 

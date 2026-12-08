@@ -810,7 +810,7 @@ function inspectFlightCSV(source) {
     throw Error('Unsupported provenance, schema or row count');
   }
   const parameters = comments.find(line => line.startsWith('# alpha_cm_inverse='));
-  const match = parameters && parameters.match(/^# alpha_cm_inverse=(\\d+(?:\\.\\d+)?); incident_mW_cm2=(\\d+(?:\\.\\d+)?); selected_depth_cm=(\\d+(?:\\.\\d+)?)$/);
+  const match = parameters && parameters.match(/^# alpha_cm_inverse=(\d+(?:\.\d+)?); incident_mW_cm2=(\d+(?:\.\d+)?); selected_depth_cm=(\d+(?:\.\d+)?)$/);
   if (!match) throw Error('Missing or invalid model parameter metadata');
   const alpha = Number(match[1]);
   const incident = Number(match[2]);

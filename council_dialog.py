@@ -6,6 +6,7 @@ from tkinter import ttk, messagebox, filedialog
 from council_workspace import CouncilWorkspace
 from agent_council import ROLES
 from city.research_labs import review_saved_scaps
+from local_research_dialog import open_workbench
 
 def open_council():
     from local_unified_view import build
@@ -58,6 +59,7 @@ def open_council():
         ("Economy studio | استوديو الاقتصاد", open_economy_studio),
         ("Review SCAPS I–V | مراجعة SCAPS", lambda: review_saved_scaps(root)),
         ("Research Studio V8 | الاستوديو البحثي", open_research_studio),
+        ("Research workbench | مساحة العمل البحثية", lambda: open_workbench(root)),
     )):
         ttk.Button(navigation, text=text, command=action).grid(
             row=index // 2, column=index % 2, sticky="ew", padx=(0, 6), pady=2)

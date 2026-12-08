@@ -243,7 +243,8 @@ def verify_matlab_result(request, result):
             'physical_validation': 'NOT_ESTABLISHED', 'execution_authenticity': 'NOT_VERIFIED'}
 
 
-def import_matlab_result(request_path, result_path):
+def review_matlab_exchange(request_path, result_path):
+    """Verify saved inputs with digests while leaving their directories untouched."""
     request_path, result_path = Path(request_path).resolve(), Path(result_path).resolve()
     request, request_sha256 = _read_json(request_path, with_digest=True)
     result, result_sha256 = _read_json(result_path, with_digest=True)
@@ -252,6 +253,12 @@ def import_matlab_result(request_path, result_path):
         'request': {'path': str(request_path), 'sha256': request_sha256},
         'result': {'path': str(result_path), 'sha256': result_sha256},
     }
+    return report
+
+
+def import_matlab_result(request_path, result_path):
+    report = review_matlab_exchange(request_path, result_path)
+    request_path = Path(report['sources']['request']['path'])
     output = request_path.parent / ('verification_' + uuid.uuid4().hex + '.json')
     _write_json(output, report)
     report['report_path'] = str(output)

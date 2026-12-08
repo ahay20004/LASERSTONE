@@ -36,6 +36,7 @@ def evaluate_registered_records() -> dict:
         "complete": bool(records) and len(records) == len(ranked),
         "batch_counts": {key: len(batch[key]) for key in (
             'discoveries', 'hybrid_candidates', 'material_network', 'visualization')},
+        "summary_sections": sorted(batch['operations']),
         "independent_scientific_validation": False,
         "public_deployment_authorized": False,
     }

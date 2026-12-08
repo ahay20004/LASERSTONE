@@ -437,6 +437,13 @@ PROJECT_REGISTRY = {
 # to the engine entry itself, independently of where its results are displayed.
 for _name, _category, _inputs, _outputs in (
     ('audit_engine', 'Decision Support', ('material_score', 'scientific_confidence_score', 'system_integrity_score', 'experimental_success_score'), ('audit_status', 'audit_issues')),
+    ('chart_recommendation_engine', 'Visualization', ('visualization',), ('charts',)),
+    ('dashboard_layout_engine', 'Visualization', (), ('layout',)),
+    ('gui_readiness_engine', 'Visualization', ('visualization', 'charts', 'layout', 'runtime_report', 'health_summary'), ('gui_heuristic',)),
+    ('platform_evolution_engine', 'Scientific Analysis', ('ranked_plants',), ('platform_evolution',)),
+    ('self_optimization_engine', 'Decision Support', (), ('optimization_report',)),
+    ('system_constants_validator', 'Decision Support', (), ('configuration_report',)),
+    ('system_memory_engine', 'Decision Support', ('ranked_plants',), ('system_memory',)),
     ('autonomous_discovery_engine', 'Scientific Analysis', ('ranked_plants',), ('discoveries',)),
     ('executive_summary_engine', 'Decision Support', ('plant_data', 'global_rank'), ('executive_summary',)),
     ('experimental_prediction_engine', 'Scientific Analysis', ('plant_data',), ('experimental_success_score', 'experimental_success_class')),
@@ -726,62 +733,6 @@ def connected_engines_report():
 
     print(
         f"\nTotal Connections Found: {connections_found}"
-    )
-def most_influential_engine_report():
-
-    print(
-        "\n=== MOST INFLUENTIAL ENGINE REPORT ===\n"
-    )
-
-    engine_scores = []
-
-    for engine_name, info in PROJECT_REGISTRY.items():
-
-        influence_score = 0
-
-        for output_item in info.get(
-            "outputs",
-            []
-        ):
-
-            for other_engine, other_info in PROJECT_REGISTRY.items():
-
-                if output_item in other_info.get(
-                    "inputs",
-                    []
-                ):
-
-                    influence_score += 1
-
-        engine_scores.append(
-            (
-                engine_name,
-                influence_score
-            )
-        )
-
-    engine_scores.sort(
-        key=lambda x: x[1],
-        reverse=True
-    )
-
-    for rank, (engine, score) in enumerate(
-        engine_scores,
-        start=1
-    ):
-
-        print(
-            f"{rank}. {engine} -> Influence Score: {score}"
-        )
-
-    print("\n----------------------------")
-
-    print(
-        f"Most Influential Engine: {engine_scores[0][0]}"
-    )
-
-    print(
-        f"Influence Score: {engine_scores[0][1]}"
     )
 def most_influential_engine_report():
 

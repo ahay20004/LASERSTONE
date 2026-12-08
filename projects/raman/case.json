@@ -1,0 +1,18 @@
+{
+  "projects": [
+    {
+      "project_id": "LS-RAMAN-01",
+      "working_title": "Raman research integration case",
+      "stage": "EVIDENCE_INTAKE",
+      "master_reference": "NOT_SUPPLIED",
+      "owner_approval": true,
+      "approval_scope": "LOCAL_CASE_PREPARATION_ONLY",
+      "evidence_register_reference": "README.md",
+      "gate_reports": {
+        "project_data": "NOT_LOCATED",
+        "independent_physical_validation": "NOT_ESTABLISHED",
+        "publication": "HOLD"
+      }
+    }
+  ]
+}

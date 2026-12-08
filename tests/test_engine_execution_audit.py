@@ -14,6 +14,8 @@ class SharedScientificBatchTests(unittest.TestCase):
         self.assertEqual(plants, original)
         self.assertEqual(len(batch['ranked']), len(plants))
         self.assertEqual(len(batch['visualization']), len(plants))
+        self.assertEqual(batch['operations']['health']['total_plants'], len(plants))
+        self.assertIn('top_intelligence', batch['operations']['memory'])
         for result in batch['ranked']:
             self.assertEqual(result['evidence_decision']['decision'], 'HOLD')
             for key in ('laser_output', 'laser_architecture', 'mission_control', 'executive_summary'):
@@ -25,6 +27,7 @@ class SharedScientificBatchTests(unittest.TestCase):
         self.assertIs(sys.getprofile(), previous)
         self.assertTrue(report['complete'])
         self.assertIn('intelligence_hub', report['registered_with_observed_calls'])
+        self.assertIn('system_memory_engine', report['registered_with_observed_calls'])
         self.assertIn('export_engine', report['registered_without_observed_calls'])
         self.assertEqual(report['registry_entries_without_root_module'], [])
         self.assertEqual(report['python_call_counts']['mission_control_engine'], len(plants))
