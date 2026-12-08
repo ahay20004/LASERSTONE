@@ -41,3 +41,14 @@ Record exact runs and acceptance scopes in [DEVELOPMENT_EVIDENCE.md](DEVELOPMENT
 | Windows and Android | Seven Windows launcher checks, native UI smoke and a revision-bound Android browser package. Chromium interaction was verified in both layouts. | Record human Windows acceptance and interaction on an actual Android device using the same revision and the recorded package hash. |
 | SCAPS and MATLAB | Verified the bundled CdTe curve and isolated handling of exit 6. The native Windows crash stayed rejected despite producing an output. Two prior MATLAB exchanges remain numerical benchmarks. | Confirm stability of the installed SCAPS runtime and verify a local licensed MATLAB installation with the existing adapter. |
 | LS-RAMAN-01 and physical evidence | Reproduced the public silicon comparison and linked digest-only public-reference and simulation evidence through the Council. | Review authorized project originals and measurement provenance, calibration, uncertainty and independent review. |
+
+## Operational acceptance
+
+Software and local Windows workflows passed at `10602b5`. The Windows launcher opens the scientific Council, whose local dialogue and LS-RAMAN-01 intake were exercised with actual Tk controls. The synthetic mobile browser package uses the same source revision. Retain the following gates as independent entries in the [acceptance summary](development_evidence/operational-acceptance/summary.json).
+
+| Remaining gate | Required input or observation |
+| --- | --- |
+| Owner authentication and external AI | Owner-designated private runtime and identity under the isolation contract. Separately authorize any external AI provider, purpose and disclosure scope, and verify trusted execution receipts. |
+| Device and user acceptance | Human Windows acceptance and physical Android browser testing on the recorded artifact. |
+| Simulator acceptance | Identify an installed licensed MATLAB interface. Record future SCAPS native exceptions separately from saved numerical output. |
+| LS-RAMAN-01 physical evidence | Explicit local access to an authorized project original and measurement provenance, calibration, uncertainty and independent review. |

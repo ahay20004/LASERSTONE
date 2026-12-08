@@ -1,0 +1,173 @@
+{
+  "candidate_commit": "10602b502a30f25cdb86154d2eb85ede867bc0d0",
+  "prior_cycles": [
+    {
+      "cycle": 1,
+      "snapshot": "c389e9e",
+      "report": "DEVELOPMENT_EVIDENCE.md",
+      "highlights": [
+        "workspace isolation",
+        "historical archive diagnosis",
+        "integrated V8 and economy"
+      ],
+      "test_executions_reported": 547
+    },
+    {
+      "cycle": 2,
+      "snapshot": "77a68cb",
+      "report": "development_evidence/cycle-02/test-results.json",
+      "highlights": [
+        "shared engine batch",
+        "native SCAPS reference",
+        "MATLAB saved-pair matching"
+      ],
+      "test_executions_reported": 568
+    },
+    {
+      "cycle": 3,
+      "snapshot": "c7d0596",
+      "report": "development_evidence/cycle-03/verification.json",
+      "highlights": [
+        "historical capability reconciliation",
+        "scientific memory",
+        "Raman case and measurement reference"
+      ],
+      "test_executions_reported": 574
+    },
+    {
+      "cycle": 4,
+      "snapshot": "5a5cec5",
+      "report": "development_evidence/cycle-04/test-results.json",
+      "highlights": [
+        "SCAPS completion marker",
+        "bounded in-memory DOCX handling",
+        "Windows junction coverage",
+        "revision-bound synthetic Android package"
+      ],
+      "test_executions_reported": 577
+    }
+  ],
+  "prior_evidence_files": [
+    {
+      "path": "development_evidence/cycle-02/engine-execution.json",
+      "sha256": "e0352a8fe4741d85d93552488d752ee5de4ffd440a04eb31c38991bfafeceb46"
+    },
+    {
+      "path": "development_evidence/cycle-02/simulation-evidence.json",
+      "sha256": "d24c94d095af2cd10550fe4f1f0aeecbcfae66f3dbdaeb82356bbfb696e5c224"
+    },
+    {
+      "path": "development_evidence/cycle-02/test-results.json",
+      "sha256": "cd9c7e8adb743e77ba9a8831bda0c94d0364caa990df3e96806e7fb19d4138f4"
+    },
+    {
+      "path": "development_evidence/cycle-02/windows-acceptance.json",
+      "sha256": "1353530310163ea5bd6f1d4669dde5943eeaaec13523cb2d87df1e6934f2eb28"
+    },
+    {
+      "path": "development_evidence/cycle-03/engine-execution.json",
+      "sha256": "5ecd1438b78dda750810578a79a7f3eca9a480d44eae844dc75929506f5253fb"
+    },
+    {
+      "path": "development_evidence/cycle-03/historical-capabilities.json",
+      "sha256": "cd002be19f9af82d1482d253e5baa813669cbe36921a18f9275e129db9c5dbb6"
+    },
+    {
+      "path": "development_evidence/cycle-03/raman-reference.json",
+      "sha256": "66e8fda9db3c2af198b742b8615883f1f51521fe13f4753604b07c1fbe3b5bf0"
+    },
+    {
+      "path": "development_evidence/cycle-03/verification.json",
+      "sha256": "486da36b385dc5f0011c961fe8519ed8d401c75fd7faa1033e704b30a4965236"
+    },
+    {
+      "path": "development_evidence/cycle-03/windows-acceptance.json",
+      "sha256": "8ee5bd6fe45e58a748cfd23a147d77882c64d13746aed980dc2457f884885e9b"
+    },
+    {
+      "path": "development_evidence/cycle-04/engine-council-raman.json",
+      "sha256": "a374cac0840df241945816997ebe6ae7bd2441a9e79bfc49a5d6540172ff7319"
+    },
+    {
+      "path": "development_evidence/cycle-04/interface-acceptance.json",
+      "sha256": "eb4640a346c0f048c4271bee866786c91574ee64efd6c14cd615df8e85e406d8"
+    },
+    {
+      "path": "development_evidence/cycle-04/simulation-verification.json",
+      "sha256": "8bb0e1ab796d1d8bbcabff4a9ed579e01917b28d7199bf43c40d4510b5bc794a"
+    },
+    {
+      "path": "development_evidence/cycle-04/test-results.json",
+      "sha256": "9ed3c5161ac54d6f4b5a1192ecb1280929632118b5586869ae8258b34d929806"
+    },
+    {
+      "path": "development_evidence/cycle-04/windows-acceptance.json",
+      "sha256": "35c5096d56bddc25d2e30f13ea268d87f462044423c35ea6a84e1299e17009d9"
+    }
+  ],
+  "cumulative_test_count_policy": "Runs overlap. Use the current independent run count.",
+  "runtime": {
+    "windows_launcher": "run_laserstone_unified_windows.bat",
+    "council_mode": "--council",
+    "local_view": "laserstone_unified_local/index.html",
+    "android": {
+      "path": "workstation_acceptance/android-synthetic-10602b502a30-a0cb7a55ccd94b6f9bb663bfce2822c5.zip",
+      "sha256": "c000025ea0ad18f07b2933395bb2e99ebd1d6bcceb3e6aa6792dd1e81ece07b5",
+      "manifest": {
+        "scope": "SYNTHETIC_ANDROID_BROWSER_ACCEPTANCE",
+        "source_revision": "10602b502a30f25cdb86154d2eb85ede867bc0d0",
+        "physical_android_verified": false,
+        "files": {
+          "index.html": "c6a67dd1edcf0a684cd9c0b41e7a21b2a239babe6b4a0e6e3c56327866c5f8ed",
+          "style.css": "98a729f930784c56bcf70ba4b38298d6d7490d20ff195be0c60ad1bf3e222615",
+          "i18n.js": "ebcdb8d328db5f20242b5aaa1b153df25b949fcfbca1c1d8053f2cf0de9d2c2e",
+          "icon.svg": "50274df88e701b1c4710f3ff4788e7806e302cf6bc6655a79e50d045619848ce",
+          "manifest.webmanifest": "f2f7c04acab1f0a65f544a0dbe9725eb77021f916954ef4479905ec85bf55e05",
+          "welcome-language.js": "e40b824e6145cc97d710943f6854f37e162b7006ad6d602aed62ab52ddd8a4de"
+        }
+      },
+      "transferred": false,
+      "actual_device_verified": false
+    },
+    "chromium": {
+      "host": "Windows",
+      "desktop_viewports_only": true,
+      "comparisons": {
+        "windows": [
+          {
+            "width": 1200,
+            "activated_links": 40,
+            "exercised_controls": 31
+          },
+          {
+            "width": 390,
+            "activated_links": 40,
+            "exercised_controls": 31
+          }
+        ],
+        "mobile": [
+          {
+            "width": 1200,
+            "activated_links": 38,
+            "exercised_controls": 31
+          },
+          {
+            "width": 390,
+            "activated_links": 38,
+            "exercised_controls": 31
+          }
+        ]
+      }
+    }
+  },
+  "outstanding": {
+    "owner_authenticated": false,
+    "external_agent_runs_verified": 0,
+    "matlab_licensed_execution": false,
+    "windows_owner_acceptance": false,
+    "android_physical_acceptance": false,
+    "scaps_long_run_stability": false,
+    "raman_project_original_supplied": false,
+    "independent_physical_validation": false
+  }
+}

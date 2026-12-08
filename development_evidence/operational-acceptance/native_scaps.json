@@ -1,0 +1,97 @@
+{
+  "candidate_commit": "10602b502a30f25cdb86154d2eb85ede867bc0d0",
+  "recorded_utc": "2026-12-08T16:50:35.046490+00:00",
+  "sequential_attempts": [
+    {
+      "scope": "BUNDLED_SIMULATED_CDTE_CASE",
+      "input_sha256": {
+        "executable": "7b61376cc4456ee6b567c3a727d91e504f883cee837b28c4b2b8a16a249387b7",
+        "definition": "01d067f5be911b886e9bcda6bf54ce609d0d69a08c1317d72808af17e0f61cd6",
+        "action_list": "8f177409ecfac630c54ce42bd7dbafecfb8a5bff6c18737d20f1ac2741728ad6",
+        "spectrum": "e357f1237fe82182e51b94426fe90bda2f248f7f1246084d42c46aad78cf03f2",
+        "absorption": "df1cd18063f65b5432d6bac7e282000411547d1e33da640593fc59660044063b"
+      },
+      "script_sha256": "80cde14617e3b0928f745039fd427a354d1c10ae217cc50d2ebe90f57e203d6c",
+      "run_directory": "simulation_exchange\\G23-SCAPS-CDTE-a60a1b8faf3144a3bf201fd7ef167fac",
+      "physical_validation": "NOT_ESTABLISHED",
+      "exit_code": 6,
+      "completion_marker_verified": true,
+      "completion_marker_sha256": "a6bc66a43c051f56e6a8b3c023adb0e979e74b0b3e680c3477a4fe44f4b3374e",
+      "reference_audit": {
+        "scope": "SAVED_SIMULATED_RESULTS_ONLY",
+        "sources": [
+          {
+            "source": 1,
+            "sha256": "9f59dc5af979e1b5c8fdf4975b9c2b4171832ee193a045d854b76a54e7633b72",
+            "runs": [
+              {
+                "index": 1,
+                "simulator_version_reported": "3.3.12",
+                "point_count": 39,
+                "curve_sha256": "2d576acc71bf044710a0ae59177a63f46d56b94b84028c76cc975073af485802",
+                "warnings": [],
+                "summary_arithmetic": {
+                  "ff": "ROUNDING_INTERVALS_OVERLAP",
+                  "efficiency": "ROUNDING_INTERVALS_OVERLAP"
+                }
+              }
+            ]
+          }
+        ],
+        "duplicate_curve_groups": [],
+        "unique_curves": 1,
+        "new_simulation_executed": false,
+        "physical_validation": "NOT_ESTABLISHED"
+      },
+      "input_files_unchanged": true,
+      "status": "BUNDLED_NUMERICAL_RESULT_VERIFIED_NONZERO_EXIT",
+      "valid": true
+    },
+    {
+      "scope": "BUNDLED_SIMULATED_CDTE_CASE",
+      "input_sha256": {
+        "executable": "7b61376cc4456ee6b567c3a727d91e504f883cee837b28c4b2b8a16a249387b7",
+        "definition": "01d067f5be911b886e9bcda6bf54ce609d0d69a08c1317d72808af17e0f61cd6",
+        "action_list": "8f177409ecfac630c54ce42bd7dbafecfb8a5bff6c18737d20f1ac2741728ad6",
+        "spectrum": "e357f1237fe82182e51b94426fe90bda2f248f7f1246084d42c46aad78cf03f2",
+        "absorption": "df1cd18063f65b5432d6bac7e282000411547d1e33da640593fc59660044063b"
+      },
+      "script_sha256": "b9092ca8e8bf72a7221deeec0a38491803f8fc87cf196b605ae72eedd3a3b16b",
+      "run_directory": "simulation_exchange\\G23-SCAPS-CDTE-83c7e8c5acef4ff8898fa4e18727d1d1",
+      "physical_validation": "NOT_ESTABLISHED",
+      "exit_code": 6,
+      "completion_marker_verified": true,
+      "completion_marker_sha256": "85b41e13a57020003ab5de72638ad105bb6db43cc57d1dd6b1bdb2bdcbb1254b",
+      "reference_audit": {
+        "scope": "SAVED_SIMULATED_RESULTS_ONLY",
+        "sources": [
+          {
+            "source": 1,
+            "sha256": "630f60d737e7e8c65ccd4b8371ebe87a9ee725cfaa0538adb258afb311dfc471",
+            "runs": [
+              {
+                "index": 1,
+                "simulator_version_reported": "3.3.12",
+                "point_count": 39,
+                "curve_sha256": "2d576acc71bf044710a0ae59177a63f46d56b94b84028c76cc975073af485802",
+                "warnings": [],
+                "summary_arithmetic": {
+                  "ff": "ROUNDING_INTERVALS_OVERLAP",
+                  "efficiency": "ROUNDING_INTERVALS_OVERLAP"
+                }
+              }
+            ]
+          }
+        ],
+        "duplicate_curve_groups": [],
+        "unique_curves": 1,
+        "new_simulation_executed": false,
+        "physical_validation": "NOT_ESTABLISHED"
+      },
+      "input_files_unchanged": true,
+      "status": "BUNDLED_NUMERICAL_RESULT_VERIFIED_NONZERO_EXIT",
+      "valid": true
+    }
+  ],
+  "operational_stability": "NOT_ESTABLISHED"
+}

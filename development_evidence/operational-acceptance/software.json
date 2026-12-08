@@ -1,0 +1,137 @@
+{
+  "regression": {
+    "candidate_commit": "10602b502a30f25cdb86154d2eb85ede867bc0d0",
+    "checkout_state": "CLEAN",
+    "host": "Windows",
+    "python": "3.12.1",
+    "suites": [
+      {
+        "name": "core",
+        "discovered": 124,
+        "failed": 0,
+        "skipped": 0,
+        "passed": 124,
+        "exit_code": 0
+      },
+      {
+        "name": "G23 and G24",
+        "discovered": 139,
+        "failed": 0,
+        "skipped": 0,
+        "passed": 139,
+        "exit_code": 0
+      },
+      {
+        "name": "D7 and D8",
+        "discovered": 35,
+        "failed": 0,
+        "skipped": 0,
+        "passed": 35,
+        "exit_code": 0
+      },
+      {
+        "name": "Paper II",
+        "discovered": 184,
+        "failed": 0,
+        "skipped": 0,
+        "passed": 184,
+        "exit_code": 0
+      },
+      {
+        "name": "D12",
+        "discovered": 28,
+        "failed": 0,
+        "skipped": 0,
+        "passed": 28,
+        "exit_code": 0
+      },
+      {
+        "name": "HASABO",
+        "discovered": 5,
+        "failed": 0,
+        "skipped": 0,
+        "passed": 5,
+        "exit_code": 0
+      },
+      {
+        "name": "V8",
+        "discovered": 63,
+        "failed": 0,
+        "skipped": 0,
+        "passed": 63,
+        "exit_code": 0
+      }
+    ],
+    "totals": {
+      "discovered": 578,
+      "passed": 578,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "windows": {
+    "schema": 1,
+    "created_utc": "2026-12-08T16:51:03.697025+00:00",
+    "host_os": "Windows",
+    "host_is_windows": true,
+    "python_version": "3.12.1",
+    "git": {
+      "name": "git_commit",
+      "status": "PASS",
+      "exit_code": 0,
+      "details": "Logs omitted to reduce accidental secret disclosure"
+    },
+    "source_revision": "10602b502a30f25cdb86154d2eb85ede867bc0d0",
+    "checkout_state": "CLEAN",
+    "checks": [
+      {
+        "name": "agent_council_tests",
+        "status": "PASS",
+        "exit_code": 0,
+        "details": "Logs omitted to reduce accidental secret disclosure"
+      },
+      {
+        "name": "paper2_synthetic_tests",
+        "status": "PASS",
+        "exit_code": 0,
+        "details": "Logs omitted to reduce accidental secret disclosure"
+      },
+      {
+        "name": "governance_catalog",
+        "status": "PASS",
+        "exit_code": 0,
+        "details": "Logs omitted to reduce accidental secret disclosure"
+      },
+      {
+        "name": "shared_engine_batch",
+        "status": "PASS",
+        "exit_code": 0,
+        "details": "Logs omitted to reduce accidental secret disclosure"
+      },
+      {
+        "name": "simulation_exchange_contract",
+        "status": "PASS",
+        "exit_code": 0,
+        "details": "Logs omitted to reduce accidental secret disclosure"
+      },
+      {
+        "name": "local_research_workbench",
+        "status": "PASS",
+        "exit_code": 0,
+        "details": "Logs omitted to reduce accidental secret disclosure"
+      },
+      {
+        "name": "unified_launcher",
+        "status": "PASS",
+        "exit_code": 0,
+        "details": "Logs omitted to reduce accidental secret disclosure"
+      }
+    ],
+    "synthetic_software_checks_passed": true,
+    "gui_runtime_verified": false,
+    "scientific_validation_verified": false,
+    "agent_runtime_verified": false,
+    "operational_readiness": "NOT_ESTABLISHED",
+    "next_gate": "Human-observed GUI launch, real input integration and scientific evidence audit"
+  }
+}
