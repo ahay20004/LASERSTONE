@@ -1,15 +1,12 @@
 """Private host adapter; no network or automatic scientific approval."""
 from .workflow import inspect, package
-from pathlib import Path
-from tempfile import TemporaryDirectory
-import hashlib
+from .docx_input import read_docx_snapshot
 
 def run(source, reviewer=None, evidence=None, edits=None):
-    source=Path(source)
-    digest=hashlib.sha256(source.read_bytes()).hexdigest()
-    with TemporaryDirectory() as tmp:
-        result=inspect(source, reviewer, evidence) if edits is None else package(source,Path(tmp)/'output.docx',edits,reviewer,evidence)
-    if hashlib.sha256(source.read_bytes()).hexdigest()!=digest:
+    snapshot = read_docx_snapshot(source)
+    result = (inspect(snapshot, reviewer, evidence) if edits is None
+              else package(snapshot, None, edits, reviewer, evidence))
+    if read_docx_snapshot(source) != snapshot:
         raise RuntimeError('source integrity violation')
     return result
 

@@ -10,7 +10,6 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from threading import Thread
-from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -35,12 +34,21 @@ class SilentServer(SimpleHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--chromium', type=Path, required=True)
-    binary = parser.parse_args().chromium.resolve(strict=True)
+    parser.add_argument('--mobile-package', type=Path)
+    args = parser.parse_args()
+    binary = args.chromium.resolve(strict=True)
     with TemporaryDirectory() as directory:
         temp = Path(directory)
         site = temp / 'site'
-        with patch('local_unified_view.TARGET', site):
-            build()
+        if args.mobile_package:
+            from mobile_acceptance import read_package
+
+            _, files = read_package(args.mobile_package)
+            site.mkdir()
+            for name, data in files.items():
+                (site / name).write_bytes(data)
+        else:
+            build(output_dir=site)
         script = (ROOT / 'tests/browser_controls_probe.js').read_text(encoding='utf-8')
         (site / 'probe.html').write_text(
             '<!doctype html><meta charset="utf-8"><iframe width="1200" height="700"></iframe>'

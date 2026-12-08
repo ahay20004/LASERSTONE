@@ -12,8 +12,7 @@ def audit(path):
     d=Document(BytesIO(data))
     return {'sha256':sha256(data).hexdigest(),'paragraphs':len(d.paragraphs),'tables':len(d.tables),'images':len(d.inline_shapes),'equations':len(d.element.xpath('.//m:oMath')),'flags':[{'index':i,'text':p.text} for i,p in enumerate(d.paragraphs) if any(s in p.text.lower() for s in ('to be confirmed','authors to complete','insert version','to be completed'))], 'scientific_validation':'NOT_ESTABLISHED'}
 
-def export(source,destination,edits):
-    if Path(source).resolve()==Path(destination).resolve(): raise ValueError('source must be preserved')
+def revise(source, edits):
     d=Document(BytesIO(read_docx_snapshot(source)))
     seen=set()
     for e in edits:
@@ -25,9 +24,21 @@ def export(source,destination,edits):
         p.runs[0].text=e['replacement']; p.runs[0].font.color.rgb=RGBColor(0,128,0);seen.add(i)
     buffer = BytesIO()
     d.save(buffer)
+    return buffer.getvalue()
+
+
+def write_draft(source, destination, data):
+    if not isinstance(source, bytes) and Path(source).resolve() == Path(destination).resolve():
+        raise ValueError('source must be preserved')
     with Path(destination).open('xb') as stream:
-        stream.write(buffer.getvalue())
-    return audit(destination)
+        stream.write(data)
+
+
+def export(source, destination, edits):
+    data = revise(source, edits)
+    report = audit(data)
+    write_draft(source, destination, data)
+    return report
 
 if __name__=='__main__':
     import argparse

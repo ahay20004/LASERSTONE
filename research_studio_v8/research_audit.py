@@ -1,9 +1,11 @@
 """Structural evidence only; never certifies mathematical or bibliographic validity."""
 import re
 from docx import Document
+from io import BytesIO
+from .docx_input import read_docx_snapshot
 
 def audit_details(path):
- d=Document(path); equations=[]
+ d=Document(BytesIO(read_docx_snapshot(path))); equations=[]
  for i,t in enumerate(d.tables):
   for j,r in enumerate(t.rows):
    if len(r.cells)==2:

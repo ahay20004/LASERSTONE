@@ -1,8 +1,8 @@
 """Read-only local agent inventory. Never reads agent file contents or credentials."""
 from __future__ import annotations
 import json
-import os
 from pathlib import Path
+from stat import S_ISLNK, FILE_ATTRIBUTE_REPARSE_POINT
 
 CANDIDATES = (
     ("project", ".github/agents"),
@@ -16,25 +16,36 @@ CANDIDATES = (
 )
 SUFFIXES = {".md", ".json", ".yaml", ".yml", ".toml"}
 
+def is_redirected(path: Path) -> bool:
+    try:
+        detail = path.lstat()
+    except FileNotFoundError:
+        return False
+    return S_ISLNK(detail.st_mode) or bool(
+        getattr(detail, 'st_file_attributes', 0) & FILE_ATTRIBUTE_REPARSE_POINT)
+
+
 def inventory(root: Path, home: Path | None = None) -> dict:
     root = root.resolve()
     home = (home or Path.home()).resolve()
     entries = []
     for scope, relative in CANDIDATES:
         base = root if scope == "project" else home
-        candidate = base / relative
+        parts = Path(relative).parts
+        candidate = base.joinpath(*parts)
+        if any(is_redirected(base.joinpath(*parts[:end])) for end in range(1, len(parts) + 1)):
+            entries.append({"scope": scope, "location": relative, "kind": "symlink_skipped"})
+            continue
         if not candidate.exists():
             continue
-        # Never follow symlinks, recurse outside configured roots, or read contents.
-        if any((base / Path(*Path(relative).parts[:i])).is_symlink()
-               for i in range(1, len(Path(relative).parts)+1)) or candidate.resolve() != candidate:
+        if candidate.resolve() != candidate:
             entries.append({"scope": scope, "location": relative, "kind": "symlink_skipped"})
             continue
         if candidate.is_file():
             entries.append({"scope": scope, "location": relative, "kind": "configuration_file"})
         elif candidate.is_dir():
             names = sorted(p.name for p in candidate.iterdir()
-                           if p.is_file() and not p.is_symlink() and p.suffix.lower() in SUFFIXES)
+                           if p.suffix.lower() in SUFFIXES and not is_redirected(p) and p.is_file())
             entries.append({"scope": scope, "location": relative,
                             "kind": "configuration_directory", "file_names": names[:100],
                             "truncated": len(names) > 100})

@@ -25,7 +25,8 @@ class WorkbenchTests(unittest.TestCase):
             doc.save(source)
             original = source.read_bytes()
             case = open_case(source)
-            report, audited = process_case(case)
+            with patch('tempfile.mkdtemp', side_effect=AssertionError('Unexpected disk scratch')):
+                report, audited = process_case(case)
             self.assertEqual(report['review_flags'], 1)
             self.assertNotIn('Synthetic manuscript phrase', json.dumps(report))
             audit_reference = audited.record(root / 'receipts')
@@ -33,7 +34,8 @@ class WorkbenchTests(unittest.TestCase):
             changes = [{'index': 0, 'original': 'Synthetic manuscript phrase to be confirmed',
                         'replacement': 'Reviewed synthetic example', 'approved': True}]
             target = root / 'draft.zip'
-            _, draft = process_case(case, destination=target, edits=changes)
+            with patch('tempfile.mkdtemp', side_effect=AssertionError('Unexpected disk scratch')):
+                _, draft = process_case(case, destination=target, edits=changes)
             self.assertEqual(source.read_bytes(), original)
             with ZipFile(target) as output:
                 updated = Document(BytesIO(output.read('manuscript.docx')))

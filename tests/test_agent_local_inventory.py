@@ -1,4 +1,5 @@
 import pathlib
+import os
 import tempfile
 import unittest
 from agent_local_inventory import inventory
@@ -22,7 +23,7 @@ class InventoryTests(unittest.TestCase):
             self.assertNotIn("SECRET_TEST_STRING", str(r))
             self.assertFalse(r["agent_execution_attempted"])
 
-    def test_parent_symlink_skipped(self):
+    def test_parent_redirection_skipped_without_link_privilege(self):
         with tempfile.TemporaryDirectory() as d:
             p = pathlib.Path(d)
             root = p / "root"
@@ -30,13 +31,23 @@ class InventoryTests(unittest.TestCase):
             outside = p / "outside"
             (outside / "agents").mkdir(parents=True)
             (outside / "agents" / "private.md").write_text("secret")
-            try:
-                (root / ".github").symlink_to(outside, target_is_directory=True)
-            except OSError:
-                self.skipTest("Symlinks unavailable")
+            link = root / '.github'
+            if os.name == 'nt':
+                import _winapi
+
+                _winapi.CreateJunction(str(outside), str(link))
+                self.assertTrue(link.is_junction())
+            else:
+                link.symlink_to(outside, target_is_directory=True)
             result = inventory(root, root)
             self.assertNotIn("private.md", str(result))
             self.assertIn("symlink_skipped", str(result))
+
+            real_directory = root / 'agents'
+            real_directory.mkdir()
+            asset = real_directory / 'public.md'
+            asset.write_text('synthetic')
+            self.assertIn('public.md', str(inventory(root, root)))
 
 if __name__ == "__main__":
     unittest.main()

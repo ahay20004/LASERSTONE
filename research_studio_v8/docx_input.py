@@ -9,8 +9,11 @@ MAX_EXPANDED_DOCUMENT = 100_000_000
 
 
 def read_docx_snapshot(path):
-    with Path(path).open('rb') as stream:
-        data = stream.read(MAX_DOCUMENT + 1)
+    if isinstance(path, bytes):
+        data = path
+    else:
+        with Path(path).open('rb') as stream:
+            data = stream.read(MAX_DOCUMENT + 1)
     if not data or len(data) > MAX_DOCUMENT:
         raise ValueError('Select a DOCX within the local document size limit')
     try:

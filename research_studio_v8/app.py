@@ -2,8 +2,6 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from email.parser import BytesParser
 from email.policy import default
-from pathlib import Path
-from tempfile import TemporaryDirectory
 from html import escape
 import json
 import webbrowser
@@ -54,23 +52,17 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             fields = self.read_form()
-            with TemporaryDirectory() as temporary_directory:
-                root = Path(temporary_directory)
-                source = root / "source.docx"
-                source.write_bytes(fields["source"])
-                reviewer = None
-                if fields.get("reviewer"):
-                    reviewer = root / "reviewer.docx"
-                    reviewer.write_bytes(fields["reviewer"])
-                evidence = json.loads(fields.get("evidence") or b"{}")
-                if fields["action"] == b"export":
-                    edits = json.loads(fields["edits"])
-                    data = package(source, root / "output.docx", edits, reviewer, evidence)
-                    self.send(data, "application/zip")
-                else:
-                    result = inspect(source, reviewer, evidence)
-                    details = escape(json.dumps(result, ensure_ascii=False, indent=2))
-                    self.send(PAGE.replace("</html>", f"<pre>{details}</pre></html>").encode())
+            source = fields["source"]
+            reviewer = fields.get("reviewer")
+            evidence = json.loads(fields.get("evidence") or b"{}")
+            if fields["action"] == b"export":
+                edits = json.loads(fields["edits"])
+                data = package(source, None, edits, reviewer, evidence)
+                self.send(data, "application/zip")
+            else:
+                result = inspect(source, reviewer, evidence)
+                details = escape(json.dumps(result, ensure_ascii=False, indent=2))
+                self.send(PAGE.replace("</html>", f"<pre>{details}</pre></html>").encode())
         except Exception:
             message = "تعذر إتمام الطلب. راجع المستندات والحقول وسجل اعتماد التعديلات."
             self.send(PAGE.replace("</html>", f'<p role="alert">{message}</p></html>').encode(), status=400)

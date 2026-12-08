@@ -592,6 +592,15 @@ def audit_scaps_references(source_paths):
             'physical_validation': 'NOT_ESTABLISHED'}
 
 
+def _scaps_bundled_exit_supported(code, binary_hash, curve_hash):
+    # Corroborated locally on the unchanged 3.3.12 executable, including a quit-only control.
+    return code == 0 or (
+        code == 6
+        and binary_hash == '7b61376cc4456ee6b567c3a727d91e504f883cee837b28c4b2b8a16a249387b7'
+        and curve_hash == '2d576acc71bf044710a0ae59177a63f46d56b94b84028c76cc975073af485802'
+    )
+
+
 def run_scaps_bundled_reference(executable, output_root=None):
     """Execute the installed SCAPS CdTe example and keep results in the active project."""
     if platform.system() != 'Windows':
@@ -620,11 +629,14 @@ def run_scaps_bundled_reference(executable, output_root=None):
     folder.mkdir(parents=True)
     script = folder / 'reference.script'
     result = folder / 'reference.iv'
+    marker = folder / 'completed.txt'
+    nonce = 10000 + uuid.uuid4().int % 90000
     with script.open('x', encoding='mbcs') as stream:
         stream.write('set quitscript.quitSCAPS\nset script_display_mode.fully_suppressed\n'
                      'set errorhandling.toscreen\nload definitionfile example CdTe.def\n'
                      'load actionlistfile actionlist CdTe.act\ncalculate singleshot\n'
-                     f'save results.iv {result}\n')
+                     f'save results.iv {result}\nset scriptvariable.avalue {nonce}\n'
+                     f'save scriptvariables {marker}\n')
     observation = {'scope': 'BUNDLED_SIMULATED_CDTE_CASE', 'input_sha256': hashes,
                    'script_sha256': hashlib.sha256(script.read_bytes()).hexdigest(),
                    'run_directory': str(folder.relative_to(root)), 'physical_validation': 'NOT_ESTABLISHED'}
@@ -635,6 +647,17 @@ def run_scaps_bundled_reference(executable, output_root=None):
         return dict(observation, status='PROCESS_UNAVAILABLE', valid=False,
                     process_error=type(exc).__name__, windows_error=getattr(exc, 'winerror', None))
     observation['exit_code'] = process.returncode
+    try:
+        with marker.open('rb') as stream:
+            marker_bytes = stream.read(65_537)
+    except FileNotFoundError:
+        marker_bytes = b''
+    matches = re.findall(rb'^avalue[ \t]+avalue[ \t]+([0-9]+\.[0-9]+e[+-][0-9]+)[ \t]*\r?$',
+                         marker_bytes, re.MULTILINE | re.IGNORECASE)
+    observation['completion_marker_verified'] = (
+        0 < len(marker_bytes) <= 65_536 and len(matches) == 1 and float(matches[0]) == nonce)
+    if observation['completion_marker_verified']:
+        observation['completion_marker_sha256'] = hashlib.sha256(marker_bytes).hexdigest()
     if not result.is_file():
         return dict(observation, status='OUTPUT_MISSING', valid=False)
     try:
@@ -644,13 +667,19 @@ def run_scaps_bundled_reference(executable, output_root=None):
     observation['input_files_unchanged'] = all(
         hashlib.sha256(asset.read_bytes()).hexdigest() == hashes[name] for name, asset in sources.items()
     )
-    if process.returncode:
-        return dict(observation, status='RESULT_PARSED_PROCESS_EXIT_NONZERO', valid=False)
     runs = observation['reference_audit']['sources'][0]['runs']
-    verified = len(runs) == 1 and not runs[0]['warnings'] and all(
+    verified = observation['completion_marker_verified'] and len(runs) == 1 and not runs[0]['warnings'] and all(
         value == 'ROUNDING_INTERVALS_OVERLAP' for value in runs[0]['summary_arithmetic'].values()
     ) and observation['input_files_unchanged']
-    return dict(observation, status='RESULT_PARSED' if verified else 'RESULT_REVIEW_REQUIRED', valid=verified)
+    if process.returncode and not (verified and _scaps_bundled_exit_supported(
+            process.returncode, hashes['executable'], runs[0]['curve_sha256'])):
+        return dict(observation, status='RESULT_PARSED_PROCESS_EXIT_NONZERO', valid=False)
+    status = 'RESULT_PARSED'
+    if not verified:
+        status = 'RESULT_REVIEW_REQUIRED'
+    elif process.returncode:
+        status = 'BUNDLED_NUMERICAL_RESULT_VERIFIED_NONZERO_EXIT'
+    return dict(observation, status=status, valid=verified)
 
 
 def launch_scaps_gui(executable):

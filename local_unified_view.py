@@ -28,11 +28,15 @@ def checkout_identity(root=ROOT):
     except (OSError, subprocess.SubprocessError):
         return "UNKNOWN", "UNVERIFIED"
 
-def build(*, research_studio_port: int | None = None) -> Path:
+def build(*, research_studio_port: int | None = None,
+          output_dir: Path | None = None, synthetic_only: bool = False) -> Path:
     if research_studio_port is not None and (
         type(research_studio_port) is not int or not 1 <= research_studio_port <= 65535
     ):
         raise ValueError("Invalid local Research Studio port")
+    if synthetic_only and research_studio_port is not None:
+        raise ValueError("Synthetic acceptance excludes the private studio")
+    target = TARGET if output_dir is None else output_dir
     revision, checkout_state = checkout_identity()
 
     report = evaluate_synthetic_case()
@@ -40,10 +44,10 @@ def build(*, research_studio_port: int | None = None) -> Path:
         raise ValueError("Only synthetic input is authorized")
     if not all((SOURCE / p).is_file() for p in ASSETS):
         raise FileNotFoundError("Reviewed preview assets missing")
-    TARGET.mkdir(exist_ok=True)
+    target.mkdir(exist_ok=True)
     for name in ASSETS:
         if name != "index.html":
-            shutil.copyfile(SOURCE / name, TARGET / name)
+            shutil.copyfile(SOURCE / name, target / name)
     html = (SOURCE / "index.html").read_text(encoding="utf-8")
     if html.count("</main>") != 1:
         raise ValueError("Unexpected original UI layout")
@@ -88,8 +92,9 @@ Classification: <strong>{escape(report["output"]["classification"])}</strong></p
     <p dir="ltr" style="font-size:2rem;color:#8ee7eb;font-weight:700">{escape(value)} {escape(displayed["unit"])}</p>
     <details><summary>{details}</summary><p dir="ltr">{escape(str(result["value_si"]))} {escape(result["unit_si"])}</p></details>
     <p><a style="color:#8ee7eb" href="{source}" rel="noopener noreferrer">{reference}</a></p></section>"""
-    actual = evaluate_registered_records()
-    panel += f"""<section class="section" id="registered-pipeline-summary">
+    if not synthetic_only:
+        actual = evaluate_registered_records()
+        panel += f"""<section class="section" id="registered-pipeline-summary">
 <h2>Registered records / السجلات المسجلة</h2>
 <p>Analyzed / تم تحليلها: {actual["analyzed_count"]} / {actual["registered_count"]}</p>
 <p>Complete / اكتمال التحليل: {actual["complete"]}</p>
@@ -97,14 +102,13 @@ Classification: <strong>{escape(report["output"]["classification"])}</strong></p
 Network links / روابط الشبكة: {actual["batch_counts"]["material_network"]}</p>
 <p>HOLD — Screening only / فحص أولي فقط؛ لا اعتماد تجريبي أو إذن بالنشر</p>
 </section>"""
-    panel += f"""<section class="section" id="local-scientific-memory">
+        panel += f"""<section class="section" id="local-scientific-memory">
 <h2>Scientific memory / الذاكرة العلمية</h2>
 <p>Shared batch summary sections / أقسام ملخص الدفعة: {len(actual['summary_sections'])}</p>
 <a href="#registered-pipeline-summary">Open batch summary / فتح ملخص الدفعة</a>
 </section>"""
-    from agent_council import discover, ROLES
-    council_status = discover(ROOT)
-    roles = "".join(f"<li>{escape(role)} — {escape(ROLES[role][0])}</li>" for role in council_status["declared_advisory_roles"])
+    from agent_council import ROLES
+    roles = "".join(f"<li>{escape(role)} — {escape(ROLES[role][0])}</li>" for role in sorted(ROLES))
     panel += f"""<section class="section" id="advisory-council">
 <h2>Advisory council / مجلس الوكلاء الاستشاري</h2>
 <ul>{roles}</ul>
@@ -121,6 +125,8 @@ Network links / روابط الشبكة: {actual["batch_counts"]["material_netwo
                        ('advisory-council', 'Advisory council / المجلس الاستشاري'),
                        ('ls-cei-research', 'Circular economy / الاقتصاد الدائري'),
                        ('local-scientific-memory', 'Scientific memory / الذاكرة العلمية')]
+    if synthetic_only:
+        workspace_links.pop()
     if research_studio_port is not None:
         workspace_links.append(('research-studio-v8', 'Research Studio / الاستوديو البحثي'))
     links = ''.join(f'<li><a href="#{target}">{escape(label)}</a></li>' for target, label in workspace_links)
@@ -289,11 +295,11 @@ Network links / روابط الشبكة: {actual["batch_counts"]["material_netwo
   updateWelcome();
 });
 """
-    (TARGET / "welcome-language.js").write_text(lang_script, encoding="utf-8")
+    (target / "welcome-language.js").write_text(lang_script, encoding="utf-8")
     html = html.replace("</head>", '<script src="./welcome-language.js" defer></script>\n</head>', 1)
     # The original preview remains unchanged. This local output forbids outbound connections.
     html = html.replace("<head>", '<head>\n<meta http-equiv="Content-Security-Policy" content="connect-src \'none\'; form-action \'none\'; object-src \'none\'; base-uri \'self\'">', 1)
-    result = TARGET / ("research_studio.html" if research_studio_port is not None else "index.html")
+    result = target / ("research_studio.html" if research_studio_port is not None else "index.html")
     result.write_text(html, encoding="utf-8")
     return result
 

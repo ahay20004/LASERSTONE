@@ -22,6 +22,10 @@ if /i "%~1"=="--acceptance" (
  %PY% laserstone_windows_acceptance.py
  exit /b
 )
+if /i "%~1"=="--mobile-acceptance" (
+ %PY% mobile_acceptance.py
+ exit /b
+)
 if /i "%~1"=="--engine-audit" (
  %PY% -B engine_execution_audit.py
  exit /b

@@ -4,7 +4,19 @@ import copy
 from pathlib import Path
 import tempfile
 from unittest.mock import patch
-from g23_simulation_exchange_contract import validate_simulation_envelope, inspect_simulator_runtimes
+from g23_simulation_exchange_contract import (
+    _scaps_bundled_exit_supported, inspect_simulator_runtimes, validate_simulation_envelope,
+)
+
+
+class ScapsReferenceExitTests(unittest.TestCase):
+    def test_nonzero_exception_is_limited_to_observed_binary_and_curve(self):
+        binary = '7b61376cc4456ee6b567c3a727d91e504f883cee837b28c4b2b8a16a249387b7'
+        curve = '2d576acc71bf044710a0ae59177a63f46d56b94b84028c76cc975073af485802'
+        self.assertTrue(_scaps_bundled_exit_supported(6, binary, curve))
+        self.assertFalse(_scaps_bundled_exit_supported(7, binary, curve))
+        self.assertFalse(_scaps_bundled_exit_supported(6, 'other', curve))
+        self.assertFalse(_scaps_bundled_exit_supported(6, binary, 'other'))
 
 
 class SimulationExchangeTests(unittest.TestCase):

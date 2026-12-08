@@ -5,7 +5,6 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
-from tempfile import TemporaryDirectory
 
 from editorial_case import intake
 from g23_simulation_exchange_contract import audit_scaps_references, review_matlab_exchange
@@ -69,26 +68,22 @@ def process_case(case, *, destination=None, edits=None):
     digest = sha256(data).hexdigest()
     if digest != case.source_sha256:
         raise ValueError('Source changed since intake. Open it again for review')
-    with TemporaryDirectory(prefix='laserstone-private-') as scratch:
-        source = Path(scratch) / 'source.docx'
-        source.write_bytes(data)
-        if destination is None:
-            result = inspect(source)
-            manuscript = result['manuscript']
-            summary = {key: manuscript[key] for key in ('paragraphs', 'tables', 'images', 'equations')}
-            summary['review_flags'] = len(manuscript['flags'])
-            return summary, Evidence('MANUSCRIPT_AUDIT', 'REVIEW_REQUIRED', (digest,))
-        destination = Path(destination)
-        if destination.suffix.casefold() != '.zip' or not isinstance(edits, list) or not edits:
-            raise ValueError('Select a new ZIP destination and a nonempty approved edit list')
-        if any(not isinstance(item, dict) or not all(isinstance(item.get(key), str)
-               for key in ('original', 'replacement')) for item in edits):
-            raise ValueError('Each edit needs original and replacement text')
-        draft = package(source, Path(scratch) / 'output.docx', edits)
-        with destination.open('xb') as stream:
-            stream.write(draft)
-        return {'approved_edit_count': len(edits)}, Evidence(
-            'MANUSCRIPT_DRAFT', 'DRAFT_EXPORTED', (digest, sha256(draft).hexdigest()))
+    if destination is None:
+        manuscript = inspect(data)['manuscript']
+        summary = {key: manuscript[key] for key in ('paragraphs', 'tables', 'images', 'equations')}
+        summary['review_flags'] = len(manuscript['flags'])
+        return summary, Evidence('MANUSCRIPT_AUDIT', 'REVIEW_REQUIRED', (digest,))
+    destination = Path(destination)
+    if destination.suffix.casefold() != '.zip' or not isinstance(edits, list) or not edits:
+        raise ValueError('Select a new ZIP destination and a nonempty approved edit list')
+    if any(not isinstance(item, dict) or not all(isinstance(item.get(key), str)
+           for key in ('original', 'replacement')) for item in edits):
+        raise ValueError('Each edit needs original and replacement text')
+    draft = package(data, None, edits)
+    with destination.open('xb') as stream:
+        stream.write(draft)
+    return {'approved_edit_count': len(edits)}, Evidence(
+        'MANUSCRIPT_DRAFT', 'DRAFT_EXPORTED', (digest, sha256(draft).hexdigest()))
 
 
 def review_scaps(source):

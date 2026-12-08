@@ -2,6 +2,8 @@
 import re, unicodedata, hashlib, json
 from collections import Counter
 from docx import Document
+from io import BytesIO
+from .docx_input import read_docx_snapshot
 NAME=r'[^\W\d_]+(?:[-’\'][^\W\d_]+)*'
 YEAR=r'(?:19|20)\d{2}[a-z]?'
 def norm(s):
@@ -33,4 +35,4 @@ def trace(claim, sources, decision):
  if decision not in ('REVIEW_REQUIRED','BLOCKED','CALCULATION_ONLY'): raise ValueError('unsupported decision')
  record={'claim':claim,'sources':list(sources),'decision':decision}; record['sha256']=hashlib.sha256(json.dumps(record,sort_keys=True,ensure_ascii=False).encode()).hexdigest(); return record
 def inspect_advanced(path):
- d=Document(path); p=[x.text.strip() for x in d.paragraphs]; i=next((i for i,x in enumerate(p) if re.fullmatch(r'(?:\d+\.?\s+)?References',x,re.I)),len(p)); refs=[x for x in p[i+1:] if x]; return {'author_year':author_year(' '.join(p[:i]),refs),'metadata':metadata(refs),'decision':'REVIEW_REQUIRED'}
+ d=Document(BytesIO(read_docx_snapshot(path))); p=[x.text.strip() for x in d.paragraphs]; i=next((i for i,x in enumerate(p) if re.fullmatch(r'(?:\d+\.?\s+)?References',x,re.I)),len(p)); refs=[x for x in p[i+1:] if x]; return {'author_year':author_year(' '.join(p[:i]),refs),'metadata':metadata(refs),'decision':'REVIEW_REQUIRED'}
