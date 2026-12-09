@@ -110,14 +110,31 @@ def review_raman(source, input_kind):
     return outcome, Evidence('RAMAN_REFERENCE', 'SAMPLED_PEAK_COMPARED', (outcome['sha256'],))
 
 
+def _raman_pair_bytes(result):
+    return json.dumps(result, sort_keys=True, separators=(',', ':'), allow_nan=False).encode('ascii')
+
+
 def review_raman_pair(reference, subject, **options):
     """Bind both inputs and the exact comparison to a local evidence receipt."""
     from projects.raman.compare import compare_spectra
 
     result = compare_spectra(reference, subject, **options)
-    encoded = json.dumps(result, sort_keys=True, separators=(',', ':'), allow_nan=False).encode('ascii')
+    encoded = _raman_pair_bytes(result)
     hashes = tuple(result['source'][name]['sha256'] for name in ('reference', 'subject'))
     return result, Evidence('RAMAN_PAIR', 'DESCRIPTIVE_COMPARISON', (*hashes, sha256(encoded).hexdigest()))
+
+
+def save_raman_pair_result(result, receipt, destination):
+    """Write the reviewed result to a new, explicitly selected JSON file."""
+    destination = Path(destination)
+    if destination.suffix.casefold() != '.json':
+        raise ValueError('Select a new JSON destination')
+    data = _raman_pair_bytes(result)
+    if (receipt.kind != 'RAMAN_PAIR' or receipt.status != 'DESCRIPTIVE_COMPARISON'
+            or len(receipt.hashes) != 3 or sha256(data).hexdigest() != receipt.hashes[2]):
+        raise ValueError('Comparison differs from its reviewed result')
+    with destination.open('xb') as stream:
+        stream.write(data)
 
 
 def list_memory(folder=MEMORY):

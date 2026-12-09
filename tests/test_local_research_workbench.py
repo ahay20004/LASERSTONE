@@ -1,5 +1,6 @@
 from io import BytesIO
 from dataclasses import replace
+from hashlib import sha256
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -11,7 +12,10 @@ from docx import Document
 
 from g23_simulation_exchange_contract import _read_json, _write_json, export_matlab_request
 from council_workspace import CouncilWorkspace
-from local_research_workbench import list_memory, open_case, process_case, review_matlab, review_raman_pair, review_scaps
+from local_research_workbench import (
+    list_memory, open_case, process_case, review_matlab, review_raman_pair, review_scaps,
+    save_raman_pair_result,
+)
 from research_studio_v8.docx_input import read_docx_snapshot
 import test_g23_simulation_exchange_contract as fixtures
 
@@ -36,6 +40,14 @@ class WorkbenchTests(unittest.TestCase):
             saved, = folder.iterdir()
             self.assertNotIn('private-name', saved.read_text())
             self.assertNotIn('matched_union_fraction', saved.read_text())
+            exported = root / 'comparison.json'
+            save_raman_pair_result(result, evidence, exported)
+            self.assertEqual(json.loads(exported.read_bytes()), result)
+            self.assertEqual(sha256(exported.read_bytes()).hexdigest(), evidence.hashes[2])
+            with self.assertRaises(FileExistsError):
+                save_raman_pair_result(result, evidence, exported)
+            with self.assertRaises(ValueError):
+                save_raman_pair_result(dict(result, matched_peak_count=99), evidence, root / 'changed.json')
             council = CouncilWorkspace()
             council.convene({'id': 'LS-RAMAN-01', 'summary': 'Compare synthetic spectra', 'specialties': ['physics']})
             with patch('local_research_workbench.list_memory', return_value=list_memory(folder)):

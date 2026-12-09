@@ -8,7 +8,7 @@ from tkinter import filedialog, messagebox, ttk
 
 from local_research_workbench import (
     PROJECT_IDS, list_memory, open_case, process_case, review_matlab, review_raman,
-    review_raman_pair, review_scaps,
+    review_raman_pair, review_scaps, save_raman_pair_result,
 )
 from projects.raman.compare import ORIGINS
 
@@ -22,6 +22,7 @@ def open_workbench(parent, *, project_id=None):
     window.minsize(620, 440)
     case = None
     receipt = None
+    compared_pair = None
     results = tk.Text(window, height=16, wrap='word', state='disabled')
     current = tk.StringVar(value='Select a DOCX or saved simulation | اختر مخطوطة أو ملف محاكاة محفوظًا')
     project = tk.StringVar(value=project_id or 'General')
@@ -34,11 +35,14 @@ def open_workbench(parent, *, project_id=None):
         results.configure(state='disabled')
 
     def perform(operation):
-        nonlocal receipt
+        nonlocal receipt, compared_pair
         receipt = None
+        compared_pair = None
         try:
             summary, receipt = operation()
             receipt = replace(receipt, project_id=None if project.get() == 'General' else project.get())
+            if receipt.kind == 'RAMAN_PAIR':
+                compared_pair = summary, receipt
             current.set(f'{receipt.kind} · {receipt.status}')
             show(summary)
         except (OSError, ValueError, ArithmeticError, RuntimeError, ImportError, KeyError, TypeError):
@@ -144,6 +148,20 @@ def open_workbench(parent, *, project_id=None):
             row=5, column=0, columnspan=3, sticky='w', pady=8)
         pair.grab_set()
 
+    def export_pair():
+        if compared_pair is None:
+            messagebox.showinfo('Raman', 'Compare two spectra first | قارن طيفين أولًا', parent=window)
+            return
+        destination = filedialog.asksaveasfilename(
+            parent=window, defaultextension='.json', filetypes=[('Comparison JSON', '*.json')])
+        if destination:
+            try:
+                result, pair_receipt = compared_pair
+                save_raman_pair_result(result, pair_receipt, destination)
+                current.set('Comparison exported | حُفظت نتيجة المقارنة')
+            except (OSError, ValueError):
+                current.set('Comparison export failed | تعذّر حفظ نتيجة المقارنة')
+
     def archive():
         if receipt is None:
             messagebox.showinfo('Evidence', 'Run an audit first | نفّذ فحصًا أولًا', parent=window)
@@ -178,6 +196,7 @@ def open_workbench(parent, *, project_id=None):
         ('Save and copy evidence | حفظ الدليل ونسخ مرجعه', archive),
         ('Scientific memory | الذاكرة العلمية', memory),
         ('Compare Raman pair | مقارنة طيفين', raman_pair),
+        ('Export Raman comparison | تصدير نتيجة المقارنة', export_pair),
     )):
         ttk.Button(navigation, text=label, command=action).grid(
             row=index // 2, column=index % 2, sticky='ew', padx=5, pady=4)
