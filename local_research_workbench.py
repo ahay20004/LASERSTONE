@@ -19,6 +19,7 @@ EVIDENCE_STATES = {
     'SCAPS_SAVED': ('NUMERICAL_MATCH', 'REVIEW_REQUIRED'),
     'MATLAB_SAVED': ('BENCHMARK_MATCH_ONLY', 'BLOCKED'),
     'RAMAN_REFERENCE': ('SAMPLED_PEAK_COMPARED',),
+    'RAMAN_PAIR': ('DESCRIPTIVE_COMPARISON',),
 }
 
 
@@ -107,6 +108,16 @@ def review_raman(source, input_kind):
 
     outcome = inspect_spectrum(source, input_kind=input_kind)
     return outcome, Evidence('RAMAN_REFERENCE', 'SAMPLED_PEAK_COMPARED', (outcome['sha256'],))
+
+
+def review_raman_pair(reference, subject, **options):
+    """Bind both inputs and the exact comparison to a local evidence receipt."""
+    from projects.raman.compare import compare_spectra
+
+    result = compare_spectra(reference, subject, **options)
+    encoded = json.dumps(result, sort_keys=True, separators=(',', ':'), allow_nan=False).encode('ascii')
+    hashes = tuple(result['source'][name]['sha256'] for name in ('reference', 'subject'))
+    return result, Evidence('RAMAN_PAIR', 'DESCRIPTIVE_COMPARISON', (*hashes, sha256(encoded).hexdigest()))
 
 
 def list_memory(folder=MEMORY):

@@ -16,6 +16,8 @@ The public silicon comparison establishes reproducible sample-maximum extraction
 
 ## Reusable local pair comparison
 
+On Windows, open the Council, enter LS-RAMAN-01 and choose **Compare Raman pair** in the research workbench. Select both text files, declare both origins, and enter the peak tolerance and minimum height. Use **Save and copy evidence** to create a digest-only receipt that the local Council can resolve. The receipt binds both input hashes and the comparison settings and results. The optional guarded height ratio remains available through the command line.
+
 Run `python -m projects.raman.compare REFERENCE.txt SUBJECT.txt --reference-kind SYNTHETIC --subject-kind SYNTHETIC --tolerance 6 --minimum-height 0.1` from the project root, selecting the actual origin for each input. The values shown here are example parameters for synthetic data. Both files must use the same Raman-shift grid in cm⁻¹, with one numeric shift and intensity per row, as in the silicon reference scanner. Ascending and descending files are accepted. The comparator keeps the observed axis fixed and never preprocesses, resamples, or shifts a trace.
 
 The report includes the directional matched fraction, the symmetric matched-union fraction, and the full-spectrum cosine on the fixed grid. A peak is a unique interior sample strictly higher than both neighbors and at or above the specified height. Matches are one-to-one within the stated tolerance. The symmetric score penalizes extra peaks. All fractions describe the two supplied traces. Empty or undefined comparisons report `null` rather than a score of zero.

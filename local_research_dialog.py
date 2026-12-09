@@ -6,7 +6,11 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from local_research_workbench import PROJECT_IDS, list_memory, open_case, process_case, review_matlab, review_raman, review_scaps
+from local_research_workbench import (
+    PROJECT_IDS, list_memory, open_case, process_case, review_matlab, review_raman,
+    review_raman_pair, review_scaps,
+)
+from projects.raman.compare import ORIGINS
 
 
 def open_workbench(parent, *, project_id=None):
@@ -37,7 +41,7 @@ def open_workbench(parent, *, project_id=None):
             receipt = replace(receipt, project_id=None if project.get() == 'General' else project.get())
             current.set(f'{receipt.kind} · {receipt.status}')
             show(summary)
-        except (OSError, ValueError, RuntimeError, ImportError, KeyError, TypeError):
+        except (OSError, ValueError, ArithmeticError, RuntimeError, ImportError, KeyError, TypeError):
             current.set('Review required | يلزم التحقق من الملف أو المدخلات')
             show({'status': 'REVIEW_REQUIRED'})
 
@@ -96,6 +100,50 @@ def open_workbench(parent, *, project_id=None):
         if selected:
             perform(lambda: review_raman(selected, origin.get()))
 
+    def raman_pair():
+        pair = tk.Toplevel(window)
+        pair.title('Compare Raman pair | مقارنة طيفين')
+        pair.transient(window)
+        frame = ttk.Frame(pair, padding=12)
+        frame.pack(fill='both', expand=True)
+        frame.columnconfigure(1, weight=1)
+        ttk.Label(frame, text='Use the same calibrated grid | استخدم شبكة إزاحة معايرة مشتركة').grid(
+            row=0, column=0, columnspan=3, sticky='w')
+        paths = [tk.StringVar(pair), tk.StringVar(pair)]
+        kinds = [tk.StringVar(pair), tk.StringVar(pair)]
+
+        def choose(path):
+            chosen = filedialog.askopenfilename(parent=pair, filetypes=[('Raman shift and intensity', '*.txt')])
+            if chosen:
+                path.set(chosen)
+
+        for row, (label, path, kind) in enumerate(zip(
+                ('Reference | المرجع', 'Subject | الطيف المقارن'), paths, kinds), start=1):
+            ttk.Button(frame, text=label, command=lambda p=path: choose(p)).grid(row=row, column=0, sticky='ew')
+            ttk.Entry(frame, textvariable=path, state='readonly', width=35).grid(row=row, column=1, sticky='ew')
+            ttk.Combobox(frame, textvariable=kind, values=ORIGINS, state='readonly', width=29).grid(
+                row=row, column=2, sticky='ew')
+        tolerance = tk.StringVar(pair)
+        minimum = tk.StringVar(pair)
+        for row, (label, value) in enumerate((
+                ('Peak tolerance (cm⁻¹) | سماحية القمم', tolerance),
+                ('Minimum peak height | أقل ارتفاع للقمة', minimum)), start=3):
+            ttk.Label(frame, text=label).grid(row=row, column=0, sticky='w')
+            ttk.Entry(frame, textvariable=value).grid(row=row, column=1, sticky='ew')
+
+        def compare():
+            perform(lambda: review_raman_pair(
+                paths[0].get(), paths[1].get(), reference_kind=kinds[0].get(), subject_kind=kinds[1].get(),
+                tolerance=tolerance.get(), minimum_height=minimum.get()))
+            if receipt is not None:
+                pair.destroy()
+            else:
+                messagebox.showinfo('Raman', 'Check the files and parameters | تحقق من الملفات والمعاملات', parent=pair)
+
+        ttk.Button(frame, text='Run comparison | شغّل المقارنة', command=compare).grid(
+            row=5, column=0, columnspan=3, sticky='w', pady=8)
+        pair.grab_set()
+
     def archive():
         if receipt is None:
             messagebox.showinfo('Evidence', 'Run an audit first | نفّذ فحصًا أولًا', parent=window)
@@ -129,6 +177,7 @@ def open_workbench(parent, *, project_id=None):
         ('Compare Raman reference | مقارنة مرجع رامان', raman),
         ('Save and copy evidence | حفظ الدليل ونسخ مرجعه', archive),
         ('Scientific memory | الذاكرة العلمية', memory),
+        ('Compare Raman pair | مقارنة طيفين', raman_pair),
     )):
         ttk.Button(navigation, text=label, command=action).grid(
             row=index // 2, column=index % 2, sticky='ew', padx=5, pady=4)

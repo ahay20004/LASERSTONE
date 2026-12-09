@@ -1,4 +1,5 @@
 from io import BytesIO
+from dataclasses import replace
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,12 +11,38 @@ from docx import Document
 
 from g23_simulation_exchange_contract import _read_json, _write_json, export_matlab_request
 from council_workspace import CouncilWorkspace
-from local_research_workbench import list_memory, open_case, process_case, review_matlab, review_scaps
+from local_research_workbench import list_memory, open_case, process_case, review_matlab, review_raman_pair, review_scaps
 from research_studio_v8.docx_input import read_docx_snapshot
 import test_g23_simulation_exchange_contract as fixtures
 
 
 class WorkbenchTests(unittest.TestCase):
+    def test_raman_pair_receipt_binds_settings_and_resolves_in_council(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            left, right = root / 'reference-private-name.txt', root / 'subject-private-name.txt'
+            left.write_text('100 0\n101 3\n102 0\n103 0\n104 0\n', encoding='utf-8')
+            right.write_text('100 0\n101 3\n102 0\n103 2\n104 0\n', encoding='utf-8')
+            settings = dict(reference_kind='SYNTHETIC', subject_kind='SYNTHETIC', minimum_height='1')
+            result, evidence = review_raman_pair(left, right, tolerance='1', **settings)
+            self.assertEqual(result['directional_fraction'], 1)
+            self.assertEqual(result['matched_union_fraction'], .5)
+            self.assertEqual(result['project_independent_physical_validation'], 'NOT_ESTABLISHED')
+            _, other = review_raman_pair(left, right, tolerance='2', **settings)
+            self.assertEqual(evidence.hashes[:2], other.hashes[:2])
+            self.assertNotEqual(evidence.hashes[2], other.hashes[2])
+            folder = root / 'receipts'
+            ref = replace(evidence, project_id='LS-RAMAN-01').record(folder)
+            saved, = folder.iterdir()
+            self.assertNotIn('private-name', saved.read_text())
+            self.assertNotIn('matched_union_fraction', saved.read_text())
+            council = CouncilWorkspace()
+            council.convene({'id': 'LS-RAMAN-01', 'summary': 'Compare synthetic spectra', 'specialties': ['physics']})
+            with patch('local_research_workbench.list_memory', return_value=list_memory(folder)):
+                state = council.submit_review(
+                    {'reviewer': 'physics', 'position': 'revise', 'reason': 'Synthetic only', 'evidence': [ref]})
+            self.assertFalse(state['execution_authorized'])
+
     def test_review_export_preserves_source_and_receipts_store_no_document_text(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
