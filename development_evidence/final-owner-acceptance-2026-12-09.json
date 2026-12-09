@@ -1,0 +1,192 @@
+{
+  "candidate": "a80665ab1081ba3ba4167bbe2e116b901599a0ed",
+  "baseline": "237bc0c06fc98a5be4f969a48f7364a6983a71c7",
+  "tests": {
+    "candidate": "a80665ab1081ba3ba4167bbe2e116b901599a0ed",
+    "groups": [
+      {
+        "name": "owner",
+        "tests": 4,
+        "skipped": 0,
+        "exit": 0
+      },
+      {
+        "name": "council",
+        "tests": 5,
+        "skipped": 0,
+        "exit": 0
+      },
+      {
+        "name": "workbench",
+        "tests": 4,
+        "skipped": 0,
+        "exit": 0
+      },
+      {
+        "name": "mobile",
+        "tests": 2,
+        "skipped": 0,
+        "exit": 0
+      },
+      {
+        "name": "raman",
+        "tests": 6,
+        "skipped": 0,
+        "exit": 0
+      },
+      {
+        "name": "V8 HTTP",
+        "tests": 7,
+        "skipped": 0,
+        "exit": 0
+      }
+    ],
+    "total": 28
+  },
+  "handoff": {
+    "source_revision": "a80665ab1081ba3ba4167bbe2e116b901599a0ed",
+    "candidate_scope": "LOCAL_OWNER_ACCEPTANCE_HANDOFF",
+    "windows": {
+      "launcher": "run_laserstone_unified_windows.bat",
+      "browser": "laserstone_unified_local/index.html"
+    },
+    "android": {
+      "archive": "workstation_acceptance/android-synthetic-a80665ab1081-294ee7993b9446848fadcd6cf0ddb666.zip",
+      "sha256": "0f0cd3016ac15ea67a225f4223db28607b59d4a6a3d1375e000a4d4da961eef1",
+      "assets": 6,
+      "physical_device_verified": false
+    },
+    "research_studio": {
+      "loopback": true,
+      "no_store": true,
+      "foreign_origin_denied": true,
+      "owner_authenticated": false
+    },
+    "council_session": {
+      "replay": true,
+      "altered_authority_denied": true,
+      "human_decision": "PENDING"
+    },
+    "synthetic_model": {
+      "status": "NOT_REQUESTED",
+      "research_data_sent": false
+    },
+    "batch": {
+      "records": {
+        "supplied": 7,
+        "ranked": 7
+      },
+      "registered": 57,
+      "observed_in_batch": 53
+    },
+    "manual_gates": [
+      "owner_identity",
+      "private_phone_route",
+      "external_agent_provenance",
+      "human_windows_acceptance",
+      "physical_android",
+      "licensed_matlab"
+    ],
+    "private_owner_url": null,
+    "publication_authorized": false
+  },
+  "handoff_file": "workstation_acceptance/owner-acceptance-47163c6898004bdc834312c25c988834.json",
+  "android_desktop_chromium": [
+    {
+      "width": 1200,
+      "activated_links": 38,
+      "exercised_controls": 31
+    },
+    {
+      "width": 390,
+      "activated_links": 38,
+      "exercised_controls": 31
+    }
+  ],
+  "local_model_actual": {
+    "scope": "SYNTHETIC_LOCAL_MODEL_ACCEPTANCE",
+    "provider": "OLLAMA_LOOPBACK",
+    "research_data_sent": false,
+    "outbound_destination": "127.0.0.1",
+    "owner_authenticated": false,
+    "scientific_validation": false,
+    "execution_authorized": false,
+    "turns": [],
+    "status": "LOCAL_MODEL_SERVICE_UNAVAILABLE",
+    "native_button": true,
+    "fixture_tag_supplied": true,
+    "verified_model_generation": false
+  },
+  "host_discovery": {
+    "Matlab": [],
+    "MatlabUninstallCount": 0,
+    "PathTools": [],
+    "ScapsPath": "C:/Program Files (x86)/Scaps3312/scaps3312.exe",
+    "ScapsSha256": "7b61376cc4456ee6b567c3a727d91e504f883cee837b28c4b2b8a16a249387b7",
+    "CodeIntegrity": [
+      {
+        "Id": 3077,
+        "Record": 56290,
+        "Fields": {
+          "Status": "0xc0e90002",
+          "PolicyName": "VerifiedAndReputableDesktop",
+          "OriginalFileName": "scaps3312.exe"
+        }
+      },
+      {
+        "Id": 3033,
+        "Record": 56288,
+        "Fields": {
+          "FileNameBuffer": "scaps3312.exe",
+          "ProcessNameBuffer": "python.exe",
+          "Status": "3236495362"
+        }
+      },
+      {
+        "Id": 3077,
+        "Record": 56286,
+        "Fields": {
+          "Status": "0xc0e90002",
+          "PolicyName": "VerifiedAndReputableDesktop",
+          "OriginalFileName": "scaps3312.exe"
+        }
+      },
+      {
+        "Id": 3033,
+        "Record": 56284,
+        "Fields": {
+          "FileNameBuffer": "scaps3312.exe",
+          "ProcessNameBuffer": "python.exe",
+          "Status": "3236495362"
+        }
+      }
+    ],
+    "StandardModelPortListeners": 0,
+    "PortableDevices": 0
+  },
+  "scaps_authenticode": {
+    "status": "NotSigned",
+    "signer_present": false
+  },
+  "scaps_execution_not_repeated": true,
+  "history": {
+    "previous_classification": {
+      "MATCHES_HISTORICAL_CONTENT": 131,
+      "PRESENT_WITH_DIFFERENT_CONTENT": 11,
+      "NEW_OR_RECOVERED_FROM_OTHER_SOURCE": 2,
+      "HISTORICAL_ONLY": 11
+    },
+    "folder_count": 12,
+    "archive_index_count": 31,
+    "current_historical_family_name_matches": 144,
+    "historical_only_disposition_count": 11
+  },
+  "research": {
+    "checkpoint_artifacts_verified": 9,
+    "existing_session_replay": true,
+    "council_reviews": 4,
+    "human_decision": "PENDING",
+    "publication": "HOLD",
+    "manuscript_unmodified": true
+  }
+}
