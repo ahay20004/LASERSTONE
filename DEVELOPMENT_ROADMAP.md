@@ -60,3 +60,7 @@ Resume on `integration/unified-development` from the documentation commit that r
 - The comparative workflow, calibrated-axis requirement and input guards are documented in [the Raman project README](projects/raman/README.md). Use the retained 266-test evidence and synthetic CLI check for the comparator. Use the original operational evidence for the broader product acceptance scope.
 - The final working manuscript, council record, digest-only memory receipt and checkpoint manifest remain in the local ignored research workbench. The publication recommendation is **HOLD** and the human Council decision is pending.
 - Reopen the Raman research gate when authorized original instrument exports, acquisition and calibration records, and independently sampled batches are available. Resume composition or oxidation claims only when an appropriate independent reference assay is available. Keep the remaining owner, device and simulator gates above in their recorded states.
+
+## Local development package, 2026-12-09
+
+The native Raman pair workflow at `5e8a068` connects the tested comparator to the project workbench and Council memory. Resume from the documentation commit accompanying the [ten-workstream report](OVERNIGHT_DEVELOPMENT_REPORT.md). The new regression and workstation evidence applies to that candidate. Owner identity, trusted external agents, human Windows acceptance, physical Android, licensed MATLAB and project-specific physical validation remain open.

@@ -1,0 +1,241 @@
+{
+  "candidate": "5e8a0680f0f3005a8b31a661b718c5d38608c72e",
+  "baseline": "49559adac0b30cf40a7df039787231b570d7a4d2",
+  "regression": {
+    "candidate": "5e8a0680f0f3005a8b31a661b718c5d38608c72e",
+    "python": "3.12.1",
+    "tests": 582,
+    "skipped": 0,
+    "suites": [
+      {
+        "name": "core",
+        "tests": 128,
+        "skipped": 0,
+        "exit_code": 0
+      },
+      {
+        "name": "G23/G24",
+        "tests": 139,
+        "skipped": 0,
+        "exit_code": 0
+      },
+      {
+        "name": "D7/D8",
+        "tests": 35,
+        "skipped": 0,
+        "exit_code": 0
+      },
+      {
+        "name": "Paper II",
+        "tests": 184,
+        "skipped": 0,
+        "exit_code": 0
+      },
+      {
+        "name": "D12",
+        "tests": 28,
+        "skipped": 0,
+        "exit_code": 0
+      },
+      {
+        "name": "HASABO",
+        "tests": 5,
+        "skipped": 0,
+        "exit_code": 0
+      },
+      {
+        "name": "V8",
+        "tests": 63,
+        "skipped": 0,
+        "exit_code": 0
+      }
+    ]
+  },
+  "windows_automated": {
+    "schema": 1,
+    "created_utc": "2026-12-09T03:55:46.156391+00:00",
+    "host_os": "Windows",
+    "host_is_windows": true,
+    "python_version": "3.12.1",
+    "git": {
+      "name": "git_commit",
+      "status": "PASS",
+      "exit_code": 0,
+      "details": "Logs omitted to reduce accidental secret disclosure"
+    },
+    "source_revision": "5e8a0680f0f3005a8b31a661b718c5d38608c72e",
+    "checkout_state": "CLEAN",
+    "checks": [
+      {
+        "name": "agent_council_tests",
+        "status": "PASS",
+        "exit_code": 0,
+        "details": "Logs omitted to reduce accidental secret disclosure"
+      },
+      {
+        "name": "paper2_synthetic_tests",
+        "status": "PASS",
+        "exit_code": 0,
+        "details": "Logs omitted to reduce accidental secret disclosure"
+      },
+      {
+        "name": "governance_catalog",
+        "status": "PASS",
+        "exit_code": 0,
+        "details": "Logs omitted to reduce accidental secret disclosure"
+      },
+      {
+        "name": "shared_engine_batch",
+        "status": "PASS",
+        "exit_code": 0,
+        "details": "Logs omitted to reduce accidental secret disclosure"
+      },
+      {
+        "name": "simulation_exchange_contract",
+        "status": "PASS",
+        "exit_code": 0,
+        "details": "Logs omitted to reduce accidental secret disclosure"
+      },
+      {
+        "name": "local_research_workbench",
+        "status": "PASS",
+        "exit_code": 0,
+        "details": "Logs omitted to reduce accidental secret disclosure"
+      },
+      {
+        "name": "unified_launcher",
+        "status": "PASS",
+        "exit_code": 0,
+        "details": "Logs omitted to reduce accidental secret disclosure"
+      }
+    ],
+    "synthetic_software_checks_passed": true,
+    "gui_runtime_verified": false,
+    "scientific_validation_verified": false,
+    "agent_runtime_verified": false,
+    "operational_readiness": "NOT_ESTABLISHED",
+    "next_gate": "Human-observed GUI launch, real input integration and scientific evidence audit"
+  },
+  "native_and_engines": {
+    "native_tk": true,
+    "local_dialogue": true,
+    "raman_comparison": true,
+    "directional": 1,
+    "symmetric": 0.5,
+    "receipt_accepted_by_council": true,
+    "inputs_preserved": true,
+    "receipt_metadata_only": true,
+    "external_agent_verified": false,
+    "human_acceptance": false,
+    "batch": {
+      "records": {
+        "supplied": 7,
+        "ranked": 7
+      },
+      "registry": 57,
+      "invoked": 53,
+      "python_calls": 767,
+      "cross_module_routes": 57,
+      "hub": true,
+      "memory": true
+    },
+    "checkpoint_files_matched": 9,
+    "public_raman": {
+      "points": 10166,
+      "sampled_peak": "520.694",
+      "sha256": "7eb5e56d0ada4bef5e546bd23f041e8bfcba4c2b8e3d7825e276928463a5d4d1",
+      "project_physical_validation": false
+    }
+  },
+  "privacy": {
+    "loopback_only": true,
+    "no_store": true,
+    "rejected": {
+      "unrecognized_route": 400,
+      "foreign_origin": 400
+    },
+    "owner_authenticated": false,
+    "request_fixture": "NO_RESEARCH_DATA"
+  },
+  "mobile": {
+    "archive": "android-synthetic-5e8a0680f0f3-ed51ac9751de498ba857ae7244549ce1.zip",
+    "sha256": "5770c188382a670c6588a133f65675759b8c460d43bb7ebe0e5e68bccde13f77",
+    "manifest": {
+      "scope": "SYNTHETIC_ANDROID_BROWSER_ACCEPTANCE",
+      "source_revision": "5e8a0680f0f3005a8b31a661b718c5d38608c72e",
+      "physical_android_verified": false,
+      "files": {
+        "index.html": "bb2b7b8d5a744593c458cc1529637abd7607ceee9c154bd08d338f8591c2e77e",
+        "style.css": "98a729f930784c56bcf70ba4b38298d6d7490d20ff195be0c60ad1bf3e222615",
+        "i18n.js": "ebcdb8d328db5f20242b5aaa1b153df25b949fcfbca1c1d8053f2cf0de9d2c2e",
+        "icon.svg": "50274df88e701b1c4710f3ff4788e7806e302cf6bc6655a79e50d045619848ce",
+        "manifest.webmanifest": "f2f7c04acab1f0a65f544a0dbe9725eb77021f916954ef4479905ec85bf55e05",
+        "welcome-language.js": "e40b824e6145cc97d710943f6854f37e162b7006ad6d602aed62ab52ddd8a4de"
+      }
+    },
+    "tested_on_physical_android": false
+  },
+  "responsive_desktop_chromium": {
+    "windows": [
+      {
+        "width": 1200,
+        "activated_links": 40,
+        "exercised_controls": 31
+      },
+      {
+        "width": 390,
+        "activated_links": 40,
+        "exercised_controls": 31
+      }
+    ],
+    "mobile": [
+      {
+        "width": 1200,
+        "activated_links": 38,
+        "exercised_controls": 31
+      },
+      {
+        "width": 390,
+        "activated_links": 38,
+        "exercised_controls": 31
+      }
+    ]
+  },
+  "simulators": {
+    "scaps": {
+      "exit_code": 6,
+      "status": "BUNDLED_NUMERICAL_RESULT_VERIFIED_NONZERO_EXIT",
+      "completion_marker_verified": true,
+      "inputs_preserved": true,
+      "curve": {
+        "index": 1,
+        "simulator_version_reported": "3.3.12",
+        "point_count": 39,
+        "curve_sha256": "2d576acc71bf044710a0ae59177a63f46d56b94b84028c76cc975073af485802",
+        "warnings": [],
+        "summary_arithmetic": {
+          "ff": "ROUNDING_INTERVALS_OVERLAP",
+          "efficiency": "ROUNDING_INTERVALS_OVERLAP"
+        }
+      },
+      "long_run_stability": "NOT_ESTABLISHED"
+    },
+    "matlab": {
+      "runtime_discovered": false,
+      "licensed_run": false,
+      "earlier_saved_pairs": 2
+    }
+  },
+  "preserved": {
+    "original_manuscript_digest_matches": true,
+    "local_memory_receipt_digest_matches": true,
+    "publication": "HOLD"
+  },
+  "host_scope": {
+    "matlab_standard_uninstall_entries": 0,
+    "windows_portable_devices": 0,
+    "owner_authenticated": false,
+    "verified_external_agent_runs": 0,
+    "physical_validation": false
+  }
+}
