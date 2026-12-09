@@ -23,6 +23,12 @@ class CouncilWorkspace:
     def snapshot(self):
         return deepcopy(self._record)
 
+    def test_local_model(self, model):
+        """Run a fixed synthetic dialogue without passing the Council session."""
+        from council_local_model import test_synthetic_dialogue
+
+        return test_synthetic_dialogue(model)
+
     def answer(self, question):
         """Answer a supported local question without recording a review or changing a case."""
         topic = QUESTIONS.get(question)

@@ -1,8 +1,9 @@
 """Local human-operated council workspace; no network or execution."""
 import json
+from queue import Empty, Queue
 from threading import Thread
 import tkinter as tk
-from tkinter import ttk, messagebox, filedialog
+from tkinter import ttk, messagebox, filedialog, simpledialog
 from council_workspace import CouncilWorkspace, QUESTIONS
 from agent_council import ROLES
 from city.research_labs import review_saved_scaps
@@ -115,6 +116,36 @@ def open_council():
     ttk.Button(discussion, text="Ask Council | اسأل المجلس", command=ask).pack(side="left")
     ttk.Button(discussion, text="Open LS-RAMAN-01 | افتح مشروع رامان",
                command=lambda: open_workbench(root, project_id="LS-RAMAN-01")).pack(side="left", padx=8)
+
+    def check_model():
+        model = simpledialog.askstring('Local model | النموذج المحلي',
+                                      'Exact installed Ollama tag | وسم النموذج المثبّت', parent=root)
+        if not model:
+            return
+        model_button.state(['disabled'])
+        status.set('Synthetic model check running | جارٍ اختبار النموذج ببيانات اصطناعية')
+        result = Queue()
+
+        def run():
+            try:
+                result.put(workspace.test_local_model(model))
+            except ValueError:
+                result.put({'status': 'INVALID_LOCAL_MODEL_TAG'})
+
+        def poll():
+            try:
+                outcome = result.get_nowait()
+            except Empty:
+                root.after(100, poll)
+                return
+            model_button.state(['!disabled'])
+            perform(lambda: outcome)
+
+        Thread(target=run, daemon=True).start()
+        root.after(100, poll)
+
+    model_button = ttk.Button(discussion, text='Test local model | اختبر نموذجًا محليًا', command=check_model)
+    model_button.pack(side="left")
     governance=ttk.Frame(tabs,padding=12)
     tabs.add(governance,text="Governance | الحوكمة")
     ttk.Label(governance,text="Offline safeguards | ضوابط العمل المحلي").pack(anchor="w")
