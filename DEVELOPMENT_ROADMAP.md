@@ -64,3 +64,5 @@ Resume on `integration/unified-development` from the documentation commit that r
 ## Local development package, 2026-12-09
 
 The native Raman pair workflow at `5e8a068` connects the tested comparator to the project workbench and Council memory. Resume from the documentation commit accompanying the [ten-workstream report](OVERNIGHT_DEVELOPMENT_REPORT.md). The new regression and workstation evidence applies to that candidate. Owner identity, trusted external agents, human Windows acceptance, physical Android, licensed MATLAB and project-specific physical validation remain open.
+
+The subsequent focused candidate `0caafb2` exports verified comparison JSON through the Windows workbench and binds it to the Council receipt. Resume from the evidence commit accompanying the [focused closure report](FOCUSED_OPERATIONAL_CLOSURE_REPORT.md). Review the SCAPS Code Integrity evidence alongside the successful reference run. Keep the owner, provider, device, licensed MATLAB and physical-evidence gates pending their recorded inputs.
