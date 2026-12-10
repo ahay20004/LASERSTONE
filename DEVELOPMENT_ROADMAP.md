@@ -76,3 +76,5 @@ Use `deb63cd` for the live optical workflow, with `local/stability-0ada027` pres
 Use `be7cc3f` for browser Council acceptance. The phone layout supports the synthetic Council workflow. Actual device acceptance and authenticated private project access remain open. [Browser Council evidence](development_evidence/browser-council-2026-12-10.json)
 
 Use `0981592` for the local dialogue and approved operation workflow. Reserve authenticated model calls and Codex approval forwarding for a separately authorized, synthetic provider pilot. [Provider options and approval requirements](SCIENTIFIC_INTELLIGENCE_WORKSPACE.md)
+
+Use fac8711 for the overnight candidate. The Raman project audit and offline approval inspection run inside the existing Council workflow. Author-confirmed indicator definitions, provider authentication, private mobile access and independent experimental validation remain explicit gates. [Overnight delivery](OVERNIGHT_SCIENTIFIC_PRODUCTION_REPORT.md)

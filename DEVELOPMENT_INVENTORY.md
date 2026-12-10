@@ -165,3 +165,5 @@ The [normalized source inventory](development_evidence/cycle-03/historical-capab
 | `unified_research.py` | Preserved V8 overlay. Its local navigation and V8 lifecycle are connected through the current Council and launcher. |
 
 The cycle reused 12 operational modules in the shared batch, registered 7 previously unregistered modules in that path, and removed a shadowed definition from the active registry file. The original registry versions remain in the historical trees and Git. The workbench reuses the original V8 manuscript and simulation processing, with an explicitly saved metadata-only evidence memory and a Council reference check.
+
+On 2026-12-11, all 11 historical-only names matched a saved source fingerprint in the recorded folders or ZIP packages. The runtime trace still observed 53 of 57 registrations and processed seven of seven records. These are source recovery and batch observations. The historical files retain the dispositions above. [Overnight release and inventory evidence](OVERNIGHT_SCIENTIFIC_PRODUCTION_REPORT.md)

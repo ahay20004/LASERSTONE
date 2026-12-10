@@ -1,0 +1,40 @@
+{
+  "date_asia_riyadh": "2026-12-11",
+  "base": "a8e8f02",
+  "source_revision": "fac8711b431af5c461a51ad3cc1d1cec47e07c1b",
+  "word": {
+    "path": "research_workbench/LS-RAMAN-01/final/LS-RAMAN-01.docx",
+    "sha256": "cb797c6f637e7aed25ffbf4b3ad01f84e5ec8a4ece7efef5619bedb7f669efc3",
+    "green_changes": {"replaced_paragraphs": 5, "inserted_paragraphs": 4, "rgb": "008000"},
+    "native_word_pages_rendered_and_inspected": 5,
+    "original_hash_verified": true,
+    "protection_enabled": false,
+    "native_window_observed": true,
+    "project_memory_receipts": 7,
+    "publication": "HOLD"
+  },
+  "software": {
+    "passed": 600, "failed": 0, "skipped": 0,
+    "suites": {"core": 146, "root_science": 174, "paper2": 184, "economy": 28, "hasabo": 5, "v8": 63},
+    "windows_checks_passed": 7,
+    "windows_receipt": "workstation_acceptance/laserstone_acceptance_z7mhqjs1.json",
+    "browser_log": "workstation_acceptance/fac8711-browser.log",
+    "chromium": {
+      "windows_width_css_px": 1200, "windows_links": 46,
+      "phone_fixture_width_css_px": 390, "phone_fixture_links": 41,
+      "prior_controls_exercised_per_view": 31, "optical_calculations": 16,
+      "registered_project_audit": true, "offline_codex_approval_preview": true
+    }
+  },
+  "historical_families": 155,
+  "historical_only_sources_hash_matched": 11,
+  "historical_inventory_and_batch_trace": "workstation_acceptance/overnight-scientific-historical.json",
+  "batch": {"records_ranked": 7, "registered": 57, "observed": 53, "unregistered_calls": 0},
+  "raman_real_artifact_reconciliation": {"digitized_points": 423, "tied_pairs": 6, "strict_candidate_passes": 0,
+    "physical_validation": false},
+  "remote_provider_activated": false,
+  "private_phone_activated": false,
+  "physical_device_tested": false,
+  "simulator_licenses_or_policies_changed": false,
+  "external_publication": false
+}
