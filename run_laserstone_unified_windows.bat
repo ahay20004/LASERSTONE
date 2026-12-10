@@ -38,6 +38,14 @@ if /i "%~1"=="--research-studio" (
  %PY% -m research_studio_v8.app
  exit /b
 )
+if /i "%~1"=="--platform" (
+ %PY% -B -m research_studio_v8.app --platform
+ exit /b
+)
+if /i "%~1"=="--synthetic-platform" (
+ %PY% -B -m research_studio_v8.app --synthetic-only
+ exit /b
+)
 if /i "%~1"=="--check" (
  %PY% -m py_compile council_dialog.py council_workspace.py local_unified_view.py local_scientific_bridge.py
  if errorlevel 1 exit /b 1

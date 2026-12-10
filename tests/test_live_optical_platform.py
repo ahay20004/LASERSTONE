@@ -1,0 +1,97 @@
+import json
+from http.client import HTTPConnection
+from threading import Thread
+import unittest
+
+from research_studio_v8.app import create_server
+
+
+class LiveOpticalPlatformTests(unittest.TestCase):
+    HOST = "acceptance.example.ts.net"
+    LOGIN = "owner@example.invalid"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.server = create_server(platform=True, synthetic_only=True, tailnet_access=(cls.HOST, cls.LOGIN))
+        cls.worker = Thread(target=cls.server.serve_forever, daemon=True)
+        cls.worker.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls.worker.join()
+
+    def request(self, path, payload=None, **headers):
+        port = self.server.server_port
+        connection = HTTPConnection("127.0.0.1", port, timeout=5)
+        try:
+            if payload is not None:
+                request_headers = {"Origin": f"http://127.0.0.1:{port}", "Content-Type": "application/json"}
+                request_headers.update(headers)
+                connection.request("POST", path, json.dumps(payload), request_headers)
+            else:
+                connection.request("GET", path, headers=headers)
+            response = connection.getresponse()
+            return response.status, response.read()
+        finally:
+            connection.close()
+
+    def calculation(self, equation="vacuum_frequency", values=None):
+        return {"equation": equation, "values": {"vacuum_wavelength": "620"} if values is None else values,
+                "language": "ar", "revision": self.server.platform_revision}
+
+    def test_registered_engines_compute_changed_inputs_with_units(self):
+        cases = (
+            ("vacuum_frequency", {"vacuum_wavelength": "620"}, 483.53622258, "THz"),
+            ("photon_energy", {"frequency": "600"}, 2.48140062, "eV"),
+            ("photon_energy_wavelength", {"vacuum_wavelength": "620"}, 1.99974514, "eV"),
+            ("linear_cavity_fsr", {"group_index": "2", "cavity_length": "25"}, 0.299792458, "GHz"),
+        )
+        for equation, values, expected, unit in cases:
+            with self.subTest(equation=equation):
+                status, body = self.request("/platform/calculate", self.calculation(equation, values))
+                self.assertEqual(status, 200)
+                result = json.loads(body)
+                self.assertEqual(result["revision"], self.server.platform_revision)
+                self.assertFalse(result["scientific_validation"])
+                self.assertEqual(result["unit"], unit)
+                self.assertAlmostEqual(float(result["value"]), expected, places=7)
+
+    def test_page_and_assets_exclude_private_resources_in_synthetic_mode(self):
+        status, html = self.request("/platform/")
+        self.assertEqual(status, 200)
+        self.assertIn(b"LASERSTONE V1", html)
+        self.assertEqual(html.count(b"data-optical-calculator="), 8)
+        self.assertIn(self.server.platform_revision.encode(), html)
+        self.assertNotIn(b'id="research-studio-v8"', html)
+        self.assertNotIn(b'id="registered-pipeline-summary"', html)
+        self.assertNotIn(b'id="local-scientific-memory"', html)
+        for route in ("/", "/platform/../council_dialog.py", "/research_workbench/"):
+            self.assertEqual(self.request(route)[0], 400)
+        status, script = self.request("/platform/welcome-language.js")
+        self.assertEqual(status, 200)
+        self.assertIn(b"fetch('./calculate'", script)
+
+    def test_invalid_input_and_stale_revision_fail_closed(self):
+        payload = self.calculation()
+        for key, value in (("revision", "stale"), ("equation", "unknown"),
+                           ("values", {"vacuum_wavelength": "0"}),
+                           ("values", {"vacuum_wavelength": "NaN"}),
+                           ("values", {"vacuum_wavelength": "620", "private_file": "x"})):
+            with self.subTest(key=key, value=value):
+                self.assertEqual(self.request("/platform/calculate", dict(payload, **{key: value}))[0], 400)
+        self.assertEqual(self.request("/platform/calculate", payload, Origin="https://foreign.invalid")[0], 400)
+        self.assertEqual(self.request("/platform/calculate", {"data": "0" * 2048})[0], 400)
+
+    def test_tailnet_proxy_only_accepts_configured_identity_and_origin(self):
+        headers = {"Host": self.HOST, "Tailscale-User-Login": self.LOGIN}
+        self.assertEqual(self.request("/platform/", Host=self.HOST)[0], 400)
+        self.assertEqual(self.request("/platform/", Host=self.HOST, **{"Tailscale-User-Login": "other"})[0], 400)
+        self.assertEqual(self.request("/platform/", **headers)[0], 200)
+        self.assertEqual(self.request("/", **headers)[0], 400)
+        self.assertEqual(self.request("/platform/calculate", self.calculation(), **headers)[0], 400)
+        self.assertEqual(self.request("/platform/calculate", self.calculation(),
+                                      Origin=f"https://{self.HOST}", **headers)[0], 200)
+        with self.assertRaises(ValueError):
+            create_server(platform=True, synthetic_only=False, tailnet_access=(self.HOST, self.LOGIN))

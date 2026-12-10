@@ -10,8 +10,8 @@ from city.research_labs import review_saved_scaps
 from local_research_dialog import open_workbench
 
 def open_council():
-    from local_unified_view import build
-    import webbrowser
+    from local_optical_controls import PLATFORM_VERSION
+    from local_unified_view import checkout_identity
     workspace = CouncilWorkspace()
     root = tk.Tk()
     studio_server = None
@@ -22,11 +22,25 @@ def open_council():
     header.pack(fill="x")
     tk.Label(header, text="LASERSTONE™", font=("Segoe UI",22,"bold"), bg="#102b47", fg="#9de5ee").pack(anchor="w")
     tk.Label(header, text="Scientific Advisory Council | مجلس المراجعة العلمية", bg="#102b47", fg="white").pack(anchor="w")
+    revision, state = checkout_identity()
+    tk.Label(header, text=f"{PLATFORM_VERSION} · {revision} · {state}", bg="#102b47", fg="white").pack(anchor="w")
+
+    def browser_server():
+        from research_studio_v8.app import create_server
+
+        nonlocal studio_server
+        if studio_server is None:
+            studio_server = create_server(platform=True)
+            Thread(target=studio_server.serve_forever, daemon=True).start()
+        return studio_server
+
     def open_scientific_view():
         try:
-            if not webbrowser.open(build().as_uri()):
+            from research_studio_v8.app import open_platform
+
+            if not open_platform(browser_server()):
                 raise OSError("Browser could not be opened")
-        except (OSError, ValueError) as exc:
+        except (OSError, ValueError, ImportError) as exc:
             messagebox.showerror("LASERSTONE", str(exc), parent=root)
     def open_economy_studio():
         from projects.circular_economy.interactive_studio import Studio
@@ -34,14 +48,10 @@ def open_council():
         Studio(tk.Toplevel(root))
 
     def open_research_studio():
-        nonlocal studio_server
         try:
-            from research_studio_v8.app import create_server, open_workspace
+            from research_studio_v8.app import open_workspace
 
-            if studio_server is None:
-                studio_server = create_server()
-                Thread(target=studio_server.serve_forever, daemon=True).start()
-            if not open_workspace(studio_server):
+            if not open_workspace(browser_server()):
                 raise OSError("Browser could not be opened")
         except (OSError, ValueError, ImportError) as exc:
             messagebox.showerror("Research Studio | الاستوديو البحثي", str(exc), parent=root)

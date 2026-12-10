@@ -9,6 +9,7 @@ import webbrowser
 from local_scientific_bridge import evaluate_synthetic_case, evaluate_registered_records
 from projects.circular_economy.research_intelligence import inject_panel as inject_economy_panel
 from scientific_workspace import build_workspace
+from local_optical_controls import CASES, CONTROLS_SCRIPT, PLATFORM_VERSION, render_form
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "local_unified_site"
@@ -29,7 +30,8 @@ def checkout_identity(root=ROOT):
         return "UNKNOWN", "UNVERIFIED"
 
 def build(*, research_studio_port: int | None = None,
-          output_dir: Path | None = None, synthetic_only: bool = False) -> Path:
+          output_dir: Path | None = None, synthetic_only: bool = False,
+          live_calculators: bool = False) -> Path:
     if research_studio_port is not None and (
         type(research_studio_port) is not int or not 1 <= research_studio_port <= 65535
     ):
@@ -68,13 +70,9 @@ Classification: <strong>{escape(report["output"]["classification"])}</strong></p
         ("ar","مساحة العمل العلمية","مثال تعليمي محسوب؛ لا يمثل قياسًا تجريبيًا."),
         ("en","Scientific workspace","Calculated educational example; not an experimental measurement."),
     ):
-        cases = (
-            ("vacuum_frequency", {"vacuum_wavelength":{"value":532,"unit":"nm"}}, "THz", "532 nm"),
-            ("photon_energy", {"frequency":{"value":500,"unit":"THz"}}, "eV", "500 THz"),
-            ("photon_energy_wavelength", {"vacuum_wavelength":{"value":532,"unit":"nm"}}, "eV", "532 nm"),
-            ("linear_cavity_fsr", {"group_index":{"value":1.5,"unit":"1"},"cavity_length":{"value":10,"unit":"cm"}}, "GHz", "n_g = 1.5; L = 10 cm"),
-        )
-        for identifier, inputs, unit, input_label in cases:
+        for identifier, (fields, unit) in CASES.items():
+            inputs = {key: {"value": value, "unit": unit} for key, (value, unit) in fields.items()}
+            input_label = " · ".join(f"{value} {unit}" for value, unit in fields.values())
             workspace = build_workspace(identifier, inputs, language=language, output_unit=unit)
             result = workspace["shared_result"]
             card = workspace["knowledge"]
@@ -85,12 +83,14 @@ Classification: <strong>{escape(report["output"]["classification"])}</strong></p
             direction = "rtl" if language == "ar" else "ltr"
             reference = "المصدر العلمي" if language == "ar" else "Scientific reference"
             details = "القيمة الحسابية قبل تقريب العرض" if language == "ar" else "Calculated value before display rounding"
+            form = render_form(identifier, language) if live_calculators else ""
             panel += f"""<section class="section" data-equation-id="{identifier}" data-welcome-lang="{language}" lang="{language}" dir="{direction}"{hidden}
      style="background:#102b47;color:#effaff;border:1px solid #267b9b;border-radius:16px;padding:24px;margin:24px auto;max-width:1100px">
     <h2>{escape(title)}</h2><p>{escape(note)}</p><h3>{escape(card["title"])}</h3><p>{escape(card["concept"])}</p>
     <p dir="ltr">{escape(input_label)} · {escape(result["expression"])}</p>
     <p dir="ltr" style="font-size:2rem;color:#8ee7eb;font-weight:700">{escape(value)} {escape(displayed["unit"])}</p>
     <details><summary>{details}</summary><p dir="ltr">{escape(str(result["value_si"]))} {escape(result["unit_si"])}</p></details>
+    {form}
     <p><a style="color:#8ee7eb" href="{source}" rel="noopener noreferrer">{reference}</a></p></section>"""
     if not synthetic_only:
         actual = evaluate_registered_records()
@@ -107,6 +107,8 @@ Network links / روابط الشبكة: {actual["batch_counts"]["material_netwo
 <p>Shared batch summary sections / أقسام ملخص الدفعة: {len(actual['summary_sections'])}</p>
 <a href="#registered-pipeline-summary">Open batch summary / فتح ملخص الدفعة</a>
 </section>"""
+    if live_calculators:
+        panel = panel.replace('<section class="section" data-equation-id=', '<div id="local-optical-calculators"></div><section class="section" data-equation-id=', 1)
     from agent_council import ROLES
     roles = "".join(f"<li>{escape(role)} — {escape(ROLES[role][0])}</li>" for role in sorted(ROLES))
     panel += f"""<section class="section" id="advisory-council">
@@ -127,6 +129,8 @@ Network links / روابط الشبكة: {actual["batch_counts"]["material_netwo
                        ('local-scientific-memory', 'Scientific memory / الذاكرة العلمية')]
     if synthetic_only:
         workspace_links.pop()
+    if live_calculators:
+        workspace_links.insert(1, ('local-optical-calculators', 'Optical calculators / الحاسبات البصرية'))
     if research_studio_port is not None:
         workspace_links.append(('research-studio-v8', 'Research Studio / الاستوديو البحثي'))
     links = ''.join(f'<li><a href="#{target}">{escape(label)}</a></li>' for target, label in workspace_links)
@@ -216,8 +220,8 @@ Network links / روابط الشبكة: {actual["batch_counts"]["material_netwo
 </div>
 </section>
 """
-    identity = ('<p id="local-build-identity" class="scene-caption" dir="ltr">'
-                'Source revision: <code>' + escape(revision) + '</code> · '
+    identity = (f'<p id="local-build-identity" class="scene-caption" dir="ltr" data-revision="{escape(revision)}">'
+                f'LASERSTONE {PLATFORM_VERSION} · Source revision: <code>' + escape(revision) + '</code> · '
                 + escape(checkout_state) + ' · Local build / نسخة محلية</p>')
     welcome = welcome.replace('<div class="welcome-inner">', '<div class="welcome-inner">' + identity + navigation, 1)
     marker = '<div class="mission-content">'
@@ -295,10 +299,14 @@ Network links / روابط الشبكة: {actual["batch_counts"]["material_netwo
   updateWelcome();
 });
 """
+    if live_calculators:
+        lang_script += CONTROLS_SCRIPT
     (target / "welcome-language.js").write_text(lang_script, encoding="utf-8")
     html = html.replace("</head>", '<script src="./welcome-language.js" defer></script>\n</head>', 1)
     # The original preview remains unchanged. This local output forbids outbound connections.
-    html = html.replace("<head>", '<head>\n<meta http-equiv="Content-Security-Policy" content="connect-src \'none\'; form-action \'none\'; object-src \'none\'; base-uri \'self\'">', 1)
+    connect = "'self'" if live_calculators else "'none'"
+    html = html.replace("<head>", f"""<head>
+<meta http-equiv="Content-Security-Policy" content="connect-src {connect}; form-action 'none'; object-src 'none'; base-uri 'self'">""", 1)
     result = target / ("research_studio.html" if research_studio_port is not None else "index.html")
     result.write_text(html, encoding="utf-8")
     return result
