@@ -1,0 +1,57 @@
+<style>
+#advisory-council .council-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.6rem}
+#advisory-council button,#advisory-council select,#advisory-council input,#advisory-council textarea{max-width:100%;min-height:2.6rem;font:inherit;border:1px solid #4e7c95;border-radius:.4rem;padding:.45rem .65rem;background:#12324c;color:#f1faff}
+#advisory-council button{cursor:pointer;text-align:start}
+#advisory-council button[aria-pressed=true]{border-color:#66e0e6;background:#20526b}
+#advisory-council details{margin-block:.65rem;padding:.75rem;border:1px solid #4e7c95;border-radius:.5rem}
+#advisory-council summary{cursor:pointer;font-weight:700}
+#advisory-council form,#advisory-council label.council-field{display:grid;gap:.45rem;margin-block:.6rem}
+#advisory-council textarea{min-height:4.5rem}
+#advisory-council pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:23rem;overflow:auto;padding:.75rem;background:#0a2237;color:#f1faff}
+</style>
+<div id="local-council" data-synthetic="{{SYNTHETIC}}">
+  <p>مراجعات بشرية وحوار محلي من سجلات المنصة · Human reviews and local dialogue from platform records. {{SCOPE}}</p>
+  <p id="council-state" role="status" aria-live="polite"></p>
+  <div class="council-grid" role="group" aria-label="اختصاصات المجلس / Council specialties">{{ROLES}}</div>
+  <details id="council-dialogue" open><summary>الحوار العلمي / Scientific dialogue</summary>
+    <form data-action="ask"><label class="council-field">السؤال / Question<select name="question">{{QUESTIONS}}</select></label>
+      <button>اسأل المجلس / Ask Council</button></form>
+    {{MODEL}}
+  </details>
+  <details id="council-task"><summary>المهام / Tasks</summary>
+    <form data-action="convene">
+      <label class="council-field">معرّف المهمة / Task ID<input name="id" maxlength="100" required></label>
+      <label class="council-field">وصف المهمة / Summary<textarea name="summary" maxlength="4000" required></textarea></label>
+      <p>اختر الاختصاصات من الأزرار أعلاه أو دع المجلس يحددها من الوصف.</p>
+      <button>سجّل المهمة / Convene</button>
+    </form>
+  </details>
+  <details id="council-review"><summary>المراجعات / Reviews</summary>
+    <form data-action="review">
+      <label class="council-field">المراجع المكلف / Assigned reviewer<select name="reviewer" required></select></label>
+      <label class="council-field">الموقف / Position<select name="position"><option value="revise">مراجعة / Revise</option><option value="approve">قبول / Approve</option><option value="reject">رفض / Reject</option></select></label>
+      <label class="council-field">المبررات / Reason<textarea name="reason" maxlength="4000" required></textarea></label>
+      <label class="council-field">مراجع الأدلة، كل مرجع في سطر / Evidence references, one per line<textarea name="evidence" maxlength="4000"></textarea></label>
+      <button>سجّل المراجعة / Submit review</button>
+    </form>
+  </details>
+  <details id="council-decision"><summary>القرارات / Decisions</summary>
+    <form data-action="decide">
+      <label class="council-field">القرار البشري / Human decision<select name="decision"><option value="revise">مراجعة / Revise</option><option value="approve">قبول / Approve</option><option value="reject">رفض / Reject</option></select></label>
+      <label class="council-field">مبررات القرار / Rationale<textarea name="rationale" maxlength="4000" required></textarea></label>
+      <button>سجّل القرار / Record decision</button>
+    </form>
+  </details>
+  <details id="council-governance"><summary>الحوكمة / Governance</summary>
+    <form data-action="consultation"><label class="council-field">المستشار الخارجي / External recipient<input name="recipient" maxlength="200" required></label><button>فحص الإفصاح / Check disclosure</button></form>
+    <form data-action="receipt"><label class="council-field">معرّف التشغيل / Run ID<input name="run" maxlength="200" required></label><button>تدقيق مصدر المراجعة / Audit review provenance</button></form>
+    <form data-action="repair"><label class="council-field">أدلة الإصلاح / Repair evidence JSON<textarea name="repair" maxlength="16000" required></textarea></label><button>تدقيق الإصلاح / Audit repair</button></form>
+  </details>
+  <details id="council-documents"><summary>الوثائق / Documents</summary>
+    <form data-action="document"><label class="council-field">الوثيقة الأصلية / Original document<select name="document">{{DOCUMENTS}}</select></label><button>اقرأ الوثيقة / Read document</button></form>
+  </details>
+  {{PROJECTS}}
+  <button type="button" data-command="export">تنزيل الجلسة / Download session</button>
+  <button type="button" data-command="reset">جلسة جديدة / New session</button>
+  <pre id="council-output" aria-live="polite" tabindex="0" dir="auto"></pre>
+</div>

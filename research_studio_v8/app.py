@@ -19,6 +19,7 @@ PLATFORM_ALIASES = frozenset(("/platform", "/platform/index.html", "/index.html"
 PLATFORM_PORT = 8786
 SYNTHETIC_PLATFORM_PORT = 8787
 CALCULATE_ROUTE = PLATFORM_ROUTE + "calculate"
+COUNCIL_ROUTE = PLATFORM_ROUTE + "council"
 MAX_CALCULATION_BYTES = 2048
 PLATFORM_ASSETS = {
     "": "text/html; charset=utf-8",
@@ -119,6 +120,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == CALCULATE_ROUTE and getattr(self.server, "platform_assets", None):
             self.calculate_optical()
             return
+        if self.path == COUNCIL_ROUTE and getattr(self.server, "browser_council", None):
+            self.run_council()
+            return
         if getattr(self.server, "synthetic_only", False) or not self.permits_local_request(self.studio_path()):
             self.send(b"Local Research Studio origin required", status=400)
             return
@@ -146,18 +150,39 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if not self.permits_platform_request(CALCULATE_ROUTE):
                 raise ValueError("Invalid calculation origin")
-            sizes = self.headers.get_all("Content-Length")
-            if (not sizes or len(sizes) != 1 or self.headers.get_all("Transfer-Encoding")
-                    or self.headers.get_all("Content-Type") != ["application/json"]):
-                raise ValueError("Invalid calculation request framing")
-            length = int(sizes[0])
-            if not 0 < length <= MAX_CALCULATION_BYTES:
-                raise ValueError("Invalid calculation request size")
-            payload = json.loads(self.rfile.read(length))
+            payload = self.read_json(MAX_CALCULATION_BYTES)
             result = calculate(payload, self.server.platform_revision)
             self.send(json.dumps(result).encode(), "application/json")
         except (ValueError, DecimalException, OSError, RecursionError):
             self.send(b'{"error":"Invalid calculation request"}', "application/json", 400)
+
+    def run_council(self):
+        from council_browser import REQUEST_LIMIT
+
+        if not self.permits_platform_request(COUNCIL_ROUTE):
+            self.send(b'{"error":"Local Council origin required"}', "application/json", 403)
+            return
+        try:
+            result = self.server.browser_council.dispatch(self.read_json(REQUEST_LIMIT))
+            body = json.dumps(result, ensure_ascii=False).encode("utf-8")
+        except PermissionError:
+            self.send(b'{"error":"Council governance denied the request"}', "application/json", 403)
+            return
+        except (ValueError, OSError, RecursionError, KeyError, TypeError):
+            message = "تعذر تطبيق الطلب. تحقق من المهمة والأدلة وترتيب المراجعات. / Check the task, evidence and review sequence."
+            self.send(json.dumps({"error": message}).encode(), "application/json", 400)
+            return
+        self.send(body, "application/json")
+
+    def read_json(self, limit):
+        sizes = self.headers.get_all("Content-Length")
+        if (not sizes or len(sizes) != 1 or self.headers.get_all("Transfer-Encoding")
+                or self.headers.get_all("Content-Type") != ["application/json"]):
+            raise ValueError("Invalid request framing")
+        length = int(sizes[0])
+        if not 0 < length <= limit:
+            raise ValueError("Invalid request size")
+        return json.loads(self.rfile.read(length))
 
     def read_form(self):
         length = int(self.headers["Content-Length"])
@@ -200,6 +225,7 @@ def create_server(*, platform=False, synthetic_only=False, port=0, tailnet_acces
     server.synthetic_only = synthetic_only
     server.tailnet_access = tailnet_access
     if platform:
+        from council_browser import BrowserCouncil
         from local_unified_view import build, checkout_identity
 
         try:
@@ -217,6 +243,7 @@ def create_server(*, platform=False, synthetic_only=False, port=0, tailnet_acces
             if checkout_identity() != revision:
                 raise ValueError("Source changed while building the platform")
             server.platform_revision = revision[0]
+            server.browser_council = BrowserCouncil(synthetic=synthetic_only)
         except Exception:
             server.server_close()
             raise

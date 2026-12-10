@@ -116,7 +116,11 @@ class CouncilWorkspace:
             raw = stream.read(1048577)
         if len(raw) > 1048576:
             raise ValueError("Session exceeds size limit")
-        saved = json.loads(raw)
+        return self.restore_record(json.loads(raw))
+
+    def restore_record(self, saved):
+        if self._record is not None:
+            raise ValueError("Workspace already contains a council")
         if not isinstance(saved, dict):
             raise ValueError("Invalid session")
         rebuilt = CouncilWorkspace()

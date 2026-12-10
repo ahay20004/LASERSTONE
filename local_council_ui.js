@@ -1,0 +1,166 @@
+(() => {
+  const panel = document.getElementById('local-council');
+  if (!panel) return;
+  const output = document.getElementById('council-output');
+  const state = document.getElementById('council-state');
+  const roles = [...panel.querySelectorAll('[data-role]')];
+  const review = panel.querySelector('[data-action="review"]');
+  const project = panel.querySelector('#council-project');
+  const sessionFiles = panel.querySelector('#council-session-file');
+  const receipts = panel.querySelector('#council-memory-receipt');
+  const storageKey = 'laserstone-council-session';
+  let session;
+  let record;
+  let pending = false;
+  try { session = sessionStorage.getItem(storageKey); } catch {}
+
+  function renderRecord(next) {
+    record = next;
+    state.textContent = next
+      ? next.task_id + ' · ' + next.review_status + ' · ' + next.human_decision
+      : 'جلسة بلا مهمة / No active task';
+    const previous = review.elements.reviewer.value;
+    const assigned = next ? [...next.specialties, ...next.guest_advisers] : [];
+    review.elements.reviewer.replaceChildren(...assigned.map(role => new Option(role, role)));
+    if (assigned.includes(previous)) review.elements.reviewer.value = previous;
+  }
+
+  async function send(action, data) {
+    const response = await fetch('./council', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({session: session || null, action, data})
+    });
+    if (response.status === 403) throw new Error('رفضت الحوكمة الطلب / Request denied by governance.');
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.error || 'تعذر إتمام الطلب / Request failed.');
+    return payload;
+  }
+
+  async function connect() {
+    const payload = await send('connect', {});
+    session = payload.session;
+    try { sessionStorage.setItem(storageKey, session); } catch {}
+    renderRecord(payload.record);
+  }
+
+  function setFiles(files) {
+    sessionFiles.replaceChildren(...files.map(name => new Option(name, name)));
+  }
+
+  async function perform(action, prepare) {
+    if (pending) return;
+    pending = true;
+    output.removeAttribute('data-state');
+    output.textContent = 'جارٍ العمل… / Working…';
+    try {
+      await connect();
+      const data = await prepare();
+      const payload = await send(action, data);
+      renderRecord(payload.record);
+      if (action === 'open_project') {
+        setFiles(payload.result.sessions);
+        receipts.replaceChildren(...payload.result.memory.receipts.map(item =>
+          new Option(item.kind + ' · ' + item.reference, item.reference)));
+        document.getElementById('council-projects').open = true;
+      }
+      if (action === 'save_project') {
+        sessionFiles.add(new Option(payload.result.saved, payload.result.saved, true, true));
+      }
+      output.textContent = action === 'document'
+        ? payload.result.path + '\nSHA-256 ' + payload.result.sha256 + '\n\n' + payload.result.text
+        : JSON.stringify(payload.result ?? payload.record ?? {status: 'READY'}, null, 2);
+      output.dataset.state = 'success';
+    } catch (error) {
+      output.textContent = error.message;
+      output.dataset.state = 'error';
+    } finally {
+      pending = false;
+    }
+  }
+
+  function reviewData() {
+    const data = Object.fromEntries(new FormData(review));
+    data.evidence = data.evidence.split(/\r?\n|;/).map(value => value.trim()).filter(Boolean);
+    return data;
+  }
+
+  function confirmReplacement() {
+    return !record || window.confirm('استبدال الجلسة المفتوحة؟ احفظها أولًا عند الحاجة. / Replace the open session? Save it first if needed.');
+  }
+
+  for (const button of roles) {
+    button.addEventListener('click', () => {
+      const role = button.dataset.role;
+      if (record?.specialties.includes(role)) {
+        review.elements.reviewer.value = role;
+        document.getElementById('council-review').open = true;
+      } else {
+        button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+        document.getElementById('council-task').open = true;
+      }
+    });
+  }
+  for (const form of panel.querySelectorAll('form')) {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const action = form.dataset.action;
+      if (action === 'restore' && !confirmReplacement()) return;
+      perform(action, async () => {
+        const data = Object.fromEntries(new FormData(form));
+        if (action === 'convene') {
+          data.specialties = roles.filter(button => button.getAttribute('aria-pressed') === 'true')
+            .map(button => button.dataset.role);
+        }
+        if (action === 'review') return reviewData();
+        if (action === 'receipt') {
+          return {receipt: {...reviewData(), task_id: record?.task_id, run_id: data.run}};
+        }
+        if (action === 'repair') return {repair: JSON.parse(data.repair)};
+        if (action === 'restore') {
+          if (data.file.size > 1048576) throw new Error('ملف الجلسة يتجاوز الحد / Session is too large.');
+          return {record: JSON.parse(await data.file.text())};
+        }
+        return data;
+      });
+    });
+  }
+  for (const button of panel.querySelectorAll('[data-command]')) {
+    button.addEventListener('click', () => {
+      const action = button.dataset.command;
+      if (action === 'export') {
+        if (!record) {
+          output.textContent = 'سجّل مهمة أولًا / Convene a task first.';
+          return;
+        }
+        const href = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], {type: 'application/json'}));
+        const link = document.createElement('a');
+        link.href = href;
+        link.download = 'laserstone-council-session.json';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(href), 1000);
+        return;
+      }
+      if (action === 'attach') {
+        if (receipts.value) {
+          const field = review.elements.evidence;
+          field.value = [...new Set([field.value.trim(), receipts.value].filter(Boolean))].join('\n');
+          document.getElementById('council-review').open = true;
+        }
+        return;
+      }
+      if ((action === 'reset' || action === 'resume') && !confirmReplacement()) return;
+      const data = action === 'reset' ? {} : {project: project.value};
+      if (action === 'resume') data.file = sessionFiles.value;
+      perform(action, () => data);
+    });
+  }
+  project?.addEventListener('change', () => { setFiles([]); receipts.replaceChildren(); });
+  for (const link of document.querySelectorAll('a[href="#council-projects"]')) {
+    link.addEventListener('click', () => { document.getElementById('council-projects').open = true; });
+  }
+  if (panel.dataset.synthetic === 'true') {
+    state.textContent = 'وضع القبول الاصطناعي / Synthetic acceptance mode';
+  }
+  if (session) connect().catch(() => { session = null; });
+})();

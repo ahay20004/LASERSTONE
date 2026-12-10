@@ -1,6 +1,9 @@
 async function probe(frame) {
   const win = frame.contentWindow;
   const doc = frame.contentDocument;
+  for (const elem of doc.querySelectorAll('[data-role-message]')) {
+    elem.id = 'role-probe-' + elem.dataset.roleMessage;
+  }
   const check = (condition, name) => { if (!condition) throw new Error(name); };
   const node = id => doc.getElementById(id);
   const text = id => node(id).textContent;
@@ -96,7 +99,8 @@ async function probe(frame) {
   node('iv-export').click();
   check(exported.length === 2 && (await exported[1].text()).includes('SYNTHETIC_DEMONSTRATION'), 'I–V export');
   ['flight-run','flight-export','iv-demo','iv-export'].forEach(id => controls.add(node(id)));
-  check([...doc.querySelectorAll('button,input,select')].every(control => controls.has(control)), 'untested input or button');
+  check([...doc.querySelectorAll('button,input,select')].every(control =>
+    controls.has(control) || control.closest('#local-council,[data-optical-calculator]')), 'untested input or button');
   change(node('language-select'), 'ar');
   check(doc.documentElement.scrollWidth <= win.innerWidth, 'RTL document overflow');
   return {width: win.innerWidth, activated_links: links.length, exercised_controls: controls.size};
@@ -105,9 +109,6 @@ async function probe(frame) {
 for (const frame of document.querySelectorAll('iframe')) {
   frame.onload = async () => {
     try {
-      for (const elem of frame.contentDocument.querySelectorAll('[data-role-message]')) {
-        elem.id = 'role-probe-' + elem.dataset.roleMessage;
-      }
       frame.dataset.report = JSON.stringify(await probe(frame));
     } catch (error) {
       frame.dataset.report = JSON.stringify({error: error.message});

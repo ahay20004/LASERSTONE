@@ -111,12 +111,17 @@ Network links / روابط الشبكة: {actual["batch_counts"]["material_netwo
         panel = panel.replace('<section class="section" data-equation-id=', '<div id="local-optical-calculators"></div><section class="section" data-equation-id=', 1)
     from agent_council import ROLES
     roles = "".join(f"<li>{escape(role)} — {escape(ROLES[role][0])}</li>" for role in sorted(ROLES))
+    council = f"<ul>{roles}</ul>"
+    if live_calculators:
+        from local_council_view import render_council
+
+        council = render_council(synthetic_only)
     panel += f"""<section class="section" id="advisory-council">
 <h2>Advisory council / مجلس الوكلاء الاستشاري</h2>
-<ul>{roles}</ul>
 <p>Offline advisory roles / اختصاصات استشارية محلية</p>
 <p>Active agents: NOT VERIFIED / لم يُتحقق من وكلاء نشطين</p>
 <p>Execution authorization: NONE / لا إذن بالتنفيذ</p>
+{council}
 </section>"""
     if research_studio_port is not None:
         studio_link = "/research-studio/" if live_calculators else f"http://127.0.0.1:{research_studio_port}/"
@@ -132,6 +137,14 @@ Network links / روابط الشبكة: {actual["batch_counts"]["material_netwo
         workspace_links.pop()
     if live_calculators:
         workspace_links.insert(1, ('local-optical-calculators', 'Optical calculators / الحاسبات البصرية'))
+        html = html.replace('href="#agent-council" data-i18n="missionAgents"',
+                            'href="#advisory-council" data-i18n="missionAgents"', 1)
+        html = html.replace('<nav aria-label="Primary">', '<nav aria-label="Primary">'
+                            '<a href="#advisory-council">Council / المجلس</a>', 1)
+        if not synthetic_only:
+            html = html.replace('href="#research" data-i18n="missionProjects"',
+                                'href="#council-projects" data-i18n="missionProjects"', 1)
+            workspace_links.append(('council-projects', 'Research projects / المشروعات البحثية'))
     if research_studio_port is not None:
         workspace_links.append(('research-studio-v8', 'Research Studio / الاستوديو البحثي'))
     links = ''.join(f'<li><a href="#{target}">{escape(label)}</a></li>' for target, label in workspace_links)
@@ -301,7 +314,7 @@ Network links / روابط الشبكة: {actual["batch_counts"]["material_netwo
 });
 """
     if live_calculators:
-        lang_script += CONTROLS_SCRIPT
+        lang_script += CONTROLS_SCRIPT + (ROOT / "local_council_ui.js").read_text(encoding="utf-8")
     (target / "welcome-language.js").write_text(lang_script, encoding="utf-8")
     html = html.replace("</head>", '<script src="./welcome-language.js" defer></script>\n</head>', 1)
     # The original preview remains unchanged. This local output forbids outbound connections.

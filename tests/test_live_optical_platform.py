@@ -81,6 +81,21 @@ class LiveOpticalPlatformTests(unittest.TestCase):
         with create_connection(("127.0.0.1", self.server.server_port), timeout=3):
             self.assertEqual(self.request("/platform/")[0], 200)
 
+    def test_council_sessions_and_synthetic_private_evidence_are_isolated(self):
+        route = "/platform/council"
+        connect = {"action": "connect", "session": None, "data": {}}
+        self.assertEqual(self.request(route, connect, Origin="https://foreign.invalid")[0], 403)
+        first = json.loads(self.request(route, connect)[1])["session"]
+        second = json.loads(self.request(route, connect)[1])["session"]
+        self.assertNotEqual(first, second)
+        task = {"id": "SYNTHETIC", "summary": "Synthetic Council task", "specialties": ["physics"]}
+        self.assertEqual(self.request(route, {"action": "convene", "session": first, "data": task})[0], 200)
+        reopened = json.loads(self.request(route, dict(connect, session=second))[1])
+        self.assertIsNone(reopened["record"])
+        review = {"reviewer": "physics", "position": "revise", "reason": "synthetic",
+                  "evidence": ["local-evidence:" + "0" * 64]}
+        self.assertEqual(self.request(route, {"action": "review", "session": first, "data": review})[0], 403)
+
     def test_invalid_input_and_stale_revision_fail_closed(self):
         payload = self.calculation()
         for key, value in (("revision", "stale"), ("equation", "unknown"),

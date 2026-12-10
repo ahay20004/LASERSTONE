@@ -12,6 +12,9 @@ from threading import Thread
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from research_studio_v8.app import Handler, create_server
 
+COUNCIL_PROBE = Path(__file__).with_name("browser_council_probe.js").read_bytes()
+LEGACY_PROBE = Path(__file__).with_name("browser_controls_probe.js").read_bytes()
+
 
 PROBE = """
 document.addEventListener('DOMContentLoaded', async () => {
@@ -67,6 +70,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         report.calculations.push({lang, equation, value, unit});
       }
     }
+    report.council = await verifyCouncil();
+    report.exercised_controls = (await probe(window.frameElement)).exercised_controls;
   } catch (error) {
     report.error = String(error);
   }
@@ -113,9 +118,10 @@ def main():
         with create_server(platform=True, synthetic_only=synthetic) as server, TemporaryDirectory() as directory:
             server.RequestHandlerClass = FramedPlatformFixture
             server.probe_width = width
+            server.browser_council.research_root = Path(directory).resolve() / "synthetic-projects"
             path = "/platform/welcome-language.js"
             script, content_type = server.platform_assets[path]
-            server.platform_assets[path] = script + PROBE.encode(), content_type
+            server.platform_assets[path] = script + COUNCIL_PROBE + LEGACY_PROBE + PROBE.encode(), content_type
             worker = Thread(target=server.serve_forever, daemon=True)
             worker.start()
             try:
@@ -134,6 +140,8 @@ def main():
             reports.append(dict(report, requested_width=width, synthetic=synthetic))
     print(json.dumps(reports, indent=2))
     return 0 if all(len(report.get("calculations", [])) == 8 and report.get("activated_links", 0) > 0
+                    and "decision" in report.get("council", ())
+                    and report.get("exercised_controls", 0) > 0
                     and report.get("studio_verified", False) != report["synthetic"]
                     and report.get("width") == report["requested_width"] for report in reports) else 1
 
