@@ -16,6 +16,7 @@ from local_scientific_bridge import evaluate_registered_records, evaluate_synthe
 LOCAL_OPERATIONS = {
     "optical_fixture": "Synthetic optics consistency | الاتساق البصري الاصطناعي",
     "registered_batch": "Run registered scientific batch | شغّل الدفعة العلمية المسجلة",
+    "raman_evidence": "LS-RAMAN-01 evidence review | تدقيق أدلة رامان",
 }
 PROVIDERS = {"responses": "APPROVAL_REQUIRED", "codex_sdk": "APPROVAL_REQUIRED",
              "codex_app_server": "APPROVAL_REQUIRED"}
@@ -100,10 +101,22 @@ class IntelligenceWorkspace:
                     raise PermissionError("A completed local decision is required")
                 decision = {key: record[key] for key in ("task_id", "human_decision", "execution_authorized")}
                 self.event(state, "COUNCIL_DECISION", {**decision, "sha256": self.digest(record)})
+            elif action == "intelligence_provider_preview":
+                if self.synthetic or data.get("consent") is not True:
+                    raise PermissionError("Explicit desktop review permission is required")
+                from codex_approval_preview import preview_request
+
+                preview = preview_request(data["request"])
+                self.event(state, "CODEX_OFFLINE_APPROVAL_PREVIEW",
+                           {"method": preview["method"], "provenance": preview["provenance"],
+                            "request_sha256": self.digest(data["request"]), "forwarded": False})
+                return preview
             elif action == "intelligence_request":
                 operation = data["operation"]
                 if operation not in LOCAL_OPERATIONS or (self.synthetic and operation != "optical_fixture"):
                     raise PermissionError("Operation is outside local approval scope")
+                if operation == "raman_evidence" and project != "LS-RAMAN-01":
+                    raise PermissionError("Select the registered Raman project first")
                 identifier = token_hex(8)
                 state["jobs"][identifier] = {"operation": operation, "status": "AWAITING_APPROVAL",
                                              "purpose": bounded_text(data["purpose"])}
@@ -152,7 +165,14 @@ class IntelligenceWorkspace:
             job["status"] = "RUNNING"
             self.event(state, "LOCAL_RUN_STARTED", {"job": identifier, "revision": self.revision})
         try:
-            result = self.execute(operation)
+            if operation == "raman_evidence":
+                if project != "LS-RAMAN-01":
+                    raise PermissionError("Select the registered Raman project first")
+                from projects.raman.evidence_review import review_project
+
+                result = review_project(self.root / project)
+            else:
+                result = self.execute(operation)
             receipt = {"job": identifier, "operation": operation, "revision": self.revision,
                        "result_sha256": self.digest(result), "result": result,
                        "independent_physical_validation": False}

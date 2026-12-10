@@ -59,3 +59,17 @@ class ScientificIntelligenceWorkspaceTests(unittest.TestCase):
             self.perform("request", operation="registered_batch", purpose="Synthetic data only")
         self.perform("note", text="Synthetic local note")
         self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_offline_codex_preview_does_not_forward_or_mint_a_job(self):
+        request = {"method": "item/commandExecution/requestApproval", "id": 1,
+                   "params": {"threadId": "thread", "turnId": "turn", "itemId": "item", "command": "example"}}
+        with self.assertRaises(PermissionError):
+            self.perform("provider_preview", request=request, consent=False)
+        preview = self.perform("provider_preview", request=request, consent=True)
+        self.assertFalse(preview["forwarded"])
+        self.assertFalse(preview["external_provider_connected"])
+        record = self.perform("read")
+        self.assertEqual(record["jobs"], {})
+        self.assertNotIn("command", record["events"][-1]["data"])
+        with self.assertRaises(ValueError):
+            self.perform("provider_preview", request=dict(request, result={}), consent=True)

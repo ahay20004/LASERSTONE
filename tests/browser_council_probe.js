@@ -113,7 +113,7 @@ async function verifyIntelligence() {
   const history = panel.querySelector('#intelligence-history');
   const checked = [];
   const assert = (condition, message) => { if (!condition) throw new Error(message); };
-  async function click(control) {
+  async function click(control, activate = () => control.click()) {
     const targetForm = control.form;
     let submitted = false;
     targetForm?.addEventListener('submit', () => { submitted = true; }, {once: true});
@@ -131,7 +131,7 @@ async function verifyIntelligence() {
         else reject(new Error(status.textContent));
       });
       watcher.observe(status, {attributes: true});
-      control.click();
+      activate();
     });
   }
   const send = name => click(form(name).querySelector('button'));
@@ -169,8 +169,32 @@ async function verifyIntelligence() {
     await click(panel.querySelector('[data-intelligence="decision"]'));
     assert(history.textContent.includes('COUNCIL_DECISION'), 'Decision did not link to workspace');
     checked.push('consented_context', 'linked_council_decision');
+    const preview = form('provider_preview');
+    preview.elements.request.value = JSON.stringify({
+      method: 'item/fileChange/requestApproval', id: 1,
+      params: {threadId: 'fixture-thread', turnId: 'fixture-turn', itemId: 'fixture-item'}
+    });
+    preview.elements.consent.checked = true;
+    await send('provider_preview');
+    const outcome = JSON.parse(panel.querySelector('#intelligence-provider-preview').textContent);
+    assert(outcome.forwarded === false && outcome.external_provider_connected === false,
+      'Offline approval was presented as a live provider event');
+    checked.push('offline_protocol_preview');
+    const project = panel.querySelector('#intelligence-project');
+    project.value = 'LS-RAMAN-01';
+    await click(project, () => project.dispatchEvent(new Event('change', {bubbles: true})));
+    form('request').elements.operation.value = 'raman_evidence';
+    form('request').elements.purpose.value = 'Check the synthetic manuscript fixture';
+    await send('request');
+    form('approve').elements.rationale.value = 'Authorize fixture audit';
+    await send('approve');
+    await send('run');
+    assert(history.textContent.includes('LOCAL_FIGURE_AND_SCORE_AUDIT') && history.textContent.includes('HOLD'),
+      'Project audit or scientific gate missing');
+    checked.push('raman_evidence_audit');
   } else {
     assert(panel.querySelector('#intelligence-project').options.length === 1, 'Private project options leaked');
+    assert(!form('provider_preview'), 'Provider approval intake is exposed in phone mode');
     checked.push('private_controls_excluded');
   }
   return checked;

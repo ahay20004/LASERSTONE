@@ -35,15 +35,24 @@ def render_intelligence(synthetic, questions):
     <button>استورد النص المحدد / Import selected text</button>
   </form>
   <button type="button" data-intelligence="decision">اربط قرار المجلس الحالي / Link current Council decision</button>
+  <form data-intelligence-form="provider_preview">
+    <label class="council-field">طلب موافقة Codex محدد محليًا / Selected Codex approval JSON<textarea name="request" maxlength="16000" required></textarea></label>
+    <label><input type="checkbox" name="consent" required> أوافق على المعاينة المحلية / I authorize local preview</label>
+    <button>عاين الطلب محليًا / Preview request offline</button>
+    <output id="intelligence-provider-preview" aria-live="polite"></output>
+  </form>
   <a href="#council-projects">مشروعات وإيصالات علمية / Projects and evidence receipts</a>
   <a href="/research-studio/">استوديو الأبحاث / Research Studio</a>"""
-    operations = "".join(f'<option value="{identifier}">{escape(label)}</option>'
-                         for identifier, label in LOCAL_OPERATIONS.items()
-                         if not synthetic or identifier == "optical_fixture")
+    operations = []
+    for identifier, label in LOCAL_OPERATIONS.items():
+        if synthetic and identifier != "optical_fixture":
+            continue
+        scope = ' data-project="LS-RAMAN-01" disabled' if identifier == "raman_evidence" else ""
+        operations.append(f'<option value="{identifier}"{scope}>{escape(label)}</option>')
     replacements = {
         "WORKSPACES": options(("general",) if synthetic else ("general", *PROJECT_IDS)),
         "WORKSPACE_QUESTIONS": questions,
-        "OPERATIONS": operations,
+        "OPERATIONS": "".join(operations),
         "PRIVATE_CONTEXT": context,
     }
     for key, value in replacements.items():

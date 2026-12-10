@@ -11,6 +11,7 @@ from threading import Thread
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from research_studio_v8.app import Handler, create_server
+from tests.test_raman_evidence_review import write_fixture
 
 COUNCIL_PROBE = Path(__file__).with_name("browser_council_probe.js").read_bytes()
 LEGACY_PROBE = Path(__file__).with_name("browser_controls_probe.js").read_bytes()
@@ -121,6 +122,8 @@ def main():
             server.probe_width = width
             server.browser_council.research_root = Path(directory).resolve() / "synthetic-projects"
             server.browser_council.intelligence.root = server.browser_council.research_root
+            if not synthetic:
+                write_fixture(server.browser_council.research_root)
             actions = []
             dispatch = server.browser_council.dispatch
             def record_action(payload):
@@ -136,9 +139,9 @@ def main():
                 result = subprocess.run([
                     str(binary), "--headless", "--no-first-run", "--disable-background-networking",
                     "--disable-component-update", "--disable-sync", "--no-proxy-server", "--disable-gpu",
-                    "--virtual-time-budget=18000", "--dump-dom",
+                    "--virtual-time-budget=22000", "--dump-dom",
                     f"--user-data-dir={directory}", f"http://127.0.0.1:{server.server_port}/probe",
-                ], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=40, check=True)
+                ], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60, check=True)
             except subprocess.TimeoutExpired:
                 print(f"Chromium timeout at {width} CSS pixels, recent actions: {actions[-16:]}", file=sys.stderr)
                 raise

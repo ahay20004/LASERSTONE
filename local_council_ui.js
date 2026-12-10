@@ -172,6 +172,8 @@
   const intelligenceStatus = intelligence.querySelector('#intelligence-status');
   const approval = intelligence.querySelector('[data-intelligence-form="approve"] select[name="job"]');
   const runner = intelligence.querySelector('[data-intelligence-form="run"] select[name="job"]');
+  const operations = intelligence.querySelector('[data-intelligence-form="request"] select[name="operation"]');
+  const providerPreview = intelligence.querySelector('#intelligence-provider-preview');
 
   function showWorkspace(record) {
     intelligenceHistory.textContent = record.events.map(event =>
@@ -199,7 +201,8 @@
     try {
       await connect();
       if (action !== 'read') {
-        await send('intelligence_' + action, {...await prepare(), project});
+        const result = await send('intelligence_' + action, {...await prepare(), project});
+        if (action === 'provider_preview') providerPreview.textContent = JSON.stringify(result.result);
       }
       const response = await send('intelligence_read', {project});
       if (project === intelligenceProject.value) showWorkspace(response.result);
@@ -224,6 +227,10 @@
           if (data.file.size > 512 * 1024) throw new Error('السياق كبير جدًا / Context is too large.');
           return {context: JSON.parse(await data.file.text()), consent: form.elements.consent.checked};
         }
+        if (action === 'provider_preview') {
+          providerPreview.textContent = '';
+          return {request: JSON.parse(data.request), consent: form.elements.consent.checked};
+        }
         return data;
       });
     });
@@ -235,6 +242,11 @@
     link.addEventListener('click', () => { intelligence.open = true; });
   }
   intelligenceProject.addEventListener('change', () => {
+    if (providerPreview) providerPreview.textContent = '';
+    for (const option of operations.querySelectorAll('[data-project]')) {
+      option.disabled = option.dataset.project !== intelligenceProject.value;
+    }
+    if (operations.selectedOptions[0]?.disabled) operations.selectedIndex = 0;
     intelligenceHistory.textContent = '';
     intelligence.querySelector('#intelligence-jobs').replaceChildren();
     approval.replaceChildren();
