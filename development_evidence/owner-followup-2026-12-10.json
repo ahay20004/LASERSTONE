@@ -1,0 +1,51 @@
+{
+  "date_asia_riyadh": "2026-12-10",
+  "candidate_source": "a80665ab1081ba3ba4167bbe2e116b901599a0ed",
+  "prior_acceptance": "647ad1598daced8aff7f84b18db58140660cc509",
+  "windows": {
+    "council_launch": "pythonw -B council_dialog.py",
+    "native_window_observed": true,
+    "generated_preview_open_requested": true
+  },
+  "tailscale": {
+    "client_version": "1.104.7",
+    "service_running": true,
+    "magic_dns_enabled": true,
+    "device_linked_to_tailnet_user": true,
+    "https_serve_routes": 1,
+    "funnel_routes": 0,
+    "host_side_root_get": 200,
+    "host_side_tls_verify_result": 0,
+    "backend_is_historical_v8": true,
+    "server_side_owner_auth_in_backend": false,
+    "tailnet_policy_and_phone_owner_identity": "unverified",
+    "non_owner_denial": "unverified",
+    "private_phone_acceptance": "blocked",
+    "settings_changed": false
+  },
+  "android": {
+    "synthetic_archive_matches_previous_receipt": true,
+    "physical_device_test": false
+  },
+  "local_ai": {
+    "compatible_installed_model_found_in_checked_locations": false,
+    "ollama_or_lm_studio_listener_found": false,
+    "synthetic_dialogue_run": false
+  },
+  "matlab_online": {
+    "supported_mode": "interactive browser using MathWorks-hosted runtime",
+    "licensed_session_verified": false,
+    "synthetic_expected_hz": 483536222580645.19,
+    "synthetic_command_run_in_matlab": false
+  },
+  "scaps": {
+    "authenticode": "NotSigned",
+    "sha256": "7b61376cc4456ee6b567c3a727d91e504f883cee837b28c4b2b8a16a249387b7",
+    "code_integrity_records": {"3077": [56290, 56286], "3033": [56288, 56284]},
+    "record_56290_policy": "VerifiedAndReputableDesktop",
+    "executable_relaunched": false
+  },
+  "approved_manuscript_matches_saved_sha256": true,
+  "regression_suite_rerun": false,
+  "files_uploaded": false
+}
