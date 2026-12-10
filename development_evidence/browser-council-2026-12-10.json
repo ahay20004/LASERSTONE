@@ -1,0 +1,44 @@
+{
+  "date_asia_riyadh": "2026-12-10",
+  "previous_owner_test_revision": "03c6047",
+  "source_revision": "be7cc3fd1ac4320fd8cda280334d8dda7409f09d",
+  "cause": "The integrated browser rendered advisory specialties as static content and did not call the existing Council workspace.",
+  "core_reused": "CouncilWorkspace",
+  "software_tests": {"core": 139, "research_studio_v8": 63, "passed": 202, "failed": 0, "skipped": 0},
+  "browser": {
+    "engine": "Chromium",
+    "views": [
+      {"width_css_px": 1200, "mode": "local_desktop", "navigation_links": 44, "existing_controls": 31, "optical_calculations": 8},
+      {"width_css_px": 390, "mode": "synthetic_phone", "navigation_links": 40, "existing_controls": 31, "optical_calculations": 8}
+    ],
+    "verified": [
+      "top_and_sidebar_council_links",
+      "interactive_six_specialties",
+      "engine_dialogue",
+      "task_review_decision",
+      "premature_decision_denied",
+      "guest_disclosure_denied",
+      "review_provenance_and_repair_gates",
+      "original_document_with_digest",
+      "desktop_studio_route",
+      "registered_project_and_memory",
+      "synthetic_project_fixture_session_saved_and_resumed",
+      "private_project_denied_in_phone_mode"
+    ],
+    "observations": "workstation_acceptance/be7cc3f-browser.log"
+  },
+  "live_windows": {
+    "desktop_council": "http://127.0.0.1:8786/platform/#advisory-council",
+    "synthetic_council": "http://127.0.0.1:8787/platform/#advisory-council",
+    "both_launch_modes_loopback": true,
+    "chrome_window_observed": true,
+    "raman_saved_sessions_replayed_without_changes": 6,
+    "raman_memory_receipt_metadata_count": 6,
+    "approved_raman_manuscript_hash_matches": true
+  },
+  "verified_external_agent_run": false,
+  "autonomous_execution_authorized": false,
+  "physical_android_tested": false,
+  "private_mobile_route_activated": false,
+  "external_publication_or_push": false
+}
