@@ -119,9 +119,10 @@ Network links / روابط الشبكة: {actual["batch_counts"]["material_netwo
 <p>Execution authorization: NONE / لا إذن بالتنفيذ</p>
 </section>"""
     if research_studio_port is not None:
+        studio_link = "/research-studio/" if live_calculators else f"http://127.0.0.1:{research_studio_port}/"
         panel += f"""<section class="section" id="research-studio-v8">
 <h2>Research Studio V8 / الاستوديو البحثي</h2>
-<a href="http://127.0.0.1:{research_studio_port}/">Open the local workspace / فتح مساحة العمل المحلية</a>
+<a href="{studio_link}">Open the local workspace / فتح مساحة العمل المحلية</a>
 </section>"""
     workspace_links = [('local-scientific-evidence', 'Scientific analysis / التحليل العلمي'),
                        ('advisory-council', 'Advisory council / المجلس الاستشاري'),

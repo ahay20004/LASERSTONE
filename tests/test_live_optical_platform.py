@@ -22,8 +22,8 @@ class LiveOpticalPlatformTests(unittest.TestCase):
         cls.server.server_close()
         cls.worker.join()
 
-    def request(self, path, payload=None, **headers):
-        port = self.server.server_port
+    def request(self, path, payload=None, *, server=None, include_location=False, **headers):
+        port = (server or self.server).server_port
         connection = HTTPConnection("127.0.0.1", port, timeout=5)
         try:
             if payload is not None:
@@ -34,6 +34,8 @@ class LiveOpticalPlatformTests(unittest.TestCase):
             else:
                 connection.request("GET", path, headers=headers)
             response = connection.getresponse()
+            if include_location:
+                return response.status, response.getheader("Location")
             return response.status, response.read()
         finally:
             connection.close()
@@ -96,3 +98,30 @@ class LiveOpticalPlatformTests(unittest.TestCase):
                                       Origin=f"https://{self.HOST}", **headers)[0], 200)
         with self.assertRaises(ValueError):
             create_server(platform=True, synthetic_only=False, tailnet_access=(self.HOST, self.LOGIN))
+
+    def test_desktop_entry_points_and_separate_studio_route(self):
+        with create_server(platform=True) as server:
+            worker = Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            try:
+                for url in ("/", "/platform", "/index.html", "/platform/index.html", "/platform/?view=desktop"):
+                    with self.subTest(url=url):
+                        self.assertEqual(self.request(url, server=server, include_location=True), (302, "/platform/"))
+                port = server.server_port
+                self.assertEqual(self.request("/platform/", server=server, include_location=True,
+                                              Host=f"localhost:{port}"),
+                                 (302, f"http://127.0.0.1:{port}/platform/"))
+                self.assertEqual(self.request("/platform", server=server, Host="foreign.invalid")[0], 400)
+                status, page = self.request("/platform/", server=server)
+                self.assertEqual(status, 200)
+                self.assertIn(b'href="/research-studio/"', page)
+                status, studio = self.request("/research-studio/", server=server)
+                self.assertEqual(status, 200)
+                self.assertIn(b'href="/platform/"', studio)
+                self.assertIn(b'<form method="post"', studio)
+                self.assertEqual(self.request("/research-studio/", b"", server=server,
+                                              Origin="https://foreign.invalid")[0], 400)
+                self.assertEqual(self.request("/research-studio/")[0], 400)
+            finally:
+                server.shutdown()
+                worker.join()

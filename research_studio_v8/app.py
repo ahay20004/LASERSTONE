@@ -14,6 +14,8 @@ PAGE='''<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta nam
 LOOPBACK = "127.0.0.1"
 MAX_REQUEST_BYTES = 20_000_000
 PLATFORM_ROUTE = "/platform/"
+STUDIO_ROUTE = "/research-studio/"
+PLATFORM_ALIASES = frozenset(("/platform", "/platform/index.html", "/index.html"))
 PLATFORM_PORT = 8786
 SYNTHETIC_PLATFORM_PORT = 8787
 CALCULATE_ROUTE = PLATFORM_ROUTE + "calculate"
@@ -51,12 +53,13 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def permits_local_request(self, path="/"):
+    def permits_local_request(self, path="/", *, localhost_alias=False):
         expected = f"{LOOPBACK}:{self.server.server_port}"
+        hosts = ([expected], [f"localhost:{self.server.server_port}"]) if localhost_alias else ([expected],)
         return (
             self.server.server_address[0] == LOOPBACK
             and self.client_address[0] == LOOPBACK
-            and self.headers.get_all("Host") == [expected]
+            and self.headers.get_all("Host") in hosts
             and self.path == path
             and (self.command != "POST" or self.headers.get_all("Origin") == [f"http://{expected}"])
         )
@@ -79,19 +82,44 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         assets = getattr(self.server, "platform_assets", {})
+        path = self.path.partition("?")[0]
+        synthetic = getattr(self.server, "synthetic_only", False)
         if self.path in assets and self.permits_platform_request(self.path):
             body, content_type = assets[self.path]
             self.send(body, content_type, platform=True)
-        elif not getattr(self.server, "synthetic_only", False) and self.permits_local_request():
-            self.send(PAGE.encode())
-        else:
-            self.send(b"Local Research Studio route required", status=400)
+            return
+        if assets and (path in PLATFORM_ALIASES or path == PLATFORM_ROUTE or (path == "/" and not synthetic)):
+            if self.permits_platform_request(self.path):
+                self.redirect_to_platform(PLATFORM_ROUTE)
+                return
+            if self.permits_local_request(self.path, localhost_alias=True):
+                self.redirect_to_platform(f"http://{LOOPBACK}:{self.server.server_port}{PLATFORM_ROUTE}")
+                return
+        if not synthetic and self.permits_local_request(self.studio_path()):
+            self.send(self.studio_page().encode())
+            return
+        self.send(b"Valid local LASERSTONE route required", status=400)
+
+    def redirect_to_platform(self, location):
+        self.send_response(302)
+        self.send_header("Location", location)
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def studio_path(self):
+        return STUDIO_ROUTE if getattr(self.server, "platform_assets", {}) else "/"
+
+    def studio_page(self):
+        if self.studio_path() == STUDIO_ROUTE:
+            return PAGE.replace("<form ", f'<p><a href="{PLATFORM_ROUTE}">العودة إلى المنصة الموحدة</a></p><form ', 1)
+        return PAGE
 
     def do_POST(self):
         if self.path == CALCULATE_ROUTE and getattr(self.server, "platform_assets", None):
             self.calculate_optical()
             return
-        if getattr(self.server, "synthetic_only", False) or not self.permits_local_request():
+        if getattr(self.server, "synthetic_only", False) or not self.permits_local_request(self.studio_path()):
             self.send(b"Local Research Studio origin required", status=400)
             return
         try:
@@ -106,10 +134,10 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 result = inspect(source, reviewer, evidence)
                 details = escape(json.dumps(result, ensure_ascii=False, indent=2))
-                self.send(PAGE.replace("</html>", f"<pre>{details}</pre></html>").encode())
+                self.send(self.studio_page().replace("</html>", f"<pre>{details}</pre></html>").encode())
         except Exception:
             message = "تعذر إتمام الطلب. راجع المستندات والحقول وسجل اعتماد التعديلات."
-            self.send(PAGE.replace("</html>", f'<p role="alert">{message}</p></html>').encode(), status=400)
+            self.send(self.studio_page().replace("</html>", f'<p role="alert">{message}</p></html>').encode(), status=400)
 
     def calculate_optical(self):
         from decimal import DecimalException
@@ -153,6 +181,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def open_workspace(server):
+    if getattr(server, "platform_assets", {}):
+        return webbrowser.open(f"http://{LOOPBACK}:{server.server_port}{STUDIO_ROUTE}")
+
     from local_unified_view import build
 
     return webbrowser.open(build(research_studio_port=server.server_port).as_uri())

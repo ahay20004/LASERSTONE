@@ -25,6 +25,22 @@ document.addEventListener('DOMContentLoaded', async () => {
   const report = {width: innerWidth, revision: document.getElementById('local-build-identity').dataset.revision,
                   calculations: []};
   try {
+    const links = [...document.querySelectorAll('a[href^="#"]')];
+    for (const link of links) {
+      const target = link.getAttribute('href');
+      if (!document.getElementById(target.slice(1))) throw new Error('Missing section: ' + target);
+      link.click();
+      if (location.hash !== target) throw new Error('Link did not open: ' + target);
+    }
+    report.activated_links = links.length;
+    const studioLink = document.querySelector('#research-studio-v8 a');
+    if (studioLink) {
+      const response = await fetch(studioLink.href);
+      const studio = new DOMParser().parseFromString(await response.text(), 'text/html');
+      if (!response.ok || !studio.querySelector('form[method=post]') ||
+          !studio.querySelector('a[href="/platform/"]')) throw new Error('Research Studio link failed');
+      report.studio_verified = true;
+    }
     for (const lang of ['en', 'ar']) {
       language.value = lang;
       language.dispatchEvent(new Event('change', {bubbles: true}));
@@ -117,7 +133,8 @@ def main():
             report = observation.report or {"error": "Browser did not complete the optical probe"}
             reports.append(dict(report, requested_width=width, synthetic=synthetic))
     print(json.dumps(reports, indent=2))
-    return 0 if all(len(report.get("calculations", [])) == 8
+    return 0 if all(len(report.get("calculations", [])) == 8 and report.get("activated_links", 0) > 0
+                    and report.get("studio_verified", False) != report["synthetic"]
                     and report.get("width") == report["requested_width"] for report in reports) else 1
 
 
