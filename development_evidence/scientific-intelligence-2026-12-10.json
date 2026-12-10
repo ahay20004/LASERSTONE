@@ -1,0 +1,41 @@
+{
+  "date_asia_riyadh": "2026-12-10",
+  "base_revision": "3374eaf",
+  "source_revision": "0981592214d66db12faf5a784bc82bba6502d7f5",
+  "software_tests": {"core": 142, "research_studio_v8": 63, "passed": 205, "failed": 0, "skipped": 0},
+  "browser": {
+    "engine": "Chromium",
+    "observations": "workstation_acceptance/0981592-intelligence-browser.log",
+    "windows": {"width_css_px": 1200, "navigation_links": 46, "previous_controls": 31},
+    "synthetic_phone": {"width_css_px": 390, "navigation_links": 41, "previous_controls": 31},
+    "optical_calculations": 16,
+    "completed_both_views": ["note", "deterministic_council_reply", "approval_request",
+      "manual_approval", "execution", "numerical_verification", "evidence_hash", "no_duplicate_run"],
+    "completed_desktop": ["consented_context_import", "linked_council_decision", "studio_link"],
+    "phone_private_import_excluded": true,
+    "physical_phone_tested": false
+  },
+  "local_workflow": {
+    "persistent_state_reopened_in_software_test": true,
+    "registered_batch_run": {"analyzed": 7, "registered": 7, "scientific_gate": "HOLD"},
+    "both_windows_listeners_verified": true,
+    "approved_raman_manuscript_hash_matches": true,
+    "independent_physical_validation": false
+  },
+  "codex_app_server": {
+    "installed_version": "0.174.0-alpha.17",
+    "offline_schema_count": 332,
+    "offline_schema_directory": "workstation_acceptance/codex-app-server-schema",
+    "selected_schema_sha256": {
+      "InitializeResponse.json": "62ad689c2cb6379913c1d72749cfd8de5089d35760214123518eb92eef11acc9",
+      "CommandExecutionRequestApprovalParams.json": "70cbd93a2bef34dfeb082baf2185a2d03e370b54041ef46035db474ca5343c55",
+      "FileChangeRequestApprovalParams.json": "13848b26814c286ad6425a20d01c1691c86790e1f9e2529399677a8a22fe0d18"
+    },
+    "authenticated_turn_tested": false
+  },
+  "providers_enabled": [],
+  "dependency_installation": false,
+  "external_data_transfer": false,
+  "purchases": false,
+  "external_publication": false
+}

@@ -74,3 +74,5 @@ The 2026-12-10 follow-up recovered the existing private-network route and found 
 Use `deb63cd` for the live optical workflow, with `local/stability-0ada027` preserved for comparison. The next phone gate is an owner-approved Tailscale route for the synthetic server and a device test of the four real calculations, with rejection of a separate identity. The authorized research cockpit, licensed simulator execution and physical science retain their separate gates. [Functional closure](FUNCTIONAL_REGRESSION_CLOSURE_REPORT.md)
 
 Use `be7cc3f` for browser Council acceptance. The phone layout supports the synthetic Council workflow. Actual device acceptance and authenticated private project access remain open. [Browser Council evidence](development_evidence/browser-council-2026-12-10.json)
+
+Use `0981592` for the local dialogue and approved operation workflow. Reserve authenticated model calls and Codex approval forwarding for a separately authorized, synthetic provider pilot. [Provider options and approval requirements](SCIENTIFIC_INTELLIGENCE_WORKSPACE.md)
