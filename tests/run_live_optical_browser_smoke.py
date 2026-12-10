@@ -71,6 +71,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
     report.council = await verifyCouncil();
+    report.intelligence = await verifyIntelligence();
     report.exercised_controls = (await probe(window.frameElement)).exercised_controls;
   } catch (error) {
     report.error = String(error);
@@ -119,6 +120,13 @@ def main():
             server.RequestHandlerClass = FramedPlatformFixture
             server.probe_width = width
             server.browser_council.research_root = Path(directory).resolve() / "synthetic-projects"
+            server.browser_council.intelligence.root = server.browser_council.research_root
+            actions = []
+            dispatch = server.browser_council.dispatch
+            def record_action(payload):
+                actions.append(payload["action"])
+                return dispatch(payload)
+            server.browser_council.dispatch = record_action
             path = "/platform/welcome-language.js"
             script, content_type = server.platform_assets[path]
             server.platform_assets[path] = script + COUNCIL_PROBE + LEGACY_PROBE + PROBE.encode(), content_type
@@ -128,9 +136,12 @@ def main():
                 result = subprocess.run([
                     str(binary), "--headless", "--no-first-run", "--disable-background-networking",
                     "--disable-component-update", "--disable-sync", "--no-proxy-server", "--disable-gpu",
-                    "--virtual-time-budget=14000", "--dump-dom",
+                    "--virtual-time-budget=18000", "--dump-dom",
                     f"--user-data-dir={directory}", f"http://127.0.0.1:{server.server_port}/probe",
-                ], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45, check=True)
+                ], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=40, check=True)
+            except subprocess.TimeoutExpired:
+                print(f"Chromium timeout at {width} CSS pixels, recent actions: {actions[-16:]}", file=sys.stderr)
+                raise
             finally:
                 server.shutdown()
                 worker.join()
@@ -141,6 +152,7 @@ def main():
     print(json.dumps(reports, indent=2))
     return 0 if all(len(report.get("calculations", [])) == 8 and report.get("activated_links", 0) > 0
                     and "decision" in report.get("council", ())
+                    and "evidence" in report.get("intelligence", ())
                     and report.get("exercised_controls", 0) > 0
                     and report.get("studio_verified", False) != report["synthetic"]
                     and report.get("width") == report["requested_width"] for report in reports) else 1

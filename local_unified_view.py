@@ -141,6 +141,7 @@ Network links / روابط الشبكة: {actual["batch_counts"]["material_netwo
                             'href="#advisory-council" data-i18n="missionAgents"', 1)
         html = html.replace('<nav aria-label="Primary">', '<nav aria-label="Primary">'
                             '<a href="#advisory-council">Council / المجلس</a>', 1)
+        workspace_links.append(('council-intelligence', 'Scientific intelligence / الذكاء العلمي'))
         if not synthetic_only:
             html = html.replace('href="#research" data-i18n="missionProjects"',
                                 'href="#council-projects" data-i18n="missionProjects"', 1)

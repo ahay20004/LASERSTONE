@@ -8,6 +8,7 @@ from council_browser import SYNTHETIC_DOCUMENTS
 from council_workspace import QUESTIONS
 from governance_catalog import DOCUMENTS
 from local_research_workbench import PROJECT_IDS
+from scientific_intelligence_workspace import LOCAL_OPERATIONS
 
 
 ROOT = Path(__file__).resolve().parent
@@ -23,6 +24,31 @@ ROLE_LABELS = {
 
 def options(values):
     return "".join(f'<option value="{escape(value)}">{escape(value)}</option>' for value in values)
+
+
+def render_intelligence(synthetic, questions):
+    template = (ROOT / "local_intelligence_panel.html").read_text(encoding="utf-8")
+    context = "" if synthetic else """
+  <form data-intelligence-form="import">
+    <label class="council-field">ملف سياق محلي JSON / Local context JSON<input name="file" type="file" accept=".json,application/json" required></label>
+    <label><input type="checkbox" name="consent" required> أوافق على الاستيراد المحلي / I authorize local import</label>
+    <button>استورد النص المحدد / Import selected text</button>
+  </form>
+  <button type="button" data-intelligence="decision">اربط قرار المجلس الحالي / Link current Council decision</button>
+  <a href="#council-projects">مشروعات وإيصالات علمية / Projects and evidence receipts</a>
+  <a href="/research-studio/">استوديو الأبحاث / Research Studio</a>"""
+    operations = "".join(f'<option value="{identifier}">{escape(label)}</option>'
+                         for identifier, label in LOCAL_OPERATIONS.items()
+                         if not synthetic or identifier == "optical_fixture")
+    replacements = {
+        "WORKSPACES": options(("general",) if synthetic else ("general", *PROJECT_IDS)),
+        "WORKSPACE_QUESTIONS": questions,
+        "OPERATIONS": operations,
+        "PRIVATE_CONTEXT": context,
+    }
+    for key, value in replacements.items():
+        template = template.replace("{{" + key + "}}", value)
+    return template
 
 
 def render_council(synthetic):
@@ -51,12 +77,14 @@ def render_council(synthetic):
       <button>اختبار اصطناعي للنموذج / Synthetic model check</button>
     </form>"""
     template = (ROOT / "local_council_panel.html").read_text(encoding="utf-8")
+    questions = options(question for question, topic in QUESTIONS.items()
+                        if not synthetic or topic in {"engines", "reviews"})
     values = {
         "SYNTHETIC": str(synthetic).lower(),
         "SCOPE": "وضع قبول بمدخلات اصطناعية فقط. / Synthetic acceptance only." if synthetic else "",
         "ROLES": roles,
-        "QUESTIONS": options(question for question, topic in QUESTIONS.items()
-                             if not synthetic or topic in {"engines", "reviews"}),
+        "QUESTIONS": questions,
+        "INTELLIGENCE": render_intelligence(synthetic, questions),
         "DOCUMENTS": options(SYNTHETIC_DOCUMENTS if synthetic else DOCUMENTS),
         "MODEL": model,
         "PROJECTS": projects,

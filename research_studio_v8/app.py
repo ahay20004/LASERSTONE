@@ -243,7 +243,7 @@ def create_server(*, platform=False, synthetic_only=False, port=0, tailnet_acces
             if checkout_identity() != revision:
                 raise ValueError("Source changed while building the platform")
             server.platform_revision = revision[0]
-            server.browser_council = BrowserCouncil(synthetic=synthetic_only)
+            server.browser_council = BrowserCouncil(synthetic=synthetic_only, revision=revision[0])
         except Exception:
             server.server_close()
             raise

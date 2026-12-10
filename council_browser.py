@@ -9,6 +9,7 @@ from time import monotonic
 from council_workspace import CouncilWorkspace, QUESTIONS
 from governance_catalog import DOCUMENTS, read_document
 from local_research_workbench import PROJECT_IDS
+from scientific_intelligence_workspace import IntelligenceWorkspace
 
 
 ROOT = Path(__file__).resolve().parent
@@ -20,10 +21,12 @@ SESSION_IDLE_SECONDS = 1800
 
 
 class BrowserCouncil:
-    def __init__(self, *, synthetic, research_root=None):
+    def __init__(self, *, synthetic, research_root=None, revision="UNKNOWN"):
         self.synthetic = synthetic
         self.research_root = ROOT / "research_workbench" if research_root is None else Path(research_root)
         self.sessions = {}
+        self.intelligence_sessions = {}
+        self.intelligence = IntelligenceWorkspace(synthetic=synthetic, root=self.research_root, revision=revision)
         self.lock = Lock()
 
     def dispatch(self, payload):
@@ -38,6 +41,7 @@ class BrowserCouncil:
             for key, (_, last_used) in tuple(self.sessions.items()):
                 if now - last_used > SESSION_IDLE_SECONDS:
                     del self.sessions[key]
+                    self.intelligence_sessions.pop(key, None)
             if action == "connect":
                 if session_id not in self.sessions:
                     if len(self.sessions) >= 32:
@@ -53,6 +57,14 @@ class BrowserCouncil:
                 raise PermissionError("Private project functions are disabled in synthetic mode")
             workspace, _ = self.sessions[session_id]
             self.sessions[session_id] = workspace, now
+            if action.startswith("intelligence_"):
+                intelligence = self.intelligence
+                if self.synthetic:
+                    if session_id not in self.intelligence_sessions:
+                        self.intelligence_sessions[session_id] = IntelligenceWorkspace(
+                            synthetic=True, root=self.research_root, revision=intelligence.revision)
+                    intelligence = self.intelligence_sessions[session_id]
+                return {"result": intelligence.dispatch(action, data, workspace), "record": workspace.snapshot()}
             if action in {"reset", "resume", "restore"}:
                 candidate = CouncilWorkspace()
                 if action == "resume":

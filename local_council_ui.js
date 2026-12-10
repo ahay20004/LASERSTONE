@@ -101,7 +101,7 @@
       }
     });
   }
-  for (const form of panel.querySelectorAll('form')) {
+  for (const form of panel.querySelectorAll('form[data-action]')) {
     form.addEventListener('submit', event => {
       event.preventDefault();
       const action = form.dataset.action;
@@ -163,4 +163,82 @@
     state.textContent = 'وضع القبول الاصطناعي / Synthetic acceptance mode';
   }
   if (session) connect().catch(() => { session = null; });
+
+  const intelligence = document.getElementById('council-intelligence');
+  if (!intelligence) return;
+  if (location.hash === '#council-intelligence') intelligence.open = true;
+  const intelligenceProject = intelligence.querySelector('#intelligence-project');
+  const intelligenceHistory = intelligence.querySelector('#intelligence-history');
+  const intelligenceStatus = intelligence.querySelector('#intelligence-status');
+  const approval = intelligence.querySelector('[data-intelligence-form="approve"] select[name="job"]');
+  const runner = intelligence.querySelector('[data-intelligence-form="run"] select[name="job"]');
+
+  function showWorkspace(record) {
+    intelligenceHistory.textContent = record.events.map(event =>
+      '[' + event.time + '] ' + event.kind + '\n' + JSON.stringify(event.data, null, 2)).join('\n\n');
+    const jobs = Object.entries(record.jobs);
+    const jobOption = ([id, job]) => new Option(job.operation + ' · ' + job.purpose, id);
+    intelligence.querySelector('#intelligence-jobs').replaceChildren(...jobs.map(([, job]) => {
+      const item = document.createElement('li');
+      item.textContent = job.operation + ' · ' + job.status + ' · ' + job.purpose;
+      return item;
+    }));
+    approval.replaceChildren(...jobs.filter(([, job]) => job.status === 'AWAITING_APPROVAL').map(jobOption));
+    runner.replaceChildren(...jobs.filter(([, job]) => job.status === 'APPROVED').map(jobOption));
+    intelligence.querySelector('#intelligence-providers').textContent =
+      'OpenAI Responses API · Codex SDK · Codex app-server: بانتظار الموافقة / Approval required';
+  }
+
+  async function updateWorkspace(action, prepare = () => ({})) {
+    if (pending) return;
+    pending = true;
+    const project = intelligenceProject.value;
+    intelligenceProject.disabled = true;
+    intelligenceStatus.removeAttribute('data-state');
+    intelligenceStatus.textContent = 'جارٍ العمل… / Working…';
+    try {
+      await connect();
+      if (action !== 'read') {
+        await send('intelligence_' + action, {...await prepare(), project});
+      }
+      const response = await send('intelligence_read', {project});
+      if (project === intelligenceProject.value) showWorkspace(response.result);
+      intelligenceStatus.textContent = 'تم تحديث السجل / History updated';
+      intelligenceStatus.dataset.state = 'success';
+    } catch (error) {
+      intelligenceStatus.textContent = error.message;
+      intelligenceStatus.dataset.state = 'error';
+    } finally {
+      intelligenceProject.disabled = false;
+      pending = false;
+    }
+  }
+
+  for (const form of intelligence.querySelectorAll('[data-intelligence-form]')) {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const action = form.dataset.intelligenceForm;
+      updateWorkspace(action, async () => {
+        const data = Object.fromEntries(new FormData(form));
+        if (action === 'import') {
+          if (data.file.size > 512 * 1024) throw new Error('السياق كبير جدًا / Context is too large.');
+          return {context: JSON.parse(await data.file.text()), consent: form.elements.consent.checked};
+        }
+        return data;
+      });
+    });
+  }
+  for (const button of intelligence.querySelectorAll('[data-intelligence]')) {
+    button.addEventListener('click', () => updateWorkspace(button.dataset.intelligence));
+  }
+  for (const link of document.querySelectorAll('a[href="#council-intelligence"]')) {
+    link.addEventListener('click', () => { intelligence.open = true; });
+  }
+  intelligenceProject.addEventListener('change', () => {
+    intelligenceHistory.textContent = '';
+    intelligence.querySelector('#intelligence-jobs').replaceChildren();
+    approval.replaceChildren();
+    runner.replaceChildren();
+    updateWorkspace('read');
+  });
 })();

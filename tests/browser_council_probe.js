@@ -105,3 +105,73 @@ async function verifyCouncil() {
   assert(document.documentElement.scrollWidth <= innerWidth, 'Council causes viewport overflow');
   return checked;
 }
+
+async function verifyIntelligence() {
+  const panel = document.getElementById('council-intelligence');
+  const status = panel.querySelector('#intelligence-status');
+  const form = name => panel.querySelector('[data-intelligence-form="' + name + '"]');
+  const history = panel.querySelector('#intelligence-history');
+  const checked = [];
+  const assert = (condition, message) => { if (!condition) throw new Error(message); };
+  async function click(control) {
+    const targetForm = control.form;
+    let submitted = false;
+    targetForm?.addEventListener('submit', () => { submitted = true; }, {once: true});
+    await new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => {
+        watcher.disconnect();
+        reject(new Error('Workspace did not respond at ' + control.textContent.trim() +
+          ' · valid=' + targetForm?.checkValidity() + ' · submitted=' + submitted + ' · ' + status.textContent));
+      }, 10000);
+      const watcher = new MutationObserver(() => {
+        if (!status.dataset.state) return;
+        watcher.disconnect();
+        clearTimeout(timeout);
+        if (status.dataset.state === 'success') resolve();
+        else reject(new Error(status.textContent));
+      });
+      watcher.observe(status, {attributes: true});
+      control.click();
+    });
+  }
+  const send = name => click(form(name).querySelector('button'));
+  document.querySelector('a[href="#council-intelligence"]').click();
+  assert(panel.open && location.hash === '#council-intelligence', 'Intelligence workspace did not open');
+  await click(panel.querySelector('[data-intelligence="read"]'));
+  assert(panel.querySelector('#intelligence-providers').textContent.includes('Approval required'), 'Provider gate missing');
+  form('note').elements.text.value = 'Synthetic persistent workspace note';
+  await send('note');
+  await send('ask');
+  assert(history.textContent.includes('OWNER_NOTE') && history.textContent.includes('LOCAL_DETERMINISTIC'),
+    'Note or verified local dialogue missing');
+  checked.push('dialogue');
+  form('request').elements.operation.value = 'optical_fixture';
+  form('request').elements.purpose.value = 'Synthetic acceptance';
+  await send('request');
+  assert(form('run').elements.job.options.length === 0, 'Unapproved task can be run');
+  form('approve').elements.rationale.value = 'Authorized synthetic optical fixture';
+  await send('approve');
+  assert(form('run').elements.job.options.length === 1, 'Approved job missing');
+  await send('run');
+  assert(history.textContent.includes('LOCAL_RUN_EVIDENCE') && history.textContent.includes('result_sha256')
+    && panel.querySelector('#intelligence-jobs').textContent.includes('VERIFIED'), 'Verified evidence missing');
+  assert(form('run').elements.job.options.length === 0, 'Used approval can be replayed');
+  checked.push('approval', 'execution', 'verification', 'evidence');
+  if (form('import')) {
+    const input = form('import').elements.file;
+    const data = new DataTransfer();
+    data.items.add(new File([JSON.stringify({schema: 1, items: [{role: 'user', text: 'Synthetic prior dialogue'}]})],
+      'context.json', {type: 'application/json'}));
+    input.files = data.files;
+    form('import').elements.consent.checked = true;
+    await send('import');
+    assert(history.textContent.includes('OWNER_SELECTED_UNVERIFIED'), 'Imported provenance missing');
+    await click(panel.querySelector('[data-intelligence="decision"]'));
+    assert(history.textContent.includes('COUNCIL_DECISION'), 'Decision did not link to workspace');
+    checked.push('consented_context', 'linked_council_decision');
+  } else {
+    assert(panel.querySelector('#intelligence-project').options.length === 1, 'Private project options leaked');
+    checked.push('private_controls_excluded');
+  }
+  return checked;
+}
