@@ -29,7 +29,8 @@ class LiveOpticalPlatformTests(unittest.TestCase):
             if payload is not None:
                 request_headers = {"Origin": f"http://127.0.0.1:{port}", "Content-Type": "application/json"}
                 request_headers.update(headers)
-                connection.request("POST", path, json.dumps(payload), request_headers)
+                body = payload if isinstance(payload, bytes) else json.dumps(payload)
+                connection.request("POST", path, body, request_headers)
             else:
                 connection.request("GET", path, headers=headers)
             response = connection.getresponse()
@@ -82,7 +83,7 @@ class LiveOpticalPlatformTests(unittest.TestCase):
             with self.subTest(key=key, value=value):
                 self.assertEqual(self.request("/platform/calculate", dict(payload, **{key: value}))[0], 400)
         self.assertEqual(self.request("/platform/calculate", payload, Origin="https://foreign.invalid")[0], 400)
-        self.assertEqual(self.request("/platform/calculate", {"data": "0" * 2048})[0], 400)
+        self.assertEqual(self.request("/platform/calculate", b"", **{"Content-Length": "2049"})[0], 400)
 
     def test_tailnet_proxy_only_accepts_configured_identity_and_origin(self):
         headers = {"Host": self.HOST, "Tailscale-User-Login": self.LOGIN}
