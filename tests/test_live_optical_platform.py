@@ -1,5 +1,6 @@
 import json
 from http.client import HTTPConnection
+from socket import create_connection
 from threading import Thread
 import unittest
 
@@ -75,6 +76,10 @@ class LiveOpticalPlatformTests(unittest.TestCase):
         status, script = self.request("/platform/welcome-language.js")
         self.assertEqual(status, 200)
         self.assertIn(b"fetch('./calculate'", script)
+
+    def test_browser_preconnection_does_not_delay_page_navigation(self):
+        with create_connection(("127.0.0.1", self.server.server_port), timeout=3):
+            self.assertEqual(self.request("/platform/")[0], 200)
 
     def test_invalid_input_and_stale_revision_fail_closed(self):
         payload = self.calculation()

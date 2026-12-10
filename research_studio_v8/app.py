@@ -1,5 +1,5 @@
 """Loopback-only browser UI; no external services. Python 3.10+."""
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from email.parser import BytesParser
 from email.policy import default
 from html import escape
@@ -196,7 +196,7 @@ def create_server(*, platform=False, synthetic_only=False, port=0, tailnet_acces
                 or not re.fullmatch(r"[a-z0-9-]{1,63}\.[a-z0-9-]{1,63}\.ts\.net", host)
                 or not re.fullmatch(r"[\x21-\x7e]{3,254}", login)):
             raise ValueError("Tailnet access requires a synthetic platform and an approved identity")
-    server = HTTPServer((LOOPBACK, port), Handler)
+    server = ThreadingHTTPServer((LOOPBACK, port), Handler)
     server.synthetic_only = synthetic_only
     server.tailnet_access = tailnet_access
     if platform:
