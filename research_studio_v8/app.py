@@ -15,6 +15,7 @@ LOOPBACK = "127.0.0.1"
 MAX_REQUEST_BYTES = 20_000_000
 PLATFORM_ROUTE = "/platform/"
 PLATFORM_PORT = 8786
+SYNTHETIC_PLATFORM_PORT = 8787
 CALCULATE_ROUTE = PLATFORM_ROUTE + "calculate"
 MAX_CALCULATION_BYTES = 2048
 PLATFORM_ASSETS = {
@@ -208,8 +209,10 @@ def main():
     login = environ.get("LASERSTONE_TAILNET_OWNER")
     if args.synthetic_only and bool(host) != bool(login):
         parser.error("Set both approved Tailscale access values or leave both unset")
-    with create_server(platform=platform, synthetic_only=args.synthetic_only,
-                       port=PLATFORM_PORT if platform else 0,
+    port = 0
+    if platform:
+        port = SYNTHETIC_PLATFORM_PORT if args.synthetic_only else PLATFORM_PORT
+    with create_server(platform=platform, synthetic_only=args.synthetic_only, port=port,
                        tailnet_access=(host, login) if args.synthetic_only and host else None) as server:
         if platform:
             print(f"LASERSTONE: http://{LOOPBACK}:{server.server_port}{PLATFORM_ROUTE}", flush=True)
