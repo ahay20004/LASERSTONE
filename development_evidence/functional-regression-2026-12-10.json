@@ -1,0 +1,56 @@
+{
+  "date_asia_riyadh": "2026-12-10",
+  "base_revision": "0ada0276bbc479a0546df4a50389d7aba03b8161",
+  "local_stability_tag": "local/stability-0ada027",
+  "source_revision": "deb63cd3cdfac01b73d8473969f4f8949adc8165",
+  "checkout_at_launch": "CLEAN",
+  "historical_optical_source": "6fa8e2c",
+  "historical_physical_android_acceptance_receipt_located": false,
+  "software": {
+    "executions": 590,
+    "failed": 0,
+    "skipped": 0,
+    "suites": {
+      "core": 136,
+      "root_science": 174,
+      "paper2": 184,
+      "circular_economy": 28,
+      "hasabo": 5,
+      "research_studio_v8": 63
+    },
+    "windows_acceptance_passed": 7,
+    "windows_acceptance_total": 7,
+    "windows_acceptance_receipt": "workstation_acceptance/laserstone_acceptance_vsq2ugf4.json",
+    "previous_parallel_attempt": "Windows closed two rejected HTTP requests during a parallel run. The live browser run detected a checkout state change while preparing assets. The size assertion was changed to test rejection from the header without waiting for a body. The pinned serial run passed all suites."
+  },
+  "browser": {
+    "engine": "Chromium",
+    "css_widths": [390, 1200],
+    "languages": ["ar", "en"],
+    "live_calculations": 16,
+    "existing_controls_per_width": 31,
+    "live_report": "workstation_acceptance/deb63cd-chrome-live.log",
+    "fixture": {
+      "vacuum_frequency": ["483.5362225806451612903225806451613", "THz"],
+      "photon_energy": ["2.481400618154315187697338494576997", "eV"],
+      "photon_energy_wavelength": ["1.999745136019359068350850718675424", "eV"],
+      "linear_cavity_fsr": ["0.29979245800", "GHz"]
+    }
+  },
+  "local_runtime": {
+    "native_windows_council_visible": true,
+    "desktop": {"url": "http://127.0.0.1:8786/platform/", "status": 200, "studio_link": true},
+    "synthetic_phone": {"url": "http://127.0.0.1:8787/platform/", "status": 200, "studio_link": false},
+    "listeners_loopback_only": true,
+    "same_source_and_result": true,
+    "synthetic_owner_identity_and_denial_tested": true,
+    "private_tailscale_route_activated": false,
+    "physical_android_tested": false
+  },
+  "licensed_matlab_run": false,
+  "native_scaps_run": false,
+  "physical_validation": false,
+  "approved_raman_manuscript_matches_saved_sha256": true,
+  "ai_services": "official documentation review only",
+  "external_publication_or_push": false
+}
