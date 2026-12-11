@@ -179,6 +179,26 @@
       if (listing.projects.some(p => p.id === id)) selection.value = id;
     }
 
+    function showSensory(memory) {
+      if (!memory && !research.querySelector('#research-ssi-jobs').childElementCount) return;
+      const jobs = Object.entries(memory?.jobs || {});
+      const panel = research.querySelector('#research-ssi-jobs');
+      panel.replaceChildren(...jobs.map(([name, job]) => {
+        const line = document.createElement('li');
+        line.textContent = name + ' ? ' + job.status + ' ? ' + job.reason;
+        return line;
+      }));
+      for (const select of research.querySelectorAll('[data-ssi-jobs]')) {
+        const statuses = select.dataset.ssiJobs === 'retry' ? ['FAILED', 'INTERRUPTED'] :
+          ['PROPOSED', 'AUTHORIZED', 'RUNNING'];
+        select.replaceChildren(...jobs.filter(([,job]) => statuses.includes(job.status))
+          .map(([name]) => new Option(name, name)));
+      }
+      research.querySelector('#research-ssi-events').textContent = (memory?.events || [])
+        .slice(-18).map(event => event.sequence + ' ? ' + event.origin + ' ? ' +
+          event.kind + (event.task ? ' ? ' + event.task : '')).join('\\n');
+    }
+
     async function researchAction(action, values = {}) {
       if (pending) return;
       pending = true;
@@ -191,6 +211,7 @@
           researchActions.hidden = true;
           selection.replaceChildren();
           result.textContent = '';
+          showSensory(null);
         } else if (action === 'auth') {
           await refreshProjects(remembered);
           researchActions.hidden = false;
@@ -198,6 +219,7 @@
           await refreshProjects(payload.result.id);
         }
         if (payload.result.id) {
+          showSensory(payload.result.ssi);
           remembered = payload.result.id;
           try { sessionStorage.setItem('laserstone-research-project', remembered); } catch {}
         }
@@ -211,12 +233,14 @@
           researchActions.hidden = true;
           selection.replaceChildren();
           result.textContent = '';
+          showSensory(null);
         }
       } finally {
         pending = false;
       }
     }
 
+    selection.addEventListener('change', () => { result.textContent = ''; showSensory(null); });
     for (const form of research.querySelectorAll('form[data-research]')) {
       form.addEventListener('submit', event => {
         event.preventDefault();

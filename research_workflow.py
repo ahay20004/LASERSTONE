@@ -16,6 +16,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from council_workspace import CouncilWorkspace
 from scientific_intelligence_workspace import PROVIDERS, bounded_text
 from research_studio_v8.docx_input import read_docx_snapshot
+from scientific_sensory import ScientificSensory, change as ssi_change, observe as ssi_observe
 
 SIZE_LIMIT = 25_000_000
 HEX = re.compile(r"[a-f0-9]{64}")
@@ -91,6 +92,7 @@ class ResearchWorkflow:
     def __init__(self, root, revision):
         self.root = Path(root).resolve()
         self.revision = revision
+        self.sensory = ScientificSensory(self)
 
     @contextmanager
     def transaction(self):
@@ -102,27 +104,39 @@ class ResearchWorkflow:
             db.execute("CREATE TABLE IF NOT EXISTS projects (id TEXT PRIMARY KEY, state TEXT NOT NULL)")
             yield db, storage
 
-    def dispatch(self, action, data):
+    @contextmanager
+    def project(self, identifier):
+        if not isinstance(identifier,str) or not PROJECT_ID.fullmatch(identifier):
+            raise ValueError("Select a managed project")
         with self.transaction() as (db, storage):
-            if action == "list":
-                return {"projects":[{"id":pid,"title":json.loads(state)["title"]}
-                                    for pid,state in db.execute("SELECT id,state FROM projects ORDER BY rowid")]}
-            if action == "create":
+            row = db.execute("SELECT state FROM projects WHERE id=?", (identifier,)).fetchone()
+            if row is None:
+                raise ValueError("Unknown managed project")
+            yield db, inside(storage,identifier), json.loads(row[0])
+
+    def dispatch(self, action, data):
+        if action in {"list","create"}:
+            with self.transaction() as (db, _):
+                if action == "list":
+                    return {"projects":[{"id":pid,"title":json.loads(state)["title"]}
+                                        for pid,state in db.execute("SELECT id,state FROM projects ORDER BY rowid")]}
                 project = "research-" + token_hex(12)
                 state = {"id":project,"title":bounded_text(data["title"],120),"events":[],
                          "publication":"HOLD","owner_acceptance":"PENDING"}
                 self.save(db,state,"PROJECT_CREATED")
                 return state
-            identifier = data.get("project")
-            if not isinstance(identifier,str) or not PROJECT_ID.fullmatch(identifier):
-                raise ValueError("Select a managed project")
-            row = db.execute("SELECT state FROM projects WHERE id=?", (identifier,)).fetchone()
-            if row is None:
-                raise ValueError("Unknown managed project")
-            state = json.loads(row[0])
+        identifier = data.get("project")
+        if action == "ssi_run":
+            return self.sensory.run(identifier)
+        with self.project(identifier) as (db,folder,state):
             if action == "read":
                 return state
-            folder = inside(storage,identifier)
+            if action.startswith("ssi_"):
+                if ssi_change(state,action,data):
+                    self.save(db,state,action.upper())
+                if action == "ssi_cancel":
+                    self.sensory.signal_cancel(identifier,data["task"])
+                return state
             folder.mkdir(exist_ok=True)
             if action == "import":
                 self.import_package(state,folder,data)
@@ -134,6 +148,7 @@ class ResearchWorkflow:
                 self.provider(state,data)
             elif action == "run":
                 self.run(state,folder,data)
+                ssi_observe(state)
             elif action == "verify":
                 self.verify(state,folder)
             elif action == "package":

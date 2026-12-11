@@ -41,6 +41,27 @@
     </form>
     <button type="button" data-research-command="verify">تحقق حسابيًا / Cross-check calculations</button>
     <button type="button" data-research-command="package">احفظ الماستر والأدلة / Assemble review package</button>
+    <details id="research-ssi">
+      <summary>LS-SSI ? ????? ??????? ???????? / Task and tool awareness</summary>
+      <button type="button" data-research-command="ssi_scan">???? ????? ?????? / Scan evidence gaps</button>
+      <form data-research="ssi_allow">
+        <label><input name="consent" type="checkbox" required> ????? ??? ?????? ??????? ??????? ??? / Authorize proposed read-only local checks</label>
+        <button>????? ?????? ???????? / Authorize</button>
+      </form>
+      <button type="button" data-research-command="ssi_run">???? ?????? ??????? / Run ready tasks</button>
+      <form data-research="ssi_retry">
+        <label>?????? ???????? / Failed or interrupted task
+          <select name="task" data-ssi-jobs="retry" required></select></label>
+        <label><input name="consent" type="checkbox" required> ????? ??? ????? ?????? ?????? / Approve a bounded retry</label>
+        <button>????? ????? ???????? / Authorize retry</button>
+      </form>
+      <form data-research="ssi_cancel">
+        <label>?????? / Task <select name="task" data-ssi-jobs="cancel" required></select></label>
+        <button>???? ?????? / Cancel task</button>
+      </form>
+      <ul id="research-ssi-jobs"></ul>
+      <pre id="research-ssi-events" aria-live="polite" dir="auto"></pre>
+    </details>
     <form data-research="review">
       <label>قرار المالك لهذا التشغيل / Owner decision
         <select name="decision"><option value="ACCEPT_LOCAL_WORKFLOW">قبول محلي / Accept local workflow</option>
