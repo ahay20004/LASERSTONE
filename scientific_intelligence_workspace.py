@@ -22,7 +22,15 @@ LOCAL_OPERATIONS = {
     "raman_evidence": "LS-RAMAN-01 evidence review | تدقيق أدلة رامان",
 }
 PROVIDERS = {"responses": "APPROVAL_REQUIRED", "codex_sdk": "APPROVAL_REQUIRED",
-             "codex_app_server": "APPROVAL_REQUIRED"}
+             "codex_app_server": "APPROVAL_REQUIRED", "chatgpt_plan": "APPROVAL_REQUIRED"}
+PROVIDER_POLICY = {
+    "gate": "BLOCKED_ZERO_COST",
+    "max_additional_usd_cents": 0,
+    "included_entitlement_verified": False,
+    "paid_fallback": False,
+    "automatic_top_up": False,
+    "paid_retry": False,
+}
 ISSUE_URL = "https://github.com/ahay20004/LASERSTONE/issues/53"
 
 
@@ -92,7 +100,8 @@ class IntelligenceWorkspace:
         with self.edit(project) as state:
             if action == "intelligence_read":
                 return {"project": project, **state, "providers": PROVIDERS, "provider_status": "OFFLINE",
-                        "execution_adapter": "LOCAL_SCIENTIFIC", "streaming_available": False}
+                        "provider_policy": PROVIDER_POLICY, "execution_adapter": "LOCAL_SCIENTIFIC",
+                        "streaming_available": False}
             if action == "intelligence_note":
                 self.event(state, "OWNER_NOTE", {"text": bounded_text(data["text"])})
             elif action == "intelligence_ask":

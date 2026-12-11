@@ -333,7 +333,8 @@
     cancellation.replaceChildren(...jobs.filter(([, job]) => ['AWAITING_APPROVAL', 'APPROVED'].includes(job.status)).map(jobOption));
     intelligence.querySelector('#intelligence-providers').textContent =
       'External provider: ' + record.provider_status + ' · Local executor: ' + record.execution_adapter
-      + ' · Provider streaming: ' + (record.streaming_available ? 'available' : 'unavailable');
+      + ' · Provider streaming: ' + (record.streaming_available ? 'available' : 'unavailable')
+      + ' · Gate: ' + record.provider_policy.gate + ' · USD 0.00';
   }
 
   async function updateWorkspace(action, prepare = () => ({})) {

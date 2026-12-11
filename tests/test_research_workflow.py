@@ -48,8 +48,16 @@ class ResearchWorkflowControls(TestCase):
 
     def test_provider_cannot_use_browser_supplied_grants(self):
         state={"council":{}}
-        ResearchWorkflow.provider(state,{"provider":"codex_app_server","budget_authorized":True,
-                                         "retention_verified":True,"disclosure_authorized":True})
-        self.assertEqual(state["provider_preflight"]["status"],"BLOCKED")
-        self.assertFalse(state["provider_preflight"]["external_agent_run"])
-        self.assertFalse(state["provider_preflight"]["budget_authorized"])
+        for provider in ("responses", "codex_sdk", "codex_app_server", "chatgpt_plan"):
+            with self.subTest(provider=provider):
+                ResearchWorkflow.provider(state, {"provider": provider, "budget_authorized": True,
+                    "retention_verified": True, "disclosure_authorized": True, "max_additional_usd_cents": 500,
+                    "included_entitlement_verified": True, "paid_fallback": True,
+                    "automatic_top_up": True, "paid_retry": True})
+                record = state["provider_preflight"]
+                self.assertEqual(record["status"], "BLOCKED")
+                self.assertEqual(record["gate"], "BLOCKED_ZERO_COST")
+                self.assertEqual(record["max_additional_usd_cents"], 0)
+                for flag in ("external_agent_run", "budget_authorized", "included_entitlement_verified",
+                             "paid_fallback", "automatic_top_up", "paid_retry"):
+                    self.assertFalse(record[flag], flag)

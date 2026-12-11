@@ -16,7 +16,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from council_workspace import CouncilWorkspace
-from scientific_intelligence_workspace import PROVIDERS, bounded_text
+from scientific_intelligence_workspace import PROVIDERS, PROVIDER_POLICY, bounded_text
 from research_studio_v8.docx_input import read_docx_snapshot
 from scientific_sensory import ScientificSensory, change as ssi_change, observe as ssi_observe, emit as ssi_emit
 import scientific_foresight
@@ -311,7 +311,7 @@ class ResearchWorkflow:
             raise ValueError("Select a supported provider for the routed task")
         state["provider_preflight"] = {"provider":data["provider"],"mode":"OFFLINE_PREFLIGHT",
             "provider_account_verified":False,"budget_authorized":False,"retention_verified":False,
-            "disclosure_authorized":False,"status":"BLOCKED","external_agent_run":False}
+            "disclosure_authorized":False,"status":"BLOCKED","external_agent_run":False,**PROVIDER_POLICY}
 
     def retrieve(self,state,folder,data):
         if "import" not in state or data.get("consent") is not True or "public_sources" in state:

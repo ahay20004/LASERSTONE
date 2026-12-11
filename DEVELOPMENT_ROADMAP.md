@@ -4,7 +4,7 @@
 
 - The dialogue submits the existing synthetic optical check for owner approval and records the local engine response against the same task ID. Queued tasks can be cancelled before they enter the engine.
 - Authenticated managed-project dialogue and the opt-in persistent synthetic acceptance case use separate stores. The latter is the only DEV.10 mode intended for the existing private mobile acceptance route. See [the acceptance procedure](LS_UAI_OWNER_ACCEPTANCE.md).
-- Finish provider streaming only after provider, account, budget, retention and disclosure approval. Complete GitHub CLI and physical Android acceptance under the owner's credentials and approved private route.
+- Finish provider streaming only after official owner OAuth, verified model eligibility and included allowance, confirmed retention and verified disabled credit fallback, under the USD 0 cap. Complete GitHub CLI and physical Android acceptance under the owner's credentials and approved private route.
 
 | Workstream | Baseline | Next acceptance step |
 | --- | --- | --- |
