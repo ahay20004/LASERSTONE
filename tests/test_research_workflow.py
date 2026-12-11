@@ -61,3 +61,7 @@ class ResearchWorkflowControls(TestCase):
                 for flag in ("external_agent_run", "budget_authorized", "included_entitlement_verified",
                              "paid_fallback", "automatic_top_up", "paid_retry"):
                     self.assertFalse(record[flag], flag)
+                if provider == "chatgpt_plan":
+                    self.assertEqual(record["oauth"]["authorization_contract"], "LOCAL_SYNTHETIC_PREFLIGHT")
+                    self.assertFalse(record["oauth"]["owner_consent_verified"])
+                    self.assertFalse(record["oauth"]["token_exchange_attempted"])

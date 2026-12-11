@@ -335,6 +335,9 @@
       'External provider: ' + record.provider_status + ' · Local executor: ' + record.execution_adapter
       + ' · Provider streaming: ' + (record.streaming_available ? 'available' : 'unavailable')
       + ' · Gate: ' + record.provider_policy.gate + ' · USD 0.00';
+    const build = intelligence.querySelector('#intelligence-build');
+    build.textContent = record.build_sha256 ? 'Build SHA-256 ' + record.build_sha256 : '';
+    build.dataset.sha256 = record.build_sha256 || '';
   }
 
   async function updateWorkspace(action, prepare = () => ({})) {

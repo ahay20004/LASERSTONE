@@ -23,7 +23,8 @@ SESSION_IDLE_SECONDS = 1800
 
 
 class BrowserCouncil:
-    def __init__(self, *, synthetic, research_root=None, revision="UNKNOWN", uai_acceptance=False):
+    def __init__(self, *, synthetic, research_root=None, revision="UNKNOWN", uai_acceptance=False,
+                 build_sha256=None):
         self.synthetic = synthetic
         self.research_root = ROOT / "research_workbench" if research_root is None else Path(research_root)
         self.sessions = {}
@@ -33,6 +34,7 @@ class BrowserCouncil:
         self.research = ResearchWorkflow(self.research_root, revision)
         self.research_owner_token = environ.get("LASERSTONE_RESEARCH_OWNER_TOKEN", "")
         self.research_authentication = set()
+        self.build_sha256 = build_sha256
         self.acceptance = (IntelligenceWorkspace(synthetic=True, root=self.research_root / "uai-acceptance",
                                                  revision=revision, persistent_fixture=True)
                            if synthetic and uai_acceptance else None)
@@ -93,7 +95,10 @@ class BrowserCouncil:
                         self.intelligence_sessions[session_id] = IntelligenceWorkspace(
                             synthetic=True, root=self.research_root, revision=intelligence.revision)
                     intelligence = self.intelligence_sessions[session_id]
-                return {"result": intelligence.dispatch(action, data, workspace), "record": workspace.snapshot()}
+                result = intelligence.dispatch(action, data, workspace)
+                if action == "intelligence_read":
+                    result.update(revision=intelligence.revision, build_sha256=self.build_sha256)
+                return {"result": result, "record": workspace.snapshot()}
             if action in {"reset", "resume", "restore"}:
                 candidate = CouncilWorkspace()
                 if action == "resume":

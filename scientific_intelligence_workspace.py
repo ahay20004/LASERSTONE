@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 from os import environ
 from pathlib import Path
+import re
 from secrets import token_hex
 from shutil import which
 import sqlite3
@@ -32,6 +33,7 @@ PROVIDER_POLICY = {
     "paid_retry": False,
 }
 ISSUE_URL = "https://github.com/ahay20004/LASERSTONE/issues/53"
+ISSUE_TOKEN = "LASERSTONE_GITHUB_ISSUES_READ_TOKEN"
 
 
 def encode(value):
@@ -91,7 +93,7 @@ class IntelligenceWorkspace:
         if action == "intelligence_run":
             return self.run(project, data["job"])
         if action == "intelligence_issue":
-            if self.synthetic or data.get("consent") is not True:
+            if self.synthetic or set(data) != {"project", "consent"} or data.get("consent") is not True:
                 raise PermissionError("Confirm the read-only GitHub request")
             issue = self.read_issue()
             with self.edit(project) as state:
@@ -178,6 +180,10 @@ class IntelligenceWorkspace:
 
     @staticmethod
     def read_issue():
+        # Dedicated fine-grained credential only. The owner configures repository/Issues read scope.
+        token = environ.get(ISSUE_TOKEN, "")
+        if not re.fullmatch(r"(?:github_pat_|ghs_)[A-Za-z0-9_]{20,300}", token):
+            return {"status": "UNAVAILABLE", "reason": "SCOPED_GITHUB_CREDENTIAL_REQUIRED", "url": ISSUE_URL}
         executable = which("gh")
         if executable is None:
             return {"status": "UNAVAILABLE", "reason": "GITHUB_CLI_MISSING", "url": ISSUE_URL}
@@ -188,8 +194,9 @@ class IntelligenceWorkspace:
                  "--jq", "{number,html_url,state,updated_at}"],
                 stdin=subprocess.DEVNULL, capture_output=True, timeout=6, check=True,
                 env={**{key: value for key, value in environ.items()
-                        if not key.upper().startswith("LASERSTONE_") and key.upper() != "GH_DEBUG"},
-                     "GH_PROMPT_DISABLED": "1"})
+                        if key.upper() in {"SYSTEMROOT", "WINDIR", "PATH", "TMP", "TEMP",
+                                           "SSL_CERT_FILE", "SSL_CERT_DIR"}},
+                     "GH_PROMPT_DISABLED": "1", "GH_TOKEN": token})
             issue = json.loads(completed.stdout)
             if (issue["number"] != 53 or issue["html_url"] != ISSUE_URL
                     or issue["state"] not in {"open", "closed"} or not isinstance(issue["updated_at"], str)):

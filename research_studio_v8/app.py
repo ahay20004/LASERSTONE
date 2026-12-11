@@ -2,6 +2,7 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from email.parser import BytesParser
 from email.policy import default
+from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
@@ -246,8 +247,11 @@ def create_server(*, platform=False, synthetic_only=False, port=0, tailnet_acces
             if checkout_identity() != revision:
                 raise ValueError("Source changed while building the platform")
             server.platform_revision = revision[0]
+            assets = {path: sha256(body).hexdigest() for path, (body, _) in server.platform_assets.items()}
+            server.platform_build_sha256 = sha256(json.dumps(assets, sort_keys=True).encode("ascii")).hexdigest()
             server.browser_council = BrowserCouncil(synthetic=synthetic_only, revision=revision[0],
-                                                   research_root=research_root, uai_acceptance=uai_acceptance)
+                                                   research_root=research_root, uai_acceptance=uai_acceptance,
+                                                   build_sha256=server.platform_build_sha256)
         except Exception:
             server.server_close()
             raise

@@ -312,6 +312,10 @@ class ResearchWorkflow:
         state["provider_preflight"] = {"provider":data["provider"],"mode":"OFFLINE_PREFLIGHT",
             "provider_account_verified":False,"budget_authorized":False,"retention_verified":False,
             "disclosure_authorized":False,"status":"BLOCKED","external_agent_run":False,**PROVIDER_POLICY}
+        if data["provider"] == "chatgpt_plan":
+            from siwc_readiness import offline_preflight
+
+            state["provider_preflight"]["oauth"] = offline_preflight()
 
     def retrieve(self,state,folder,data):
         if "import" not in state or data.get("consent") is not True or "public_sources" in state:

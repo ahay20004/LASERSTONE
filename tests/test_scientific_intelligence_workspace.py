@@ -97,20 +97,36 @@ class ScientificIntelligenceWorkspaceTests(unittest.TestCase):
 
     def test_github_only_reads_fixed_issue_on_consent(self):
         from types import SimpleNamespace
-        with patch("scientific_intelligence_workspace.which", return_value="gh.exe"), patch(
+        with patch.dict(environ, {"LASERSTONE_GITHUB_ISSUES_READ_TOKEN": "github_pat_" + "A" * 40,
+                                 "GH_TOKEN": "ambient-token", "GH_ENTERPRISE_TOKEN": "ambient-enterprise"}), patch(
+            "scientific_intelligence_workspace.which", return_value="gh.exe"), patch(
             "scientific_intelligence_workspace.subprocess.run", return_value=SimpleNamespace(
                 stdout=b'{"number":53,"html_url":"https://github.com/ahay20004/LASERSTONE/issues/53",'
                        b'"state":"open","updated_at":"2026-12-11T14:00:00Z"}')
         ) as command:
             with self.assertRaises(PermissionError):
                 self.perform("issue", consent=False)
+            for method in ("POST", "PATCH", "PUT", "DELETE"):
+                with self.assertRaises(PermissionError):
+                    self.perform("issue", consent=True, method=method)
+            with self.assertRaises(PermissionError):
+                self.perform("issue", consent=True, text="Do not send this value")
             command.assert_not_called()
-            self.perform("issue", consent=True, text="Do not send this value", project="general")
+            self.perform("issue", consent=True)
         args = command.call_args.args[0]
         self.assertIn("GET", args)
         self.assertIn("repos/ahay20004/LASERSTONE/issues/53", args)
-        self.assertNotIn("Do not send this value", args)
+        self.assertNotIn("github_pat_" + "A" * 40, args)
+        self.assertEqual(command.call_args.kwargs["env"]["GH_TOKEN"], "github_pat_" + "A" * 40)
+        self.assertNotIn("GH_ENTERPRISE_TOKEN", command.call_args.kwargs["env"])
         self.assertEqual(self.perform("read")["events"][-1]["data"]["status"], "VERIFIED")
+
+    def test_ambient_github_cli_credentials_are_not_used(self):
+        with patch.dict(environ, {"LASERSTONE_GITHUB_ISSUES_READ_TOKEN": "", "GH_TOKEN": "unscoped"}), patch(
+            "scientific_intelligence_workspace.subprocess.run"
+        ) as process:
+            self.assertEqual(self.perform("issue", consent=True)["reason"], "SCOPED_GITHUB_CREDENTIAL_REQUIRED")
+            process.assert_not_called()
 
     def test_managed_project_isolation_and_owner_only_github(self):
         credential = "synthetic-test-owner-token-for-access"
