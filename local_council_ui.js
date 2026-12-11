@@ -228,6 +228,22 @@
         JSON.stringify({baseline:memory.baseline,current:memory.current_metrics},null,2) : '';
     }
 
+    function showDiscovery(discovery) {
+      const status = research.querySelector('#research-sdp-status');
+      const trace = research.querySelector('#research-sdp-trace');
+      const metrics = research.querySelector('#research-sdp-metrics');
+      status.textContent = discovery ?
+        '????? ??????? ???????? / Local master for owner review: ' +
+          discovery.deliverable.master_path : '';
+      trace.replaceChildren(...(discovery?.traceability_nodes || []).map(row => {
+        const item = document.createElement('li');
+        item.textContent = row.id + ' ? ' + row.kind + ' ? ' + row.statement +
+          (row.links.length ? ' (' + row.links.join(', ') + ')' : '');
+        return item;
+      }));
+      metrics.textContent = discovery ? JSON.stringify(discovery.metrics,null,2) : '';
+    }
+
     async function researchAction(action, values = {}) {
       if (pending) return;
       pending = true;
@@ -242,6 +258,7 @@
           result.textContent = '';
           showSensory(null);
           showForesight(null);
+          showDiscovery(null);
         } else if (action === 'auth') {
           await refreshProjects(remembered);
           researchActions.hidden = false;
@@ -251,6 +268,7 @@
         if (payload.result.id) {
           showSensory(payload.result.ssi);
           showForesight(payload.result.sfi);
+          showDiscovery(payload.result.sdp);
           remembered = payload.result.id;
           try { sessionStorage.setItem('laserstone-research-project', remembered); } catch {}
         }
@@ -266,13 +284,14 @@
           result.textContent = '';
           showSensory(null);
           showForesight(null);
+          showDiscovery(null);
         }
       } finally {
         pending = false;
       }
     }
 
-    selection.addEventListener('change', () => { result.textContent = ''; showSensory(null); showForesight(null); });
+    selection.addEventListener('change', () => { result.textContent = ''; showSensory(null); showForesight(null); showDiscovery(null); });
     for (const form of research.querySelectorAll('form[data-research]')) {
       form.addEventListener('submit', event => {
         event.preventDefault();
