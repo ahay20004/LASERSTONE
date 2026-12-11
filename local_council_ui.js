@@ -199,6 +199,35 @@
           event.kind + (event.task ? ' ? ' + event.task : '')).join('\\n');
     }
 
+    function showForesight(memory) {
+      const items = Object.values(memory?.signals || {});
+      const list = research.querySelector('#research-sfi-signals');
+      list.replaceChildren(...items.map(signal => {
+        const item = document.createElement('li');
+        const summary = document.createElement('strong');
+        summary.textContent = signal.title + ' ? ' + signal.status + ' ? ' + signal.review_status;
+        item.append(summary);
+        const reason = document.createElement('p');
+        reason.textContent = signal.reason + ' ' + signal.action;
+        item.append(reason);
+        const limits = document.createElement('small');
+        limits.textContent = signal.applicability + ' ? ' + signal.uncertainty +
+          ' ? Review by ' + signal.review_due;
+        item.append(limits);
+        for (const conflict of signal.counterevidence) {
+          const detail = document.createElement('p');
+          detail.textContent = conflict.observation + ' ' + conflict.resolution;
+          item.append(detail);
+        }
+        return item;
+      }));
+      const select = research.querySelector('#research-sfi-review-signal');
+      select.replaceChildren(...items.filter(signal =>
+        ['ISSUED', 'ABSTAINED'].includes(signal.status)).map(s => new Option(s.title,s.signal_id)));
+      research.querySelector('#research-sfi-metrics').textContent = memory ?
+        JSON.stringify({baseline:memory.baseline,current:memory.current_metrics},null,2) : '';
+    }
+
     async function researchAction(action, values = {}) {
       if (pending) return;
       pending = true;
@@ -212,6 +241,7 @@
           selection.replaceChildren();
           result.textContent = '';
           showSensory(null);
+          showForesight(null);
         } else if (action === 'auth') {
           await refreshProjects(remembered);
           researchActions.hidden = false;
@@ -220,6 +250,7 @@
         }
         if (payload.result.id) {
           showSensory(payload.result.ssi);
+          showForesight(payload.result.sfi);
           remembered = payload.result.id;
           try { sessionStorage.setItem('laserstone-research-project', remembered); } catch {}
         }
@@ -234,13 +265,14 @@
           selection.replaceChildren();
           result.textContent = '';
           showSensory(null);
+          showForesight(null);
         }
       } finally {
         pending = false;
       }
     }
 
-    selection.addEventListener('change', () => { result.textContent = ''; showSensory(null); });
+    selection.addEventListener('change', () => { result.textContent = ''; showSensory(null); showForesight(null); });
     for (const form of research.querySelectorAll('form[data-research]')) {
       form.addEventListener('submit', event => {
         event.preventDefault();

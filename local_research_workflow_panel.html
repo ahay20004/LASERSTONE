@@ -62,6 +62,23 @@
       <ul id="research-ssi-jobs"></ul>
       <pre id="research-ssi-events" aria-live="polite" dir="auto"></pre>
     </details>
+    <details id="research-sfi">
+      <summary>LS-SFI ? ???????? ??????? ???????? ?????? / Scientific signals and early warning</summary>
+      <button type="button" data-research-command="sfi_refresh">???? ?????? ????????? / Check current evidence and signals</button>
+      <ul id="research-sfi-signals"></ul>
+      <details><summary>?? ?????? ??????? ?????? / Baseline and case metrics</summary>
+        <pre id="research-sfi-metrics" dir="auto"></pre>
+      </details>
+      <form data-research="sfi_review">
+        <label>??????? / Signal <select name="signal" id="research-sfi-review-signal" required></select></label>
+        <label>???????? / Review
+          <select name="decision"><option value="ACKNOWLEDGE">????? ??????? / Acknowledge</option>
+            <option value="REQUEST_EVIDENCE">???? ???? / Request evidence</option>
+            <option value="RETRACT">???? ??????? / Retract</option></select></label>
+        <label>???????? / Rationale <textarea name="reason" required maxlength="4000"></textarea></label>
+        <button>???? ?????? ??????? / Record signal review</button>
+      </form>
+    </details>
     <form data-research="review">
       <label>قرار المالك لهذا التشغيل / Owner decision
         <select name="decision"><option value="ACCEPT_LOCAL_WORKFLOW">قبول محلي / Accept local workflow</option>

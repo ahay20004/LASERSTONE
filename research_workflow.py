@@ -1,6 +1,8 @@
 """Owner-only orchestration for a persistent, local research project."""
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, contextmanager
+from csv import DictReader
+from io import StringIO
 from datetime import datetime, timezone
 from hashlib import sha256
 from io import BytesIO
@@ -16,7 +18,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from council_workspace import CouncilWorkspace
 from scientific_intelligence_workspace import PROVIDERS, bounded_text
 from research_studio_v8.docx_input import read_docx_snapshot
-from scientific_sensory import ScientificSensory, change as ssi_change, observe as ssi_observe
+from scientific_sensory import ScientificSensory, change as ssi_change, observe as ssi_observe, emit as ssi_emit
+import scientific_foresight
 
 SIZE_LIMIT = 25_000_000
 HEX = re.compile(r"[a-f0-9]{64}")
@@ -127,9 +130,31 @@ class ResearchWorkflow:
                 return state
         identifier = data.get("project")
         if action == "ssi_run":
-            return self.sensory.run(identifier)
+            previous = self.sensory.run(identifier)
+            if not any(job["status"]=="VERIFIED" for job in previous["ssi"]["jobs"].values()):
+                return previous
+            with self.project(identifier) as (db, folder, state):
+                if self.refresh_foresight(state,folder):
+                    self.save(db,state,"SFI_EVIDENCE_UPDATED")
+                return state
         with self.project(identifier) as (db,folder,state):
             if action == "read":
+                if ("sfi" in state or any(job["status"]=="VERIFIED"
+                        for job in state.get("ssi",{}).get("jobs",{}).values())):
+                    if self.refresh_foresight(state,folder):
+                        self.save(db,state,"SFI_EVIDENCE_UPDATED")
+                return state
+            if action in {"sfi_refresh","sfi_review"}:
+                revised = self.refresh_foresight(state,folder)
+                if action == "sfi_review":
+                    reviewed = scientific_foresight.review(state,data["signal"],data["decision"],
+                                                           bounded_text(data["reason"]))
+                    if reviewed and "ssi" in state:
+                        ssi_emit(state["ssi"],"TASK_SENSOR","SFI_SIGNAL_REVIEWED",
+                                 detail={"decision":data["decision"]})
+                    revised = reviewed or revised
+                if revised:
+                    self.save(db,state,action.upper())
                 return state
             if action.startswith("ssi_"):
                 if ssi_change(state,action,data):
@@ -159,6 +184,38 @@ class ResearchWorkflow:
                 raise ValueError("Unsupported research action")
             self.save(db,state,action.upper())
             return state
+
+    @staticmethod
+    def refresh_foresight(state,folder):
+        run = state.get("run",{})
+        intake = state.get("import",{})
+        context = {"status":"UNAVAILABLE"}
+        if "directory" in run and "directory" in intake:
+            try:
+                source = inside(inside(folder,intake["directory"]),"source")
+                numerical = inside(folder,run["directory"])
+                expected = run["outputs"]
+                manifest = sha(read(inside(source,"retrieval.json")))
+                observed = outputs(numerical)
+                if manifest != run["source_manifest_sha256"] or observed != expected:
+                    context = {"status":"MISMATCH","observed_manifest":manifest,"expected_manifest":run["source_manifest_sha256"],
+                               "changed_outputs":sorted(name for name in observed.keys()|expected.keys()
+                                                        if observed.get(name)!=expected.get(name))}
+                else:
+                    analysis = read(inside(numerical,"analysis.json"))
+                    table = read(inside(numerical,"screening_scores.csv"))
+                    if sha(analysis) != expected["analysis.json"] or sha(table) != expected["screening_scores.csv"]:
+                        context = {"status":"MISMATCH","reason":"Evidence changed during inspection."}
+                    else:
+                        context = {"status":"MATCHED","shape_cases":len(json.loads(analysis)["pcad_comparisons"]),
+                                   "weighted_rows":sum(1 for _ in DictReader(StringIO(table.decode("utf-8"))))}
+            except (OSError,ValueError,KeyError,TypeError):
+                context = {"status":"UNAVAILABLE"}
+        changed = scientific_foresight.refresh(state,context)
+        if changed and "ssi" in state:
+            ssi_emit(state["ssi"],"TASK_SENSOR","SFI_SIGNALS_UPDATED",
+                     detail={"policy":scientific_foresight.POLICY,"artifact_status":context["status"]})
+        return changed
 
     @staticmethod
     def save(db,state,event):
