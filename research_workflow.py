@@ -1,4 +1,5 @@
 """Owner-only orchestration for a persistent, local research project."""
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -23,12 +24,14 @@ FILE_NAME = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,135}")
 ENGINE_ID = "pigment_absorption"
 ENGINE_MODULE = "projects.paper2.pigment_screening"
 
-# A fixed public download. Neither the query nor the headers receive project data.
+# Fixed public downloads. Requests do not include research context or owner credentials.
+PHOTOCHEMCAD_URL = "https://www.photochemcad.com/downloads/databases/natural-chlorophylls"
+PUBLISHER_URL = "https://ars.els-cdn.com/content/image/1-s2.0-S2352340919302264"
 PUBLIC_SOURCES = {
-    "publisher_carotenoids": (
-        "mmc2.txt",
-        "https://ars.els-cdn.com/content/image/1-s2.0-S2352340919302264-mmc2.txt",
-    ),
+    **{f"{record}.absorption.txt": f"{PHOTOCHEMCAD_URL}/{record}/{record}.absorption.txt"
+       for record in ("NCHL001", "NCHL002", "NCHL008")},
+    "mmc2.txt": f"{PUBLISHER_URL}-mmc2.txt",
+    "publisher-mmc3.txt": f"{PUBLISHER_URL}-mmc3.txt",
 }
 
 
@@ -215,27 +218,31 @@ class ResearchWorkflow:
             "disclosure_authorized":False,"status":"BLOCKED","external_agent_run":False}
 
     def retrieve(self,state,folder,data):
-        if "import" not in state or data.get("consent") is not True or "public_source" in state:
+        if "import" not in state or data.get("consent") is not True or "public_sources" in state:
             raise PermissionError("An explicit, unused public source authorization is required")
-        filename,url = PUBLIC_SOURCES[data["source"]]
         target = inside(folder,state["import"]["directory"])
         source = inside(target,"source")
-        manifest = read(source/"retrieval.json")
-        if sha(manifest) != state["import"]["source_manifest_sha256"]:
+        raw_manifest = read(inside(source,"retrieval.json"))
+        if sha(raw_manifest) != state["import"]["source_manifest_sha256"]:
             raise ValueError("Input manifest was changed")
-        entry = json.loads(manifest)[filename]
-        if entry["url"] != url:
-            raise PermissionError("Public source is not present in the imported manifest")
-        downloaded = get_public_bytes(url)
-        if sha(downloaded) != entry["sha256"] or downloaded != read(inside(source,filename)):
-            raise ValueError("Public source bytes differ from the imported evidence")
+        manifest = json.loads(raw_manifest)
+        if any(manifest.get(name,{}).get("url") != url for name,url in PUBLIC_SOURCES.items()):
+            raise PermissionError("A public source is missing from the imported manifest")
         directory = self.new_folder(folder,"retrieval")
-        put(inside(directory,filename),downloaded)
-        state["public_source"] = {"id":data["source"],"directory":directory.name,
-            "url":url,"sha256":sha(downloaded),"matched_original":True,"request":"PUBLIC_GET_ONLY"}
+        receipts = []
+        with ThreadPoolExecutor(max_workers=len(PUBLIC_SOURCES)) as executor:
+            downloads = executor.map(get_public_bytes,PUBLIC_SOURCES.values())
+            for (filename,url),downloaded in zip(PUBLIC_SOURCES.items(),downloads):
+                digest = sha(downloaded)
+                if digest != manifest[filename]["sha256"] or downloaded != read(inside(source,filename)):
+                    raise ValueError("Public source bytes differ from the imported evidence")
+                put(inside(directory,filename),downloaded)
+                receipts.append({"file":filename,"url":url,"sha256":digest})
+        state["public_sources"] = {"directory":directory.name,"receipts":receipts,
+                                   "matched_original":True,"request":"PUBLIC_GET_ONLY"}
 
     def run(self,state,folder,data):
-        if ("council" not in state or "public_source" not in state or "run" in state
+        if ("council" not in state or "public_sources" not in state or "run" in state
                 or data.get("consent") is not True or data.get("engine") != ENGINE_ID):
             raise PermissionError("The registered engine requires source verification and explicit local approval")
         from projects.paper2 import pigment_screening
@@ -290,7 +297,7 @@ class ResearchWorkflow:
             for name in state["run"]["outputs"]:
                 archive.writestr(name,read(run/name))
             archive.writestr("acceptance-evidence.json", json_bytes({
-                "intake":state["import"],"council":state["council"],"public_source":state["public_source"],
+                "intake":state["import"],"council":state["council"],"public_sources":state["public_sources"],
                 "provider_preflight":state.get("provider_preflight"),"run":state["run"],
                 "verification":state["verification"],"studio_audit":audit,"publication":"HOLD",
                 "owner_acceptance":"PENDING"}))
