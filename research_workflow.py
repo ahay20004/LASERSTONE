@@ -195,10 +195,16 @@ class ResearchWorkflow:
                 source = inside(inside(folder,intake["directory"]),"source")
                 numerical = inside(folder,run["directory"])
                 expected = run["outputs"]
-                manifest = sha(read(inside(source,"retrieval.json")))
+                manifest_bytes = read(inside(source,"retrieval.json"))
+                manifest = sha(manifest_bytes)
+                changed_sources = []
+                if manifest == run["source_manifest_sha256"]:
+                    changed_sources = sorted(name for name,entry in json.loads(manifest_bytes).items()
+                                             if sha(read(inside(source,name))) != entry["sha256"])
                 observed = outputs(numerical)
-                if manifest != run["source_manifest_sha256"] or observed != expected:
+                if manifest != run["source_manifest_sha256"] or changed_sources or observed != expected:
                     context = {"status":"MISMATCH","observed_manifest":manifest,"expected_manifest":run["source_manifest_sha256"],
+                               "changed_sources":changed_sources,
                                "changed_outputs":sorted(name for name in observed.keys()|expected.keys()
                                                         if observed.get(name)!=expected.get(name))}
                 else:

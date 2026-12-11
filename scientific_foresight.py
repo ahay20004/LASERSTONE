@@ -157,8 +157,7 @@ def baseline(state, signals, refs, verified, context, now):
     numerical = verified.get("numerical_check",{})
     memory = state.get("ssi",{})
     complete_numerical = numerical.get("status") == "PASS"
-    related = {event["task"] for event in memory.get("events",[])
-               if event["kind"]=="SUPPORT_PROPOSED"}
+    related = set(memory.get("jobs",{}))
     waves = memory.get("waves",[])
     metrics = {
         "evidence_traceability":ratio(sum(any(x.get("analysis_sha256") for x in i["evidence"])

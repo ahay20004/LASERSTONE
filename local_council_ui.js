@@ -200,7 +200,7 @@
     }
 
     function showForesight(memory) {
-      const items = Object.values(memory?.signals || {});
+      const items = Object.values(memory?.signals || {}).sort((a,b) => a.kind.localeCompare(b.kind));
       const list = research.querySelector('#research-sfi-signals');
       list.replaceChildren(...items.map(signal => {
         const item = document.createElement('li');

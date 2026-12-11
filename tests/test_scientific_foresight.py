@@ -1,6 +1,10 @@
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from research_workflow import ResearchWorkflow, json_bytes, sha
 
 import scientific_foresight as sfi
 
@@ -82,3 +86,29 @@ class ScientificForesightTests(unittest.TestCase):
         self.assertEqual(memory["signals"]["early_warning"]["status"],"ISSUED")
         self.assertIn("Hold downstream",memory["signals"]["early_warning"]["action"])
         self.assertTrue(any(h["signal"]["counterevidence"] for h in memory["history"]))
+
+    def test_source_bytes_are_rechecked_even_if_manifest_is_unchanged(self):
+        with TemporaryDirectory() as directory:
+            folder = Path(directory).resolve()
+            source = folder/"input"/"source"
+            run = folder/"run"
+            source.mkdir(parents=True)
+            run.mkdir()
+            sample = source/"sample.txt"
+            sample.write_bytes(b"accepted content")
+            manifest = json_bytes({"sample.txt":{"sha256":sha(sample.read_bytes())}})
+            (source/"retrieval.json").write_bytes(manifest)
+            analysis = json_bytes({"pcad_comparisons":[]})
+            table = b"a,b\n1,2\n"
+            (run/"analysis.json").write_bytes(analysis)
+            (run/"screening_scores.csv").write_bytes(table)
+            state = {"id":"temporary","import":{"directory":"input"},"run":{
+                 "directory":"run","source_manifest_sha256":sha(manifest),
+                 "outputs":{"analysis.json":sha(analysis),"screening_scores.csv":sha(table)}}}
+            self.assertTrue(ResearchWorkflow.refresh_foresight(state,folder))
+            self.assertEqual(state["sfi"]["current_metrics"]["dataset"]["artifact_integrity"],"MATCHED")
+            sample.write_bytes(b"altered content")
+            self.assertTrue(ResearchWorkflow.refresh_foresight(state,folder))
+            warning = state["sfi"]["signals"]["early_warning"]
+            self.assertEqual(warning["status"],"ISSUED")
+            self.assertEqual(warning["counterevidence"][0]["evidence"]["changed_sources"],["sample.txt"])
