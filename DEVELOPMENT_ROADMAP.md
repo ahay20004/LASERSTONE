@@ -78,3 +78,7 @@ Use `be7cc3f` for browser Council acceptance. The phone layout supports the synt
 Use `0981592` for the local dialogue and approved operation workflow. Reserve authenticated model calls and Codex approval forwarding for a separately authorized, synthetic provider pilot. [Provider options and approval requirements](SCIENTIFIC_INTELLIGENCE_WORKSPACE.md)
 
 Use fac8711 for the overnight candidate. The Raman project audit and offline approval inspection run inside the existing Council workflow. Author-confirmed indicator definitions, provider authentication, private mobile access and independent experimental validation remain explicit gates. [Overnight delivery](OVERNIGHT_SCIENTIFIC_PRODUCTION_REPORT.md)
+
+## Issue 53 local research acceptance
+
+Resume from the owner-gated workflow described in [the local research guide](ISSUE_53_LOCAL_RESEARCH_WORKFLOW.md). Keep the retained real local candidate available for owner review, then verify private access with an authorized physical mobile device and a separate unauthorized identity. Enable any external agent execution only after an independently verified provider account, approved budget, retention policy and specific disclosure scope are available. Scientific and publication approvals remain separate.
