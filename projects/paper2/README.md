@@ -38,3 +38,20 @@ their own. Pearson correlation is not a repeatability or uncertainty estimate.
 
 A G6 metadata PASS confirms required fields are present, not that hashes were
 verified against original bytes or that the scientific results are correct.
+
+## Solvent-aware absorption benchmark
+
+Run the local benchmark from the repository root with an authorized source folder
+containing the checksummed publisher exports and their provenance manifest:
+
+```sh
+python -m projects.paper2.pigment_screening SOURCE_DIRECTORY OUTPUT_DIRECTORY
+```
+
+The benchmark uses G2 input validation, G4 numerical sensitivity and the G3 claims
+boundary without changing those gates. Outputs include normalized shape metrics,
+comparisons within identical solvent formulations, and a comparison between
+peak proximity and finite-bandwidth absorption. A separate calculation shows the
+effect of reintroducing source rows flagged by the article table checks.
+Interpret scenario ranks as calculations from published absorption, with separate
+experimental evidence required for device behavior and repeatability.
