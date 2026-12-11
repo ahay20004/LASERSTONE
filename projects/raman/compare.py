@@ -51,6 +51,37 @@ def _cosine(reference, subject):
     return max(-1.0, min(1.0, similarity))
 
 
+def peak_match_summary(reference, subject, tolerance):
+    """Directional and matched-union fractions for one-to-one peak matches."""
+    left = sorted(set(map(_finite, reference)))
+    right = sorted(set(map(_finite, subject)))
+    bound = _finite(tolerance)
+    if bound < 0:
+        raise ValueError("Peak tolerance must be nonnegative")
+    matched = _matches(left, right, bound)
+    union = len(left) + len(right) - matched
+    return {"matched": matched, "reference": len(left), "subject": len(right),
+            "directional": matched / len(left) if left else None,
+            "symmetric": matched / union if union else None}
+
+
+def bounded_cosine(reference, subject, maximum_lag_samples):
+    """Use a common interior for fixed and lag-optimized waveform comparison."""
+    if type(maximum_lag_samples) is not int or not 0 <= maximum_lag_samples <= 32:
+        raise ValueError("Use an integer bounded lag from 0 to 32 samples")
+    left, right = tuple(map(_finite, reference)), tuple(map(_finite, subject))
+    cut = maximum_lag_samples
+    if len(left) != len(right) or len(left) - 2 * cut < 3:
+        raise ValueError("Use the same grid with at least three interior samples")
+    stop = len(left) - cut
+    scores = [(lag, _cosine(left[cut:stop], right[cut + lag:stop + lag]))
+              for lag in range(-cut, cut + 1)]
+    available = [(lag, value) for lag, value in scores if value is not None]
+    best = max(available, key=lambda pair: (pair[1], -abs(pair[0]), -pair[0])) if available else (None, None)
+    return {"fixed": scores[cut][1], "optimized": best[1], "lag_samples": best[0],
+            "interior_points": stop - cut, "shift_cause_identified": False}
+
+
 def _marker(axis, values, numerator, denominator, radius, floor, minimum_height):
     heights = []
     for center in (numerator, denominator):
@@ -73,7 +104,8 @@ def _marker(axis, values, numerator, denominator, radius, floor, minimum_height)
 
 
 def compare_spectra(reference, subject, *, reference_kind, subject_kind,
-                    tolerance, minimum_height, marker=None, minimum_denominator=None):
+                    tolerance, minimum_height, marker=None, minimum_denominator=None,
+                    maximum_lag_samples=None):
     """Return descriptive scores and an optional guarded peak-height ratio."""
     if reference_kind not in ORIGINS or subject_kind not in ORIGINS:
         raise ValueError('Declare the origin of both spectra')
@@ -99,8 +131,7 @@ def compare_spectra(reference, subject, *, reference_kind, subject_kind,
          if values[i] >= minimum_height and values[i - 1] < values[i] > values[i + 1]]
         for values in (a, b)
     ]
-    matched = _matches(peaks[0], peaks[1], tolerance)
-    union = sum(map(len, peaks)) - matched
+    counts = peak_match_summary(peaks[0], peaks[1], tolerance)
     result = {
         'scope': 'DESCRIPTIVE_LOCAL_SPECTRAL_COMPARISON',
         'source': {'reference': {'kind': reference_kind, 'sha256': reference_hash},
@@ -108,9 +139,9 @@ def compare_spectra(reference, subject, *, reference_kind, subject_kind,
         'grid_points': len(axis),
         'tolerance_cm_inverse': str(tolerance), 'minimum_height': str(minimum_height),
         'reference_peak_count': len(peaks[0]), 'subject_peak_count': len(peaks[1]),
-        'matched_peak_count': matched,
-        'directional_fraction': matched / len(peaks[0]) if peaks[0] else None,
-        'matched_union_fraction': matched / union if union else None,
+        'matched_peak_count': counts['matched'],
+        'directional_fraction': counts['directional'],
+        'matched_union_fraction': counts['symmetric'],
         'fixed_grid_cosine': _cosine(a, b),
         'project_independent_physical_validation': 'NOT_ESTABLISHED',
     }
@@ -121,6 +152,14 @@ def compare_spectra(reference, subject, *, reference_kind, subject_kind,
             'reference': _marker(axis, a, numerator, denominator, radius, floor, minimum_height),
             'subject': _marker(axis, b, numerator, denominator, radius, floor, minimum_height),
         }
+    if maximum_lag_samples is not None:
+        grid_step = axis[1] - axis[0]
+        if any(right - left != grid_step for left, right in zip(axis, axis[1:])):
+            raise ValueError('Bounded alignment requires constant wavenumber spacing')
+        alignment = bounded_cosine(a, b, maximum_lag_samples)
+        lag = alignment['lag_samples']
+        alignment['lag_cm_inverse'] = str(lag * grid_step) if lag is not None else None
+        result['bounded_cosine'] = alignment
     return result
 
 
@@ -134,6 +173,8 @@ def main():
     parser.add_argument('--minimum-height', required=True)
     parser.add_argument('--marker', nargs=3, metavar=('NUMERATOR', 'DENOMINATOR', 'HALF_WINDOW'))
     parser.add_argument('--minimum-denominator')
+    parser.add_argument('--maximum-lag-samples', type=int,
+                        help='Opt in to alignment diagnostics on a uniform common grid')
     try:
         report = compare_spectra(**vars(parser.parse_args()))
     except (OSError, ValueError, ArithmeticError) as error:
