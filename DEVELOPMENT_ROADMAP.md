@@ -86,3 +86,7 @@ Resume from the owner-gated workflow described in [the local research guide](ISS
 ## Issue 53 LS-SSI extension
 
 Continue from the [LS-SSI workflow](LS_SSI_LOCAL_WORKFLOW.md) using the saved project context and its verified local receipts. The remaining operational gates are an explicit owner acceptance, a private test from an authorized physical mobile device, and proof of provider account, budget, retention and disclosure authority before any live provider call. Independent physical evidence and publication approval remain separate.
+
+## Issue 53 LS-SFI extension
+
+Resume the preserved private SFI case using the owner-gated project interface. Review the warning and its counterevidence, confirm outcome definitions and thresholds before making a performance claim, and gather independently adjudicated prospective outcomes for a temporal holdout. Authorized physical mobile access, external provider activation and release keep their separate approvals. Prior checkpoints remain available at the local `local/issue-53-85f1a42` and `local/issue-53-c6c3a5b` tags.
