@@ -97,6 +97,7 @@ def render_council(synthetic):
         "DOCUMENTS": options(SYNTHETIC_DOCUMENTS if synthetic else DOCUMENTS),
         "MODEL": model,
         "PROJECTS": projects,
+        "RESEARCH": "" if synthetic else (ROOT / "local_research_workflow_panel.html").read_text(encoding="utf-8-sig"),
     }
     for key, value in values.items():
         template = template.replace("{{" + key + "}}", value)

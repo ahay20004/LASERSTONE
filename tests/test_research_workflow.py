@@ -1,0 +1,55 @@
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from unittest.mock import patch
+
+from council_browser import BrowserCouncil
+from research_workflow import ResearchWorkflow
+
+
+class ResearchWorkflowControls(TestCase):
+    def call(self,council,session,action,**data):
+        return council.dispatch({"session":session,"action":action,"data":data})
+
+    def test_owner_isolation_restart_and_default_deny(self):
+        with TemporaryDirectory() as folder, patch.dict(os.environ,{"LASERSTONE_RESEARCH_OWNER_TOKEN":"a"*40}):
+            root=Path(folder).resolve()
+            council=BrowserCouncil(synthetic=False,research_root=root)
+            first=self.call(council,None,"connect")["session"]
+            second=self.call(council,None,"connect")["session"]
+            with self.assertRaises(PermissionError):
+                self.call(council,first,"research_create",title="Fixture")
+            with self.assertRaises(PermissionError):
+                self.call(council,first,"research_auth",token="b"*40)
+            self.call(council,first,"research_auth",token="a"*40)
+            project=self.call(council,first,"research_create",title="Fixture")["result"]["id"]
+            with self.assertRaises(PermissionError):
+                self.call(council,second,"research_read",project=project)
+            with self.assertRaises(PermissionError):
+                self.call(council,first,"research_run",project=project,consent=True,engine="pigment_absorption")
+            with self.assertRaises(ValueError):
+                self.call(council,first,"research_import",project=project,consent=True,package="../outside")
+            restarted=BrowserCouncil(synthetic=False,research_root=root)
+            with self.assertRaises(PermissionError):
+                self.call(restarted,first,"research_read",project=project)
+            session=self.call(restarted,None,"connect")["session"]
+            self.call(restarted,session,"research_auth",token="a"*40)
+            state=self.call(restarted,session,"research_read",project=project)["result"]
+            self.assertEqual(state["owner_acceptance"],"PENDING")
+            self.assertEqual(state["publication"],"HOLD")
+            self.call(restarted,session,"research_lock")
+            with self.assertRaises(PermissionError):
+                self.call(restarted,session,"research_read",project=project)
+            synthetic=BrowserCouncil(synthetic=True,research_root=root)
+            session=self.call(synthetic,None,"connect")["session"]
+            with self.assertRaises(PermissionError):
+                self.call(synthetic,session,"research_auth",token="a"*40)
+
+    def test_provider_cannot_use_browser_supplied_grants(self):
+        state={"council":{}}
+        ResearchWorkflow.provider(state,{"provider":"codex_app_server","budget_authorized":True,
+                                         "retention_verified":True,"disclosure_authorized":True})
+        self.assertEqual(state["provider_preflight"]["status"],"BLOCKED")
+        self.assertFalse(state["provider_preflight"]["external_agent_run"])
+        self.assertFalse(state["provider_preflight"]["budget_authorized"])

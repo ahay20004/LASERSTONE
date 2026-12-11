@@ -1,0 +1,11 @@
+# Local research workflow
+
+Run the unified Windows launcher with `LASERSTONE_RESEARCH_OWNER_TOKEN` set in the launching process to a private random token of 32–256 characters. Keep the token out of source files, command-line arguments, and shared logs. Open the Advisory Council, then **Private research workflow**, and unlock the new panel. The existing Windows and synthetic launch paths keep their prior behavior when the token is absent. The research panel accepts the token only on the desktop loopback origin. Synthetic and tailnet preview mode excludes private research.
+
+Create a project and select its name in the panel. The project stores its identity and stage history in the ignored local research workbench. After restart, unlock again and use **Resume project**. Separate projects retain separate immutable snapshots, output directories and acceptance decisions.
+
+Stage a reviewed package as a direct child of `research_workbench` and enter its folder name. The package needs a `delivery_verification.json` with the approved master SHA-256, an `owner_package_manifest.json` with the source manifest digest, one DOCX matching that master digest, and `source/retrieval.json` plus its SHA-256-bound source files. Intake copies the checked bytes into the new project. The registered absorption workflow expects the publisher spectra and archive comparator identified by the engine. Route the task to the local Council, inspect provider preflight, retrieve the authorized public publisher file, explicitly approve the local engine, cross-check the calculations, and assemble the deliverable.
+
+Provider preflight is offline. Account, budget, retention and disclosure require trusted evidence and explicit authorization before live execution. Client assertions do not grant any of these permissions. Public-source verification uses a fixed publisher URL and a byte check against the imported receipt. The Council state does not attest that human or AI reviewers independently reviewed the task.
+
+The review package gives absolute local paths to one editable master and a separate evidence ZIP. **Record owner decision** only after examining both files. Local acceptance records the master and evidence fingerprints. Publication remains on HOLD.

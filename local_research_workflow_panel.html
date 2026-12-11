@@ -1,0 +1,54 @@
+<details id="owner-research">
+  <summary>دورة البحث الخاصة / Private research workflow</summary>
+  <form data-research="auth">
+    <label>رمز المالك المحلي / Local owner token
+      <input name="token" type="password" autocomplete="off" required maxlength="256"></label>
+    <button>افتح مساحة البحث / Unlock</button>
+  </form>
+  <p id="research-status" role="status"></p>
+  <div id="research-actions" hidden>
+    <form data-research="create">
+      <label>اسم المشروع / Project title <input name="title" required maxlength="120"></label>
+      <button>أنشئ مشروعًا مستقلاً / Create project</button>
+    </form>
+    <label>المشروع / Project <select id="research-project"></select></label>
+    <button type="button" data-research-command="read">استعد سجل المشروع / Resume project</button>
+    <button type="button" data-research-command="lock">أغلق الوصول / Lock access</button>
+    <form data-research="import">
+      <label>اسم مجلد الحزمة المحلية / Staged package folder
+        <input name="package" required maxlength="136"></label>
+      <label><input name="consent" type="checkbox" required> أوافق على نسخ الحزمة إلى المشروع / Authorize a local snapshot</label>
+      <button>استورد الحزمة / Import</button>
+    </form>
+    <form data-research="route">
+      <label>التكليف / Research task <textarea name="purpose" required maxlength="4000"></textarea></label>
+      <button>أحل إلى المجلس المحلي / Route to local Council</button>
+    </form>
+    <form data-research="provider">
+      <label>المزوّد / Provider
+        <select name="provider"><option value="responses">OpenAI Responses</option>
+          <option value="codex_sdk">Codex SDK</option><option value="codex_app_server">Codex app-server</option></select></label>
+      <button>افحص الصلاحيات محليًا / Check permissions offline</button>
+    </form>
+    <form data-research="source">
+      <input type="hidden" name="source" value="publisher_carotenoids">
+      <label><input name="consent" type="checkbox" required> أوافق على جلب ملحق الامتصاص العام / Authorize public absorption supplement retrieval</label>
+      <button>تحقق من المصدر العام / Verify public source</button>
+    </form>
+    <form data-research="run">
+      <input type="hidden" name="engine" value="pigment_absorption">
+      <label><input name="consent" type="checkbox" required> أوافق على تشغيل محرك الامتصاص محليًا / Authorize local absorption engine</label>
+      <button>شغّل المحرك / Run analysis</button>
+    </form>
+    <button type="button" data-research-command="verify">تحقق حسابيًا / Cross-check calculations</button>
+    <button type="button" data-research-command="package">احفظ الماستر والأدلة / Assemble review package</button>
+    <form data-research="review">
+      <label>قرار المالك لهذا التشغيل / Owner decision
+        <select name="decision"><option value="ACCEPT_LOCAL_WORKFLOW">قبول محلي / Accept local workflow</option>
+          <option value="RETURN_FOR_REVISION">إعادة للمراجعة / Return for revision</option></select></label>
+      <label>المبررات / Rationale <textarea name="reason" required maxlength="4000"></textarea></label>
+      <button>سجّل قرار المالك / Record owner decision</button>
+    </form>
+  </div>
+  <pre id="research-result" aria-live="polite" dir="auto"></pre>
+</details>

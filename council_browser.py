@@ -1,8 +1,9 @@
 """Local browser access to the existing Council workspace."""
 
+from os import environ
 from pathlib import Path
 import re
-from secrets import token_urlsafe
+from secrets import compare_digest, token_urlsafe
 from threading import Lock
 from time import monotonic
 
@@ -10,6 +11,7 @@ from council_workspace import CouncilWorkspace, QUESTIONS
 from governance_catalog import DOCUMENTS, read_document
 from local_research_workbench import PROJECT_IDS
 from scientific_intelligence_workspace import IntelligenceWorkspace
+from research_workflow import ResearchWorkflow
 
 
 ROOT = Path(__file__).resolve().parent
@@ -28,6 +30,9 @@ class BrowserCouncil:
         self.intelligence_sessions = {}
         self.intelligence = IntelligenceWorkspace(synthetic=synthetic, root=self.research_root, revision=revision)
         self.lock = Lock()
+        self.research = ResearchWorkflow(self.research_root, revision)
+        self.research_owner_token = environ.get("LASERSTONE_RESEARCH_OWNER_TOKEN", "")
+        self.research_authentication = set()
 
     def dispatch(self, payload):
         if not isinstance(payload, dict) or set(payload) != {"session", "action", "data"}:
@@ -36,12 +41,15 @@ class BrowserCouncil:
         if (session_id is not None and not isinstance(session_id, str)
                 or not isinstance(action, str) or not isinstance(data, dict)):
             raise ValueError("Invalid Council request")
+        if action.startswith("research_"):
+            return self.dispatch_research(session_id, action.removeprefix("research_"), data)
         with self.lock:
             now = monotonic()
             for key, (_, last_used) in tuple(self.sessions.items()):
                 if now - last_used > SESSION_IDLE_SECONDS:
                     del self.sessions[key]
                     self.intelligence_sessions.pop(key, None)
+                    self.research_authentication.discard(key)
             if action == "connect":
                 if session_id not in self.sessions:
                     if len(self.sessions) >= 32:
@@ -79,6 +87,32 @@ class BrowserCouncil:
                 return {"record": candidate.snapshot()}
             result = self.use_workspace(workspace, action, data)
             return {"result": result, "record": workspace.snapshot()}
+
+    def dispatch_research(self, session_id, action, data):
+        if self.synthetic:
+            raise PermissionError("Private research is disabled in synthetic mode")
+        with self.lock:
+            session = self.sessions.get(session_id)
+            if session is None or monotonic() - session[1] > SESSION_IDLE_SECONDS:
+                self.research_authentication.discard(session_id)
+                raise PermissionError("Connect before requesting owner research access")
+            if action == "auth":
+                self.research_authentication.discard(session_id)
+                received = data.get("token")
+                expected = self.research_owner_token
+                if (not 32 <= len(expected) <= 256 or not isinstance(received, str)
+                        or len(received) > 256
+                        or not compare_digest(received.encode(), expected.encode())):
+                    raise PermissionError("The owner research access check failed")
+                self.research_authentication.add(session_id)
+                return {"result": {"owner_token_verified": True}}
+            if session_id not in self.research_authentication:
+                raise PermissionError("Owner research access is required")
+            if action == "lock":
+                self.research_authentication.discard(session_id)
+                return {"result": {"owner_token_verified": False}}
+            self.sessions[session_id] = session[0], monotonic()
+        return {"result": self.research.dispatch(action, data)}
 
     def use_workspace(self, workspace, action, data):
         if action == "ask":

@@ -164,6 +164,73 @@
   }
   if (session) connect().catch(() => { session = null; });
 
+  const research = panel.querySelector('#owner-research');
+  if (research) {
+    const researchActions = research.querySelector('#research-actions');
+    const selection = research.querySelector('#research-project');
+    const status = research.querySelector('#research-status');
+    const result = research.querySelector('#research-result');
+    let remembered;
+    try { remembered = sessionStorage.getItem('laserstone-research-project'); } catch {}
+
+    async function refreshProjects(id) {
+      const {result: listing} = await send('research_list', {});
+      selection.replaceChildren(...listing.projects.map(p => new Option(p.title, p.id)));
+      if (listing.projects.some(p => p.id === id)) selection.value = id;
+    }
+
+    async function researchAction(action, values = {}) {
+      if (pending) return;
+      pending = true;
+      delete status.dataset.state;
+      status.textContent = '???? ????? / Working';
+      try {
+        await connect();
+        const payload = await send('research_' + action, {...values, project: selection.value});
+        if (action === 'lock') {
+          researchActions.hidden = true;
+          selection.replaceChildren();
+          result.textContent = '';
+        } else if (action === 'auth') {
+          await refreshProjects(remembered);
+          researchActions.hidden = false;
+        } else if (action === 'create') {
+          await refreshProjects(payload.result.id);
+        }
+        if (payload.result.id) {
+          remembered = payload.result.id;
+          try { sessionStorage.setItem('laserstone-research-project', remembered); } catch {}
+        }
+        if (action !== 'lock') result.textContent = JSON.stringify(payload.result, null, 2);
+        status.textContent = '?? / Saved or verified';
+        status.dataset.state = 'success';
+      } catch (error) {
+        status.textContent = error.message;
+        status.dataset.state = 'error';
+        if (action === 'auth') {
+          researchActions.hidden = true;
+          selection.replaceChildren();
+          result.textContent = '';
+        }
+      } finally {
+        pending = false;
+      }
+    }
+
+    for (const form of research.querySelectorAll('form[data-research]')) {
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const values = Object.fromEntries(new FormData(form));
+        if ('consent' in values) values.consent = form.elements.consent.checked;
+        if (form.dataset.research === 'auth') form.elements.token.value = '';
+        researchAction(form.dataset.research, values);
+      });
+    }
+    for (const button of research.querySelectorAll('[data-research-command]')) {
+      button.addEventListener('click', () => researchAction(button.dataset.researchCommand));
+    }
+  }
+
   const intelligence = document.getElementById('council-intelligence');
   if (!intelligence) return;
   if (location.hash === '#council-intelligence') intelligence.open = true;
