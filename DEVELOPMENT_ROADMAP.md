@@ -82,3 +82,7 @@ Use fac8711 for the overnight candidate. The Raman project audit and offline app
 ## Issue 53 local research acceptance
 
 Resume from the owner-gated workflow described in [the local research guide](ISSUE_53_LOCAL_RESEARCH_WORKFLOW.md). Keep the retained real local candidate available for owner review, then verify private access with an authorized physical mobile device and a separate unauthorized identity. Enable any external agent execution only after an independently verified provider account, approved budget, retention policy and specific disclosure scope are available. Scientific and publication approvals remain separate.
+
+## Issue 53 LS-SSI extension
+
+Continue from the [LS-SSI workflow](LS_SSI_LOCAL_WORKFLOW.md) using the saved project context and its verified local receipts. The remaining operational gates are an explicit owner acceptance, a private test from an authorized physical mobile device, and proof of provider account, budget, retention and disclosure authority before any live provider call. Independent physical evidence and publication approval remain separate.
