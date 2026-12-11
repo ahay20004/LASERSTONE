@@ -94,3 +94,7 @@ Resume the preserved private SFI case using the owner-gated project interface. R
 ## Issue 53 consolidated discovery workflow
 
 Use the registered LS-SDP master and evidence package for owner review while retaining the verified research, LS-SSI and LS-SFI checkpoints. Resume from the local research case. Revisit unresolved source discrepancies with original method documentation and use independent, prospective observations before extending claims to prediction or device behavior. Privileged physical mobile access and release remain in their existing approval gates. [Scientific discovery workflow](LS_SDP_LOCAL_WORKFLOW.md)
+
+## Issue 53 source-lineage owner review
+
+Use the preserved local master and the follow-up source-lineage evidence package. Review the proposed green edits, confirm exact source rights and author declarations, and preserve the numerical and independent experimental boundaries in any submission decision. The published-data conflicts remain in the local traceability record.
