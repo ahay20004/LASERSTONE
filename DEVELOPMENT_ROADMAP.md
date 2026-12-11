@@ -90,3 +90,7 @@ Continue from the [LS-SSI workflow](LS_SSI_LOCAL_WORKFLOW.md) using the saved pr
 ## Issue 53 LS-SFI extension
 
 Resume the preserved private SFI case using the owner-gated project interface. Review the warning and its counterevidence, confirm outcome definitions and thresholds before making a performance claim, and gather independently adjudicated prospective outcomes for a temporal holdout. Authorized physical mobile access, external provider activation and release keep their separate approvals. Prior checkpoints remain available at the local `local/issue-53-85f1a42` and `local/issue-53-c6c3a5b` tags.
+
+## Issue 53 consolidated discovery workflow
+
+Use the registered LS-SDP master and evidence package for owner review while retaining the verified research, LS-SSI and LS-SFI checkpoints. Resume from the local research case. Revisit unresolved source discrepancies with original method documentation and use independent, prospective observations before extending claims to prediction or device behavior. Privileged physical mobile access and release remain in their existing approval gates. [Scientific discovery workflow](LS_SDP_LOCAL_WORKFLOW.md)
