@@ -1,5 +1,9 @@
 # LASERSTONE development evidence
 
+## DEV.10 LS-UAI scope
+
+The dialogue, existing local execution adapter, project store and synthetic mobile acceptance use the same task and evidence model. [Owner acceptance procedure](LS_UAI_OWNER_ACCEPTANCE.md). Verified-run outputs and logs belong in the Git-ignored owner evidence folder `research_workbench/uai-owner-evidence/`. External provider, GitHub CLI authentication and physical Android acceptance are tracked as separate gates.
+
 ## Initial workspace audit, 2026-12-08
 
 The initial audit used local Git metadata, source inspection and archive inspection. It did not execute the platform, simulators or tests.

@@ -1,8 +1,11 @@
 from pathlib import Path
+from os import environ
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from council_workspace import CouncilWorkspace, QUESTIONS
+from council_browser import BrowserCouncil
 from scientific_intelligence_workspace import IntelligenceWorkspace
 
 
@@ -73,3 +76,63 @@ class ScientificIntelligenceWorkspaceTests(unittest.TestCase):
         self.assertNotIn("command", record["events"][-1]["data"])
         with self.assertRaises(ValueError):
             self.perform("provider_preview", request=dict(request, result={}), consent=True)
+
+    def test_chat_correlation_cancellation_and_execution_error(self):
+        self.perform("chat_task", text="Check the synthetic optical fixture")
+        first = next(iter(self.perform("read")["jobs"]))
+        self.perform("cancel", job=first)
+        with self.assertRaises(PermissionError):
+            self.perform("run", job=first)
+        self.perform("chat_task", text="Test the failure path")
+        second = next(job for job in self.perform("read")["jobs"] if job != first)
+        self.perform("approve", job=second, decision="approve", rationale="Synthetic regression")
+        with patch.object(self.workspace, "execute", side_effect=RuntimeError("private details")):
+            with self.assertRaises(ValueError):
+                self.perform("run", job=second)
+        record = self.perform("read")
+        self.assertEqual(record["jobs"][second]["status"], "FAILED")
+        self.assertEqual(record["events"][-1]["data"]["job"], second)
+        self.assertNotIn("private details", repr(record))
+        self.assertEqual(record["provider_status"], "OFFLINE")
+
+    def test_github_only_reads_fixed_issue_on_consent(self):
+        from types import SimpleNamespace
+        with patch("scientific_intelligence_workspace.which", return_value="gh.exe"), patch(
+            "scientific_intelligence_workspace.subprocess.run", return_value=SimpleNamespace(
+                stdout=b'{"number":53,"html_url":"https://github.com/ahay20004/LASERSTONE/issues/53",'
+                       b'"state":"open","updated_at":"2026-12-11T14:00:00Z"}')
+        ) as command:
+            with self.assertRaises(PermissionError):
+                self.perform("issue", consent=False)
+            command.assert_not_called()
+            self.perform("issue", consent=True, text="Do not send this value", project="general")
+        args = command.call_args.args[0]
+        self.assertIn("GET", args)
+        self.assertIn("repos/ahay20004/LASERSTONE/issues/53", args)
+        self.assertNotIn("Do not send this value", args)
+        self.assertEqual(self.perform("read")["events"][-1]["data"]["status"], "VERIFIED")
+
+    def test_managed_project_isolation_and_owner_only_github(self):
+        credential = "synthetic-test-owner-token-for-access"
+        with patch.dict(environ, {"LASERSTONE_RESEARCH_OWNER_TOKEN": credential}):
+            browser = BrowserCouncil(synthetic=False, research_root=self.root)
+        session = browser.dispatch({"session": None, "action": "connect", "data": {}})["session"]
+        def request(action, **data):
+            return browser.dispatch({"session": session, "action": action, "data": data})["result"]
+        alpha = browser.research.dispatch("create", {"title": "Synthetic A"})["id"]
+        beta = browser.research.dispatch("create", {"title": "Synthetic B"})["id"]
+        with self.assertRaises(PermissionError):
+            request("intelligence_read", project=alpha)
+        with self.assertRaises(PermissionError):
+            request("intelligence_issue", project="general", consent=True)
+        request("intelligence_auth", token=credential)
+        request("intelligence_chat_task", project=alpha, text="Synthetic test task")
+        self.assertEqual(len(request("intelligence_read", project=alpha)["jobs"]), 1)
+        self.assertEqual(request("intelligence_read", project=beta)["jobs"], {})
+        self.assertEqual(request("intelligence_read", project="general")["events"], [])
+        with patch.object(browser.intelligence, "read_issue", return_value={"status": "UNAVAILABLE"}):
+            request("intelligence_issue", project=alpha, consent=True)
+        self.assertEqual(request("intelligence_read", project=alpha)["events"][-1]["data"]["status"], "UNAVAILABLE")
+        request("research_lock")
+        with self.assertRaises(PermissionError):
+            request("intelligence_read", project=alpha)

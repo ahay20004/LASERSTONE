@@ -39,7 +39,9 @@ class MatlabRunnerTests(unittest.TestCase):
             root = Path(directory)
             executable = root / 'matlab.exe'
             executable.touch()
-            with patch.object(exchange.subprocess, 'run') as process:
+            with patch.object(exchange.platform, 'system', return_value='Windows'), patch.object(
+                exchange.subprocess, 'run'
+            ) as process:
                 process.return_value.returncode = 1
                 result = exchange.run_matlab_benchmark(executable, root / 'exchange', 'fixture')
             self.assertFalse(result['valid'])

@@ -4,9 +4,12 @@ from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
+from os import environ
 from pathlib import Path
 from secrets import token_hex
+from shutil import which
 import sqlite3
+import subprocess
 
 from council_workspace import QUESTIONS
 from local_research_workbench import PROJECT_IDS
@@ -20,6 +23,7 @@ LOCAL_OPERATIONS = {
 }
 PROVIDERS = {"responses": "APPROVAL_REQUIRED", "codex_sdk": "APPROVAL_REQUIRED",
              "codex_app_server": "APPROVAL_REQUIRED"}
+ISSUE_URL = "https://github.com/ahay20004/LASERSTONE/issues/53"
 
 
 def encode(value):
@@ -33,20 +37,23 @@ def bounded_text(value, maximum=4000):
 
 
 class IntelligenceWorkspace:
-    def __init__(self, *, synthetic, root, revision):
+    def __init__(self, *, synthetic, root, revision, persistent_fixture=False):
         self.synthetic = synthetic
         self.root = Path(root)
         self.revision = revision
+        self.persistent_fixture = persistent_fixture
         self.transient = {"events": [], "jobs": {}}
 
     @contextmanager
     def edit(self, project):
-        if self.synthetic:
-            if project != "general":
-                raise PermissionError("Private project access is disabled")
+        if self.synthetic and project != "general":
+            raise PermissionError("Private project access is disabled")
+        if self.synthetic and not self.persistent_fixture:
             yield self.transient
             return
-        if project not in ("general", *PROJECT_IDS):
+        if not isinstance(project, str):
+            raise ValueError("Select a registered workspace")
+        if project not in ("general", *PROJECT_IDS) and not project.startswith("research-"):
             raise ValueError("Select a registered workspace")
         path = self.root / "intelligence-workspace.sqlite3"
         if path.resolve() != path:
@@ -75,9 +82,17 @@ class IntelligenceWorkspace:
         project = data.get("project")
         if action == "intelligence_run":
             return self.run(project, data["job"])
+        if action == "intelligence_issue":
+            if self.synthetic or data.get("consent") is not True:
+                raise PermissionError("Confirm the read-only GitHub request")
+            issue = self.read_issue()
+            with self.edit(project) as state:
+                self.event(state, "GITHUB_ISSUE_READ", issue)
+            return issue
         with self.edit(project) as state:
             if action == "intelligence_read":
-                return {"project": project, **state, "providers": PROVIDERS}
+                return {"project": project, **state, "providers": PROVIDERS, "provider_status": "OFFLINE",
+                        "execution_adapter": "LOCAL_SCIENTIFIC", "streaming_available": False}
             if action == "intelligence_note":
                 self.event(state, "OWNER_NOTE", {"text": bounded_text(data["text"])})
             elif action == "intelligence_ask":
@@ -111,15 +126,20 @@ class IntelligenceWorkspace:
                            {"method": preview["method"], "provenance": preview["provenance"],
                             "request_sha256": self.digest(data["request"]), "forwarded": False})
                 return preview
-            elif action == "intelligence_request":
-                operation = data["operation"]
+            elif action in {"intelligence_request", "intelligence_chat_task"}:
+                from_chat = action == "intelligence_chat_task"
+                operation = "optical_fixture" if from_chat else data["operation"]
                 if operation not in LOCAL_OPERATIONS or (self.synthetic and operation != "optical_fixture"):
                     raise PermissionError("Operation is outside local approval scope")
                 if operation == "raman_evidence" and project != "LS-RAMAN-01":
                     raise PermissionError("Select the registered Raman project first")
                 identifier = token_hex(8)
+                purpose = bounded_text(data["text"] if from_chat else data["purpose"])
                 state["jobs"][identifier] = {"operation": operation, "status": "AWAITING_APPROVAL",
-                                             "purpose": bounded_text(data["purpose"])}
+                                             "purpose": purpose}
+                if from_chat:
+                    state["jobs"][identifier]["origin"] = "CHAT"
+                    self.event(state, "OWNER_NOTE", {"text": purpose, "job": identifier})
                 request = {"job": identifier, "operation": operation}
                 record = council.snapshot()
                 if record is not None:
@@ -136,9 +156,39 @@ class IntelligenceWorkspace:
                 job["status"] = "APPROVED" if decision == "approve" else "DENIED"
                 self.event(state, "LOCAL_APPROVAL", {"job": identifier, "decision": decision,
                                                      "rationale": rationale})
+            elif action == "intelligence_cancel":
+                identifier = data["job"]
+                job = state["jobs"][identifier]
+                if job["status"] not in {"AWAITING_APPROVAL", "APPROVED"}:
+                    raise ValueError("Only tasks that have not started can be cancelled")
+                job["status"] = "CANCELLED"
+                self.event(state, "LOCAL_RUN_CANCELLED", {"job": identifier})
             else:
                 raise ValueError("Unsupported workspace action")
         return {"recorded": True}
+
+    @staticmethod
+    def read_issue():
+        executable = which("gh")
+        if executable is None:
+            return {"status": "UNAVAILABLE", "reason": "GITHUB_CLI_MISSING", "url": ISSUE_URL}
+        try:
+            completed = subprocess.run(
+                [executable, "api", "--hostname", "github.com", "--method", "GET",
+                 "repos/ahay20004/LASERSTONE/issues/53",
+                 "--jq", "{number,html_url,state,updated_at}"],
+                stdin=subprocess.DEVNULL, capture_output=True, timeout=6, check=True,
+                env={**{key: value for key, value in environ.items()
+                        if not key.upper().startswith("LASERSTONE_") and key.upper() != "GH_DEBUG"},
+                     "GH_PROMPT_DISABLED": "1"})
+            issue = json.loads(completed.stdout)
+            if (issue["number"] != 53 or issue["html_url"] != ISSUE_URL
+                    or issue["state"] not in {"open", "closed"} or not isinstance(issue["updated_at"], str)):
+                raise ValueError("Unexpected GitHub issue")
+            return {"status": "VERIFIED", "url": ISSUE_URL, "state": issue["state"],
+                    "updated_at": issue["updated_at"], "method": "GET"}
+        except (OSError, subprocess.SubprocessError, ValueError, TypeError, KeyError):
+            return {"status": "UNAVAILABLE", "reason": "GITHUB_READ_FAILED", "url": ISSUE_URL}
 
     def import_context(self, state, data):
         context = data["context"]
@@ -179,11 +229,16 @@ class IntelligenceWorkspace:
         except Exception as error:
             with self.edit(project) as state:
                 state["jobs"][identifier]["status"] = "FAILED"
-                self.event(state, "LOCAL_RUN_FAILED", {"job": identifier})
+                self.event(state, "LOCAL_RUN_FAILED", {"job": identifier, "revision": self.revision,
+                                                       "reason": "EXECUTION_FAILED"})
             raise ValueError("Local operation failed and requires review") from error
         with self.edit(project) as state:
             state["jobs"][identifier]["status"] = "VERIFIED" if result["verified"] else "REVIEW_REQUIRED"
             self.event(state, "LOCAL_RUN_EVIDENCE", receipt)
+            if job.get("origin") == "CHAT":
+                self.event(state, "AGENT_REPLY", {"job": identifier, "source": "LOCAL_SCIENTIFIC",
+                                                  "status": state["jobs"][identifier]["status"],
+                                                  "evidence": "sha256:" + receipt["result_sha256"]})
         return receipt
 
     @staticmethod

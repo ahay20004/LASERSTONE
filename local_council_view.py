@@ -26,7 +26,7 @@ def options(values):
     return "".join(f'<option value="{escape(value)}">{escape(value)}</option>' for value in values)
 
 
-def render_intelligence(synthetic, questions):
+def render_intelligence(synthetic, questions, *, uai_acceptance=False):
     template = (ROOT / "local_intelligence_panel.html").read_text(encoding="utf-8")
     context = "" if synthetic else """
   <form data-intelligence-form="import">
@@ -43,6 +43,17 @@ def render_intelligence(synthetic, questions):
   </form>
   <a href="#council-projects">مشروعات وإيصالات علمية / Projects and evidence receipts</a>
   <a href="/research-studio/">استوديو الأبحاث / Research Studio</a>"""
+    owner_access = "" if synthetic and not uai_acceptance else """
+  <form data-intelligence-form="auth">
+    <label class="council-field">رمز المالك / Owner token<input type="password" name="token" required maxlength="256" autocomplete="off"></label>
+    <button>افتح سجل المالك / Unlock owner dialogue</button>
+  </form>"""
+    if not synthetic:
+        context += """
+  <form data-intelligence-form="issue">
+    <label><input type="checkbox" name="consent" required>أوافق على قراءة حالة GitHub Issue #53 / Authorize read-only status lookup</label>
+    <button>اقرأ حالة Issue #53 / Read issue status</button>
+  </form>"""
     operations = []
     for identifier, label in LOCAL_OPERATIONS.items():
         if synthetic and identifier != "optical_fixture":
@@ -54,13 +65,14 @@ def render_intelligence(synthetic, questions):
         "WORKSPACE_QUESTIONS": questions,
         "OPERATIONS": "".join(operations),
         "PRIVATE_CONTEXT": context,
+        "OWNER_ACCESS": owner_access,
     }
     for key, value in replacements.items():
         template = template.replace("{{" + key + "}}", value)
     return template
 
 
-def render_council(synthetic):
+def render_council(synthetic, *, uai_acceptance=False):
     roles = "".join(
         f'<button type="button" data-role="{role}" aria-pressed="false">{ROLE_LABELS[role]} · {escape(details[0])}</button>'
         for role, details in ROLES.items()
@@ -93,7 +105,7 @@ def render_council(synthetic):
         "SCOPE": "وضع قبول بمدخلات اصطناعية فقط. / Synthetic acceptance only." if synthetic else "",
         "ROLES": roles,
         "QUESTIONS": questions,
-        "INTELLIGENCE": render_intelligence(synthetic, questions),
+        "INTELLIGENCE": render_intelligence(synthetic, questions, uai_acceptance=uai_acceptance),
         "DOCUMENTS": options(SYNTHETIC_DOCUMENTS if synthetic else DOCUMENTS),
         "MODEL": model,
         "PROJECTS": projects,

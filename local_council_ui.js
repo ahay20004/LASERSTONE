@@ -314,6 +314,7 @@
   const intelligenceStatus = intelligence.querySelector('#intelligence-status');
   const approval = intelligence.querySelector('[data-intelligence-form="approve"] select[name="job"]');
   const runner = intelligence.querySelector('[data-intelligence-form="run"] select[name="job"]');
+  const cancellation = intelligence.querySelector('[data-intelligence-form="cancel"] select[name="job"]');
   const operations = intelligence.querySelector('[data-intelligence-form="request"] select[name="operation"]');
   const providerPreview = intelligence.querySelector('#intelligence-provider-preview');
 
@@ -329,8 +330,10 @@
     }));
     approval.replaceChildren(...jobs.filter(([, job]) => job.status === 'AWAITING_APPROVAL').map(jobOption));
     runner.replaceChildren(...jobs.filter(([, job]) => job.status === 'APPROVED').map(jobOption));
+    cancellation.replaceChildren(...jobs.filter(([, job]) => ['AWAITING_APPROVAL', 'APPROVED'].includes(job.status)).map(jobOption));
     intelligence.querySelector('#intelligence-providers').textContent =
-      'OpenAI Responses API · Codex SDK · Codex app-server: بانتظار الموافقة / Approval required';
+      'External provider: ' + record.provider_status + ' · Local executor: ' + record.execution_adapter
+      + ' · Provider streaming: ' + (record.streaming_available ? 'available' : 'unavailable');
   }
 
   async function updateWorkspace(action, prepare = () => ({})) {
@@ -342,15 +345,32 @@
     intelligenceStatus.textContent = 'جارٍ العمل… / Working…';
     try {
       await connect();
+      let issueUnavailable = false;
       if (action !== 'read') {
         const result = await send('intelligence_' + action, {...await prepare(), project});
         if (action === 'provider_preview') providerPreview.textContent = JSON.stringify(result.result);
+        if (action === 'issue') issueUnavailable = result.result.status !== 'VERIFIED';
+        if (action === 'auth') {
+          for (const option of intelligenceProject.querySelectorAll('[data-managed]')) option.remove();
+          for (const managed of result.result.projects) {
+            const option = new Option(managed.title, managed.id);
+            option.dataset.managed = '';
+            intelligenceProject.append(option);
+          }
+        }
       }
       const response = await send('intelligence_read', {project});
       if (project === intelligenceProject.value) showWorkspace(response.result);
+      if (issueUnavailable) throw new Error('تعذرت قراءة GitHub. راجع الحالة المحفوظة. / GitHub read unavailable. See the recorded status.');
       intelligenceStatus.textContent = 'تم تحديث السجل / History updated';
       intelligenceStatus.dataset.state = 'success';
     } catch (error) {
+      if (action === 'run') {
+        try {
+          const response = await send('intelligence_read', {project});
+          showWorkspace(response.result);
+        } catch {}
+      }
       intelligenceStatus.textContent = error.message;
       intelligenceStatus.dataset.state = 'error';
     } finally {
@@ -362,9 +382,11 @@
   for (const form of intelligence.querySelectorAll('[data-intelligence-form]')) {
     form.addEventListener('submit', event => {
       event.preventDefault();
-      const action = form.dataset.intelligenceForm;
+      const action = event.submitter?.value === 'chat_task' ? 'chat_task' : form.dataset.intelligenceForm;
       updateWorkspace(action, async () => {
         const data = Object.fromEntries(new FormData(form));
+        if (action === 'auth') form.elements.token.value = '';
+        if (action === 'issue') return {consent: form.elements.consent.checked};
         if (action === 'import') {
           if (data.file.size > 512 * 1024) throw new Error('السياق كبير جدًا / Context is too large.');
           return {context: JSON.parse(await data.file.text()), consent: form.elements.consent.checked};
@@ -393,6 +415,7 @@
     intelligence.querySelector('#intelligence-jobs').replaceChildren();
     approval.replaceChildren();
     runner.replaceChildren();
+    cancellation.replaceChildren();
     updateWorkspace('read');
   });
 })();

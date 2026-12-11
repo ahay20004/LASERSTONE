@@ -214,7 +214,10 @@ def open_workspace(server):
     return webbrowser.open(build(research_studio_port=server.server_port).as_uri())
 
 
-def create_server(*, platform=False, synthetic_only=False, port=0, tailnet_access=None):
+def create_server(*, platform=False, synthetic_only=False, port=0, tailnet_access=None,
+                  uai_acceptance=False, research_root=None):
+    if uai_acceptance and not (platform and synthetic_only):
+        raise ValueError("Persistent acceptance requires the synthetic platform")
     if tailnet_access is not None:
         host, login = tailnet_access
         if (not platform or not synthetic_only
@@ -233,7 +236,7 @@ def create_server(*, platform=False, synthetic_only=False, port=0, tailnet_acces
             with TemporaryDirectory() as directory:
                 page = build(output_dir=Path(directory), live_calculators=True,
                              research_studio_port=None if synthetic_only else server.server_port,
-                             synthetic_only=synthetic_only)
+                             synthetic_only=synthetic_only, uai_acceptance=uai_acceptance)
                 server.platform_assets = {
                     PLATFORM_ROUTE + filename: (
                         ((page.parent / filename) if filename else page).read_bytes(), content_type
@@ -243,7 +246,8 @@ def create_server(*, platform=False, synthetic_only=False, port=0, tailnet_acces
             if checkout_identity() != revision:
                 raise ValueError("Source changed while building the platform")
             server.platform_revision = revision[0]
-            server.browser_council = BrowserCouncil(synthetic=synthetic_only, revision=revision[0])
+            server.browser_council = BrowserCouncil(synthetic=synthetic_only, revision=revision[0],
+                                                   research_root=research_root, uai_acceptance=uai_acceptance)
         except Exception:
             server.server_close()
             raise
@@ -261,17 +265,23 @@ def main():
     parser = ArgumentParser()
     parser.add_argument("--platform", action="store_true")
     parser.add_argument("--synthetic-only", action="store_true")
+    parser.add_argument("--uai-acceptance", action="store_true",
+                        help="Enable the owner-authenticated persistent synthetic acceptance case")
     args = parser.parse_args()
     platform = args.platform or args.synthetic_only
     host = environ.get("LASERSTONE_TAILNET_HOST")
     login = environ.get("LASERSTONE_TAILNET_OWNER")
     if args.synthetic_only and bool(host) != bool(login):
         parser.error("Set both approved Tailscale access values or leave both unset")
+    if args.uai_acceptance and (not args.synthetic_only
+                               or not 32 <= len(environ.get("LASERSTONE_RESEARCH_OWNER_TOKEN", "")) <= 256):
+        parser.error("Persistent acceptance requires --synthetic-only and the configured owner token")
     port = 0
     if platform:
         port = SYNTHETIC_PLATFORM_PORT if args.synthetic_only else PLATFORM_PORT
     with create_server(platform=platform, synthetic_only=args.synthetic_only, port=port,
-                       tailnet_access=(host, login) if args.synthetic_only and host else None) as server:
+                       tailnet_access=(host, login) if args.synthetic_only and host else None,
+                       uai_acceptance=args.uai_acceptance) as server:
         if platform:
             print(f"LASERSTONE: http://{LOOPBACK}:{server.server_port}{PLATFORM_ROUTE}", flush=True)
             open_platform(server)

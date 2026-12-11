@@ -1,12 +1,14 @@
 <details id="council-intelligence">
   <summary>مساحة الذكاء العلمي / Scientific Intelligence Workspace</summary>
-  <p>سجل حوار ومهام محلي. إجابات المجلس من المحركات والسجلات. خدمات OpenAI وCodex بانتظار الموافقة.</p>
+  <p>سجل حوار ومهام محلي. المحرك العلمي المحلي متاح. مزوّدو OpenAI وCodex غير متصلين بانتظار الموافقة.</p>
+  {{OWNER_ACCESS}}
   <label class="council-field">مساحة الحوار / Dialogue workspace<select id="intelligence-project">{{WORKSPACES}}</select></label>
   <button type="button" data-intelligence="read">افتح السجل / Open history</button>
   <div id="intelligence-providers" role="status"></div>
   <form data-intelligence-form="note">
     <label class="council-field">رسالة أو تكليف للنقاش / Message or proposed task<textarea name="text" required maxlength="4000"></textarea></label>
     <button>سجّل الرسالة / Record message</button>
+    <button value="chat_task">حوّل الرسالة إلى فحص اصطناعي / Request synthetic check from chat</button>
   </form>
   <form data-intelligence-form="ask">
     <label class="council-field">اسأل من السجلات / Ask from platform records<select name="question">{{WORKSPACE_QUESTIONS}}</select></label>
@@ -26,6 +28,10 @@
   <form data-intelligence-form="run">
     <label class="council-field">عملية مصرح بها / Approved operation<select name="job" required></select></label>
     <button>نفّذ محليًا واحفظ الدليل / Run locally and save evidence</button>
+  </form>
+  <form data-intelligence-form="cancel">
+    <label class="council-field">عملية في الانتظار / Queued task<select name="job" required></select></label>
+    <button>ألغِ العملية قبل البدء / Cancel before execution</button>
   </form>
   {{PRIVATE_CONTEXT}}
   <ul id="intelligence-jobs" aria-label="حالة التكليفات / Task status"></ul>

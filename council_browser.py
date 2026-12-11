@@ -11,7 +11,7 @@ from council_workspace import CouncilWorkspace, QUESTIONS
 from governance_catalog import DOCUMENTS, read_document
 from local_research_workbench import PROJECT_IDS
 from scientific_intelligence_workspace import IntelligenceWorkspace
-from research_workflow import ResearchWorkflow
+from research_workflow import PROJECT_ID, ResearchWorkflow
 
 
 ROOT = Path(__file__).resolve().parent
@@ -23,7 +23,7 @@ SESSION_IDLE_SECONDS = 1800
 
 
 class BrowserCouncil:
-    def __init__(self, *, synthetic, research_root=None, revision="UNKNOWN"):
+    def __init__(self, *, synthetic, research_root=None, revision="UNKNOWN", uai_acceptance=False):
         self.synthetic = synthetic
         self.research_root = ROOT / "research_workbench" if research_root is None else Path(research_root)
         self.sessions = {}
@@ -33,6 +33,9 @@ class BrowserCouncil:
         self.research = ResearchWorkflow(self.research_root, revision)
         self.research_owner_token = environ.get("LASERSTONE_RESEARCH_OWNER_TOKEN", "")
         self.research_authentication = set()
+        self.acceptance = (IntelligenceWorkspace(synthetic=True, root=self.research_root / "uai-acceptance",
+                                                 revision=revision, persistent_fixture=True)
+                           if synthetic and uai_acceptance else None)
 
     def dispatch(self, payload):
         if not isinstance(payload, dict) or set(payload) != {"session", "action", "data"}:
@@ -66,8 +69,26 @@ class BrowserCouncil:
             workspace, _ = self.sessions[session_id]
             self.sessions[session_id] = workspace, now
             if action.startswith("intelligence_"):
+                if action == "intelligence_auth":
+                    if self.synthetic and self.acceptance is None:
+                        raise PermissionError("Persistent acceptance is disabled")
+                    self.authenticate_owner(session_id, data.get("token"))
+                    projects = [] if self.synthetic else self.research.dispatch("list", {})["projects"]
+                    return {"result": {"projects": projects}, "record": workspace.snapshot()}
+                project = data.get("project")
+                managed = isinstance(project, str) and PROJECT_ID.fullmatch(project)
+                owner = session_id in self.research_authentication
+                if (managed or action == "intelligence_issue" or self.acceptance is not None) and not owner:
+                    raise PermissionError("Owner authentication is required")
+                if managed:
+                    if self.synthetic:
+                        raise PermissionError("Private research is disabled in synthetic mode")
+                    with self.research.project(project):
+                        pass  # Confirm the selected managed project exists before opening its dialogue.
                 intelligence = self.intelligence
-                if self.synthetic:
+                if self.acceptance is not None:
+                    intelligence = self.acceptance
+                elif self.synthetic:
                     if session_id not in self.intelligence_sessions:
                         self.intelligence_sessions[session_id] = IntelligenceWorkspace(
                             synthetic=True, root=self.research_root, revision=intelligence.revision)
@@ -97,14 +118,7 @@ class BrowserCouncil:
                 self.research_authentication.discard(session_id)
                 raise PermissionError("Connect before requesting owner research access")
             if action == "auth":
-                self.research_authentication.discard(session_id)
-                received = data.get("token")
-                expected = self.research_owner_token
-                if (not 32 <= len(expected) <= 256 or not isinstance(received, str)
-                        or len(received) > 256
-                        or not compare_digest(received.encode(), expected.encode())):
-                    raise PermissionError("The owner research access check failed")
-                self.research_authentication.add(session_id)
+                self.authenticate_owner(session_id, data.get("token"))
                 return {"result": {"owner_token_verified": True}}
             if session_id not in self.research_authentication:
                 raise PermissionError("Owner research access is required")
@@ -113,6 +127,14 @@ class BrowserCouncil:
                 return {"result": {"owner_token_verified": False}}
             self.sessions[session_id] = session[0], monotonic()
         return {"result": self.research.dispatch(action, data)}
+
+    def authenticate_owner(self, session_id, received):
+        self.research_authentication.discard(session_id)
+        expected = self.research_owner_token
+        if (not 32 <= len(expected) <= 256 or not isinstance(received, str)
+                or len(received) > 256 or not compare_digest(received.encode(), expected.encode())):
+            raise PermissionError("The owner research access check failed")
+        self.research_authentication.add(session_id)
 
     def use_workspace(self, workspace, action, data):
         if action == "ask":

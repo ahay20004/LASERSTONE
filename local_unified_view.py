@@ -30,7 +30,7 @@ def checkout_identity(root=ROOT):
         return "UNKNOWN", "UNVERIFIED"
 
 def build(*, research_studio_port: int | None = None,
-          output_dir: Path | None = None, synthetic_only: bool = False,
+          output_dir: Path | None = None, synthetic_only: bool = False, uai_acceptance: bool = False,
           live_calculators: bool = False) -> Path:
     if research_studio_port is not None and (
         type(research_studio_port) is not int or not 1 <= research_studio_port <= 65535
@@ -115,7 +115,7 @@ Network links / روابط الشبكة: {actual["batch_counts"]["material_netwo
     if live_calculators:
         from local_council_view import render_council
 
-        council = render_council(synthetic_only)
+        council = render_council(synthetic_only, uai_acceptance=uai_acceptance)
     panel += f"""<section class="section" id="advisory-council">
 <h2>Advisory council / مجلس الوكلاء الاستشاري</h2>
 <p>Offline advisory roles / اختصاصات استشارية محلية</p>
