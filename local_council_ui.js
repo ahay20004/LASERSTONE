@@ -316,6 +316,7 @@
   if (location.hash === '#council-intelligence') intelligence.open = true;
   const intelligenceProject = intelligence.querySelector('#intelligence-project');
   const intelligenceHistory = intelligence.querySelector('#intelligence-history');
+  const intelligenceAnswer = intelligence.querySelector('#intelligence-answer');
   const intelligenceStatus = intelligence.querySelector('#intelligence-status');
   const authStatus = intelligence.querySelector('#intelligence-auth-status');
   const approval = intelligence.querySelector('[data-intelligence-form="approve"] select[name="job"]');
@@ -324,9 +325,15 @@
   const operations = intelligence.querySelector('[data-intelligence-form="request"] select[name="operation"]');
   const providerPreview = intelligence.querySelector('#intelligence-provider-preview');
 
+  function showAnswer(answer) {
+    intelligenceAnswer.hidden = !answer;
+    intelligenceAnswer.textContent = answer ? JSON.stringify(answer, null, 2) : '';
+  }
+
   function showWorkspace(record) {
     intelligenceHistory.textContent = record.events.map(event =>
       '[' + event.time + '] ' + event.kind + '\n' + JSON.stringify(event.data, null, 2)).join('\n\n');
+    showAnswer(record.events.findLast(event => event.kind === 'COUNCIL_ANSWER')?.data.answer);
     const jobs = Object.entries(record.jobs);
     const jobOption = ([id, job]) => new Option(job.operation + ' · ' + job.purpose, id);
     intelligence.querySelector('#intelligence-jobs').replaceChildren(...jobs.map(([, job]) => {
@@ -351,8 +358,12 @@
     authStatus.textContent = message;
   }
 
-  async function updateWorkspace(action, prepare = () => ({})) {
-    if (pending) return;
+  async function updateWorkspace(action, prepare = () => ({}), control) {
+    if (control) control.after(intelligenceStatus);
+    if (pending) {
+      intelligenceStatus.textContent = 'انتظر انتهاء الطلب الجاري / Wait for the current request.';
+      return;
+    }
     pending = true;
     const project = intelligenceProject.value;
     intelligenceProject.disabled = true;
@@ -365,6 +376,7 @@
       let issueUnavailable = false;
       if (action !== 'read') {
         const result = await send('intelligence_' + action, {...await prepare(), project});
+        if (action === 'ask') showAnswer(result.result.answer);
         if (action === 'provider_preview') providerPreview.textContent = JSON.stringify(result.result);
         if (action === 'issue') issueUnavailable = result.result.status !== 'VERIFIED';
         if (authentication) {
@@ -381,7 +393,17 @@
       const response = await send('intelligence_read', {project});
       if (project === intelligenceProject.value) showWorkspace(response.result);
       if (issueUnavailable) throw new Error('تعذرت قراءة GitHub. راجع الحالة المحفوظة. / GitHub read unavailable. See the recorded status.');
-      intelligenceStatus.textContent = authentication ? authStatus.textContent : 'تم تحديث السجل / History updated';
+      const completed = {
+        ask: 'تم حفظ الإجابة في السجل / Answer saved to history.',
+        note: 'تم تسجيل الرسالة / Message recorded.',
+        request: 'تم تسجيل طلب الموافقة / Approval requested.',
+        chat_task: 'تم تسجيل التكليف وطلب الموافقة / Task recorded and approval requested.',
+        approve: 'تم تسجيل القرار / Decision recorded.',
+        run: 'تم التنفيذ وحفظ الدليل / Operation completed and evidence saved.',
+        cancel: 'تم إلغاء العملية / Operation cancelled.',
+      };
+      intelligenceStatus.textContent = authentication ? authStatus.textContent
+        : completed[action] || 'تم تحديث السجل / History updated';
       intelligenceStatus.dataset.state = 'success';
     } catch (error) {
       if (action === 'run') {
@@ -414,6 +436,11 @@
   }
 
   for (const form of intelligence.querySelectorAll('[data-intelligence-form]')) {
+    form.addEventListener('invalid', () => {
+      form.after(intelligenceStatus);
+      intelligenceStatus.dataset.state = 'error';
+      intelligenceStatus.textContent = 'أكمل الحقول المطلوبة أو اختر مهمة متاحة / Complete the required fields or select an available task.';
+    }, true);
     form.addEventListener('submit', event => {
       event.preventDefault();
       const action = event.submitter?.value === 'chat_task' ? 'chat_task' : form.dataset.intelligenceForm;
@@ -429,7 +456,7 @@
         } else {
           field.value = '';
           showAuth('working', 'جارٍ التحقق من رمز المالك… / Checking owner token…');
-          updateWorkspace(action, () => ({token}));
+          updateWorkspace(action, () => ({token}), form);
         }
         return;
       }
@@ -445,11 +472,11 @@
           return {request: JSON.parse(data.request), consent: form.elements.consent.checked};
         }
         return data;
-      });
+      }, form);
     });
   }
   for (const button of intelligence.querySelectorAll('[data-intelligence]')) {
-    button.addEventListener('click', () => updateWorkspace(button.dataset.intelligence));
+    button.addEventListener('click', () => updateWorkspace(button.dataset.intelligence, undefined, button));
   }
   for (const link of document.querySelectorAll('a[href="#council-intelligence"]')) {
     link.addEventListener('click', () => { intelligence.open = true; });
@@ -461,6 +488,7 @@
     }
     if (operations.selectedOptions[0]?.disabled) operations.selectedIndex = 0;
     intelligenceHistory.textContent = '';
+    showAnswer(null);
     intelligence.querySelector('#intelligence-jobs').replaceChildren();
     approval.replaceChildren();
     runner.replaceChildren();

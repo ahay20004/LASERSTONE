@@ -117,6 +117,7 @@ class IntelligenceWorkspace:
                           "result": evaluate_synthetic_case()}
                          if self.synthetic and topic == "engines" else council.answer(question))
                 self.event(state, "COUNCIL_ANSWER", {"question": question, "answer": reply})
+                return {"recorded": True, "answer": reply}
             elif action == "intelligence_import":
                 if self.synthetic:
                     raise PermissionError("Context import is disabled in synthetic mode")

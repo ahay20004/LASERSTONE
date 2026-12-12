@@ -22,7 +22,9 @@ class ScientificIntelligenceWorkspaceTests(unittest.TestCase):
 
     def test_durable_dialogue_approval_execution_and_evidence(self):
         self.perform("note", text="Check synthetic optical consistency")
-        self.perform("ask", question=next(iter(QUESTIONS)))
+        answer = self.perform("ask", question=next(iter(QUESTIONS)))
+        self.assertTrue(answer["recorded"])
+        self.assertEqual(self.perform("read")["events"][-1]["data"]["answer"], answer["answer"])
         self.perform("request", operation="optical_fixture", purpose="Verify registered fixture")
         job = next(iter(self.perform("read")["jobs"]))
         with self.assertRaises(PermissionError):

@@ -14,6 +14,7 @@
   <form data-intelligence-form="ask">
     <label class="council-field">اسأل من السجلات / Ask from platform records<select name="question">{{WORKSPACE_QUESTIONS}}</select></label>
     <button>اسأل واحفظ الإجابة / Ask and record answer</button>
+    <pre id="intelligence-answer" aria-live="polite" tabindex="0" dir="auto" hidden></pre>
   </form>
   <form data-intelligence-form="request">
     <label class="council-field">عملية محلية / Local operation<select name="operation">{{OPERATIONS}}</select></label>
