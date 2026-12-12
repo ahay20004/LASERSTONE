@@ -44,9 +44,10 @@ def render_intelligence(synthetic, questions, *, uai_acceptance=False):
   <a href="#council-projects">مشروعات وإيصالات علمية / Projects and evidence receipts</a>
   <a href="/research-studio/">استوديو الأبحاث / Research Studio</a>"""
     owner_access = "" if synthetic and not uai_acceptance else """
-  <form data-intelligence-form="auth">
-    <label class="council-field">رمز المالك / Owner token<input type="password" name="token" required maxlength="256" autocomplete="off"></label>
-    <button>افتح سجل المالك / Unlock owner dialogue</button>
+  <form data-intelligence-form="auth" method="post" novalidate>
+    <label class="council-field">رمز المالك / Owner token<input type="password" name="token" required maxlength="256" autocomplete="off" aria-describedby="intelligence-auth-status"></label>
+    <button type="submit">افتح سجل المالك / Unlock owner dialogue</button>
+    <p id="intelligence-auth-status" role="status" aria-live="polite">أدخل رمز المالك لفتح السجل / Enter the owner token to unlock.</p>
   </form>"""
     if not synthetic:
         context += """

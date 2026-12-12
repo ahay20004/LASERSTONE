@@ -12,6 +12,7 @@
   let session;
   let record;
   let pending = false;
+  let connecting;
   try { session = sessionStorage.getItem(storageKey); } catch {}
 
   function renderRecord(next) {
@@ -31,17 +32,21 @@
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({session: session || null, action, data})
     });
-    if (response.status === 403) throw new Error('رفضت الحوكمة الطلب / Request denied by governance.');
+    if (response.status === 403) {
+      throw Object.assign(new Error('رفضت الحوكمة الطلب / Request denied by governance.'), {status: 403});
+    }
     const payload = await response.json();
     if (!response.ok) throw new Error(payload.error || 'تعذر إتمام الطلب / Request failed.');
     return payload;
   }
 
-  async function connect() {
-    const payload = await send('connect', {});
-    session = payload.session;
-    try { sessionStorage.setItem(storageKey, session); } catch {}
-    renderRecord(payload.record);
+  function connect() {
+    connecting ??= send('connect', {}).then(payload => {
+      session = payload.session;
+      try { sessionStorage.setItem(storageKey, session); } catch {}
+      renderRecord(payload.record);
+    }).finally(() => { connecting = null; });
+    return connecting;
   }
 
   function setFiles(files) {
@@ -312,6 +317,7 @@
   const intelligenceProject = intelligence.querySelector('#intelligence-project');
   const intelligenceHistory = intelligence.querySelector('#intelligence-history');
   const intelligenceStatus = intelligence.querySelector('#intelligence-status');
+  const authStatus = intelligence.querySelector('#intelligence-auth-status');
   const approval = intelligence.querySelector('[data-intelligence-form="approve"] select[name="job"]');
   const runner = intelligence.querySelector('[data-intelligence-form="run"] select[name="job"]');
   const cancellation = intelligence.querySelector('[data-intelligence-form="cancel"] select[name="job"]');
@@ -340,6 +346,11 @@
     build.dataset.sha256 = record.build_sha256 || '';
   }
 
+  function showAuth(state, message) {
+    authStatus.dataset.state = state;
+    authStatus.textContent = message;
+  }
+
   async function updateWorkspace(action, prepare = () => ({})) {
     if (pending) return;
     pending = true;
@@ -347,6 +358,8 @@
     intelligenceProject.disabled = true;
     intelligenceStatus.removeAttribute('data-state');
     intelligenceStatus.textContent = 'جارٍ العمل… / Working…';
+    const authentication = action === 'auth';
+    let authenticated = false;
     try {
       await connect();
       let issueUnavailable = false;
@@ -354,7 +367,9 @@
         const result = await send('intelligence_' + action, {...await prepare(), project});
         if (action === 'provider_preview') providerPreview.textContent = JSON.stringify(result.result);
         if (action === 'issue') issueUnavailable = result.result.status !== 'VERIFIED';
-        if (action === 'auth') {
+        if (authentication) {
+          authenticated = true;
+          showAuth('success', 'تم فتح سجل المالك / Owner dialogue unlocked.');
           for (const option of intelligenceProject.querySelectorAll('[data-managed]')) option.remove();
           for (const managed of result.result.projects) {
             const option = new Option(managed.title, managed.id);
@@ -366,7 +381,7 @@
       const response = await send('intelligence_read', {project});
       if (project === intelligenceProject.value) showWorkspace(response.result);
       if (issueUnavailable) throw new Error('تعذرت قراءة GitHub. راجع الحالة المحفوظة. / GitHub read unavailable. See the recorded status.');
-      intelligenceStatus.textContent = 'تم تحديث السجل / History updated';
+      intelligenceStatus.textContent = authentication ? authStatus.textContent : 'تم تحديث السجل / History updated';
       intelligenceStatus.dataset.state = 'success';
     } catch (error) {
       if (action === 'run') {
@@ -375,7 +390,22 @@
           showWorkspace(response.result);
         } catch {}
       }
-      intelligenceStatus.textContent = error.message;
+      if (authentication) {
+        if (authenticated) {
+          showAuth('success', 'تم فتح سجل المالك، وتعذّر تحميل السجل / Owner dialogue unlocked. History could not load.');
+        } else if (error.status === 403) {
+          if (intelligenceProject.selectedOptions[0]?.hasAttribute('data-managed')) {
+            intelligenceHistory.textContent = '';
+            intelligence.querySelector('#intelligence-jobs').replaceChildren();
+            for (const select of [approval, runner, cancellation]) select.replaceChildren();
+          }
+          for (const option of intelligenceProject.querySelectorAll('[data-managed]')) option.remove();
+          showAuth('error', 'لم يُقبل رمز المالك. تحقق من الرمز وعنوان جلسة المالك / Owner token rejected. Check the token and owner service URL.');
+        } else {
+          showAuth('error', 'تعذّر التحقق من الدخول. أعد المحاولة / Could not verify sign-in. Try again.');
+        }
+      }
+      intelligenceStatus.textContent = authentication ? authStatus.textContent : error.message;
       intelligenceStatus.dataset.state = 'error';
     } finally {
       intelligenceProject.disabled = false;
@@ -387,9 +417,24 @@
     form.addEventListener('submit', event => {
       event.preventDefault();
       const action = event.submitter?.value === 'chat_task' ? 'chat_task' : form.dataset.intelligenceForm;
+      if (action === 'auth') {
+        const field = form.elements.token;
+        const token = field.value;
+        if (pending) {
+          showAuth('working', 'انتظر انتهاء الطلب الجاري / Wait for the current request.');
+        } else if (token.length < 32 || token.length > 256) {
+          showAuth('error', token ? 'يجب أن يحتوي الرمز على 32–256 حرفًا / Enter a token of 32–256 characters.'
+                                  : 'أدخل رمز المالك / Enter the owner token.');
+          field.focus();
+        } else {
+          field.value = '';
+          showAuth('working', 'جارٍ التحقق من رمز المالك… / Checking owner token…');
+          updateWorkspace(action, () => ({token}));
+        }
+        return;
+      }
       updateWorkspace(action, async () => {
         const data = Object.fromEntries(new FormData(form));
-        if (action === 'auth') form.elements.token.value = '';
         if (action === 'issue') return {consent: form.elements.consent.checked};
         if (action === 'import') {
           if (data.file.size > 512 * 1024) throw new Error('السياق كبير جدًا / Context is too large.');
