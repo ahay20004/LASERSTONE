@@ -259,6 +259,10 @@
         const payload = await send('research_' + action, {...values, project: selection.value});
         if (action === 'lock') {
           researchActions.hidden = true;
+          if (authStatus) {
+            clearManagedDialogue();
+            showAuth('locked', 'تم قفل سجل المالك / Owner dialogue locked.');
+          }
           selection.replaceChildren();
           result.textContent = '';
           showSensory(null);
@@ -358,6 +362,16 @@
     authStatus.textContent = message;
   }
 
+  function clearManagedDialogue() {
+    if (intelligenceProject.selectedOptions[0]?.hasAttribute('data-managed')) {
+      intelligenceHistory.textContent = '';
+      showAnswer(null);
+      intelligence.querySelector('#intelligence-jobs').replaceChildren();
+      for (const select of [approval, runner, cancellation]) select.replaceChildren();
+    }
+    for (const option of intelligenceProject.querySelectorAll('[data-managed]')) option.remove();
+  }
+
   async function updateWorkspace(action, prepare = () => ({}), control) {
     if (control) control.after(intelligenceStatus);
     if (pending) {
@@ -376,7 +390,10 @@
       let issueUnavailable = false;
       if (action !== 'read') {
         const result = await send('intelligence_' + action, {...await prepare(), project});
-        if (action === 'ask') showAnswer(result.result.answer);
+        if (action === 'ask') {
+          showAnswer(result.result.answer);
+          intelligenceAnswer.scrollIntoView({block: 'nearest'});
+        }
         if (action === 'provider_preview') providerPreview.textContent = JSON.stringify(result.result);
         if (action === 'issue') issueUnavailable = result.result.status !== 'VERIFIED';
         if (authentication) {
@@ -416,16 +433,15 @@
         if (authenticated) {
           showAuth('success', 'تم فتح سجل المالك، وتعذّر تحميل السجل / Owner dialogue unlocked. History could not load.');
         } else if (error.status === 403) {
-          if (intelligenceProject.selectedOptions[0]?.hasAttribute('data-managed')) {
-            intelligenceHistory.textContent = '';
-            intelligence.querySelector('#intelligence-jobs').replaceChildren();
-            for (const select of [approval, runner, cancellation]) select.replaceChildren();
-          }
-          for (const option of intelligenceProject.querySelectorAll('[data-managed]')) option.remove();
+          clearManagedDialogue();
           showAuth('error', 'لم يُقبل رمز المالك. تحقق من الرمز وعنوان جلسة المالك / Owner token rejected. Check the token and owner service URL.');
         } else {
           showAuth('error', 'تعذّر التحقق من الدخول. أعد المحاولة / Could not verify sign-in. Try again.');
         }
+      }
+      if (!authentication && error.status === 403 && intelligenceProject.selectedOptions[0]?.hasAttribute('data-managed')) {
+        clearManagedDialogue();
+        showAuth('locked', 'أعد فتح سجل المالك لاستئناف المشروع / Unlock owner dialogue to resume the project.');
       }
       intelligenceStatus.textContent = authentication ? authStatus.textContent : error.message;
       intelligenceStatus.dataset.state = 'error';
